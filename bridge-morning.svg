@@ -1,8 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 784 290">
   <!-- Day breaks over the same bridge timbers and inn as the night plate below. -->
   <defs>
     <linearGradient id="dawn" x2=".15" y2="1"><stop stop-color="#849796"/><stop offset=".55" stop-color="#c5ccbb"/><stop offset="1" stop-color="#e2d9be"/></linearGradient>
     <pattern id="snowcuts" width="77" height="19" patternUnits="userSpaceOnUse"><path d="m4 9 18-1m17 6 17-3m7-8 8-1" fill="none" stroke="#849590" stroke-width=".8"/></pattern>
+    <linearGradient id="yard-fade" gradientUnits="userSpaceOnUse" x1="672" y1="222" x2="770" y2="236"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+    <mask id="yard-snow" maskUnits="userSpaceOnUse" x="0" y="210" width="784" height="80"><rect y="210" width="784" height="80" fill="url(#yard-fade)"/></mask>
+    <path id="snow-road" d="M0 225l354-2 29 4 46 3 78-5 133-3 68 1 52-11 24 1v77H0z"/>
     <pattern id="hillside" width="16" height="9" patternUnits="userSpaceOnUse"><path d="m0 8 14-7m-2 8 6-3" stroke="#475d60" stroke-width=".85"/></pattern>
     <g id="roof"><path d="M0 0 6-7l13-1 6 6v9L2 9z" fill="#737f78"/><path d="m-1 0 6-8 14-1 5 5-17-1-6 6z" fill="#e0dfca"/><path d="m9 2 2-.3v3H9zm7-1h2v3h-2z" fill="#405356"/></g>
   </defs>
@@ -31,8 +34,11 @@
   <path d="m532 117 14-1-6 34-7 17zm60-7-11 2 6 29 6 12z" fill="#6a736c"/>
   <path d="m539 158 28-31-14 22-18 19zm34-6 16-23-8 18z" fill="#d7d9c6"/>
   <path d="m555 114 5-1 2 62-6 1zm-24 29 63-5v4l-63 5z" fill="#414d4d"/>
-  <path d="m0 225 354-2 29 4 46 3 78-5 133-3v68H0z" fill="#cbd1c0"/>
-  <path d="m0 225 354-2 29 4 46 3 78-5 133-3v68H0z" fill="url(#snowcuts)"/>
+  <!-- Carry both the snow and its engraved marks past the corner of the inn. -->
+  <g mask="url(#yard-snow)">
+    <use href="#snow-road" fill="#cbd1c0"/>
+    <use href="#snow-road" fill="url(#snowcuts)"/>
+  </g>
   <path d="m0 276 355-3-7 8L0 287z" fill="#495a59"/>
   <path d="m0 194 353-4-1 6L0 202z" fill="#425452"/>
   <path d="m0 193 353-4-7 2-346 5z" fill="#e4e2cd"/>

@@ -1,5 +1,5 @@
 // Actors and changing details are drawn over the engraved scene backdrops.
-function drawCastleScene(ctx, place, node, player, time, resting = false, cameraX = 0) {
+function drawCastleScene(ctx, place, node, player, time, resting = false, schoolFinished = false, cottageNode = 'deepSnow') {
   function rect(x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -20,7 +20,7 @@ function drawCastleScene(ctx, place, node, player, time, resting = false, camera
   function drawSchoolteacher() {
     ctx.save();
     ctx.translate(378,210);
-    if (node === 'schoolGate') ctx.scale(-1,1);
+    if (schoolFinished) ctx.scale(-1,1);
     shadow(0,0,13);
     shape([[-7,-31],[1,-31],[-2,-17],[-4,-4],[-10,-3],[-7,-18]],'#50564f');
     shape([[1,-31],[7,-32],[8,-16],[10,-4],[4,-4],[1,-18]],'#323e41');
@@ -325,6 +325,11 @@ function drawCastleScene(ctx, place, node, player, time, resting = false, camera
     leg(.5,true);
     leg(0,false);
     ctx.translate(Math.round(weight),-bob);
+    if (node === 'atWall' && player.speed === 0 &&
+        Math.hypot(x - CastleStreet.lane - CastleObjects.window.stand[0], y - CastleObjects.window.stand[1]) < 2) {
+      ctx.translate(0,3);
+      ctx.rotate(.14);
+    }
     const arm = Math.round(-Math.cos(angle) * 9 * weight * reach);
     const elbow = Math.round(arm * .55);
     // The far sleeve comes into view in front of the coat on alternate steps.
@@ -361,27 +366,31 @@ function drawCastleScene(ctx, place, node, player, time, resting = false, camera
     shape([[7,8],[26,7],[26,4],[34,8],[26,13],[26,10],[7,11]],'#dfd8bb');
     ctx.restore();
   }
-  if (place === 'road') {
-    ctx.clearRect(0,0,640,290);
+  if (Object.hasOwn(CastleStreet, place) && castleDaylight(node)) {
+    ctx.clearRect(0,0,CastleStreet.lane + 640,290);
+    roadSign(578,150,false);
     ctx.save();
-    ctx.translate(-cameraX,0);
+    ctx.translate(CastleStreet.school,0);
     roadSign(12,159,true);
-    roadSign(578,145,false);
-    roadSign(888,145,false);
-    drawPlayer();
+    drawPupil(308,205,.92,1,'#736857','#a79a75');
+    drawPupil(330,211,1.05,1,'#657568','#b0aa8d');
+    drawPupil(429,205,.96,-1,'#6a6058','#ab9676');
+    drawPupil(408,212,1,-1,'#505c60','#9e8975');
+    drawSchoolteacher();
+    if (schoolFinished) roadSign(578,145,false);
     ctx.restore();
-    return;
-  }
-  if (place === 'school' || place === 'lane') {
-    ctx.clearRect(0,0,640,290);
-    if (place === 'school') {
-      drawPupil(308,205,.92,1,'#736857','#a79a75');
-      drawPupil(330,211,1.05,1,'#657568','#b0aa8d');
-      drawPupil(429,205,.96,-1,'#6a6058','#ab9676');
-      drawPupil(408,212,1,-1,'#505c60','#9e8975');
-      drawSchoolteacher();
-      if (node === 'schoolGate') roadSign(578,145,false);
-    } else if (node === 'deepSnow') {
+    if (schoolFinished) {
+      ctx.save();
+      ctx.translate(CastleStreet.road,0);
+      roadSign(12,159,true);
+      roadSign(578,145,false);
+      roadSign(888,145,false);
+      ctx.restore();
+    }
+    const cottage = place === 'lane' ? node : cottageNode;
+    ctx.save();
+    ctx.translate(CastleStreet.lane,0);
+    if (cottage !== 'opened' && cottage !== 'doorway') {
       // The door fits the opening in the cottage plate until the latch lifts.
       shape([[570,112],[616,108],[617,212],[572,215]],'#635f50');
       shape([[575,117],[611,114],[612,153],[576,156]],'#475550');
@@ -389,39 +398,37 @@ function drawCastleScene(ctx, place, node, player, time, resting = false, camera
       shape([[577,118],[607,116],[580,121],[578,150]],'#90917e');
       shape([[579,158],[586,157],[586,160],[579,161]],'#c1ae84');
     } else {
-      drawCottageHost(node === 'doorway');
+      drawCottageHost(cottage === 'doorway');
     }
     roadSign(12,159,true);
+    ctx.restore();
     // The lane ends in a drift. Walk behind its lip or pass in front of it.
-    const inCottageLane = place === 'lane';
-    const behindDrift = player.y < 254 - player.x * .04;
-    if (!inCottageLane || behindDrift) drawPlayer();
-    if (inCottageLane) {
-      shape([[257,242],[321,235],[381,234],[428,230],[479,231],[518,225],
-             [549,226],[572,222],[596,225],[536,231],[481,236],[422,234],
-             [378,239],[331,239],[279,246]],'#d5dcc9');
-      shape([[416,234],[482,235],[534,230],[559,229],[482,238]],'#a4b5a8');
-      if (node === 'doorway') {
-        shape([[580,216],[603,214],[560,246],[533,247]],'#716d5a');
-        shape([[580,215],[602,213],[559,242],[533,244]],'#a89979');
-        shape([[583,217],[594,215],[552,240],[545,241]],'#867a60');
-      }
-      if (!behindDrift) drawPlayer();
+    const behindDrift = player.y < 254 - (player.x - CastleStreet.lane) * .04;
+    if (behindDrift) drawPlayer();
+    ctx.save();
+    ctx.translate(CastleStreet.lane,0);
+    shape([[257,242],[321,235],[381,234],[428,230],[479,231],[518,225],
+           [549,226],[572,222],[596,225],[536,231],[481,236],[422,234],
+           [378,239],[331,239],[279,246]],'#d5dcc9');
+    shape([[416,234],[482,235],[534,230],[559,229],[482,238]],'#a4b5a8');
+    if (cottage === 'doorway') {
+      shape([[580,216],[603,214],[560,246],[533,247]],'#716d5a');
+      shape([[580,215],[602,213],[559,242],[533,244]],'#a89979');
+      shape([[583,217],[594,215],[552,240],[545,241]],'#867a60');
     }
+    ctx.restore();
+    if (!behindDrift) drawPlayer();
     return;
   }
   if (place === 'bridge') {
-    ctx.clearRect(0,0,640,290);
-    const daylight = castleDaylight(node);
-    if (daylight) roadSign(578,150,false);
+    const width = 640 + CastleBridgeApproach;
+    ctx.clearRect(0,0,width,290);
     drawPlayer();
-    if (!daylight) {
-      for (let i=0;i<108;i++) {
-        const near = i % 3 === 0;
-        const x = (i*71 + time*(near ? .012 : .005)) % 640;
-        const y = (i*i*17 + i*11 + time*(near ? .031 : .016)) % 290;
-        rect(Math.floor(x),Math.floor(y),1,near ? 2 : 1,near ? '#d8e0df' : '#aab6be');
-      }
+    for (let i=0;i<108;i++) {
+      const near = i % 3 === 0;
+      const x = (i*71 + time*(near ? .012 : .005)) % width;
+      const y = (i*i*17 + i*11 + time*(near ? .031 : .016)) % 290;
+      rect(Math.floor(x),Math.floor(y),1,near ? 2 : 1,near ? '#d8e0df' : '#aab6be');
     }
     return;
   }

@@ -21,10 +21,13 @@ globalThis.CastleStory = {
   stranger:   ['school', 'teacher', { count: 'count' }],
   count:      ['school', 'teacher', { visit: 'address' }],
   address:    ['school', 'teacher', { farewell: 'schoolGate' }],
-  schoolGate: ['school', 'narrator', {}, 'road'],
+  schoolGate: ['school', 'narrator', { followTower: 'sighted' }],
+  sighted:    ['school', 'narrator', {}, 'road'],
   road:       ['road', 'narrator', {}, 'bend'],
-  bend:       ['road', 'narrator', {}, 'deepSnow'],
-  deepSnow:   ['lane', 'narrator', { knock: 'opened' }],
+  bend:       ['road', 'narrator', { tryLane: 'turned' }],
+  turned:     ['road', 'narrator', {}, 'deepSnow'],
+  deepSnow:   ['lane', 'narrator', { anotherStep: 'atWall' }],
+  atWall:     ['lane', 'narrator', { knock: 'opened' }],
   opened:     ['lane', 'narrator', { requestRest: 'doorway' }],
   doorway:    ['lane', 'narrator', {}]
 };
@@ -32,14 +35,17 @@ globalThis.CastleStory = {
 // Hotspots use the same canvas coordinates as the room drawing.
 globalThis.CastleObjects = {
   bridge: { bounds: [8,191,315,16], stand: [142,242] },
-  hill: { bounds: [192,12,104,79], stand: [175,242] },
+  // K. looks up at the distant castle from wherever he is standing.
+  hill: { bounds: [192,12,104,79] },
   exit: { bounds: [8,98,43,104], stand: [41,223] },
   villageRoad: { bounds: [572,145,56,62], stand: [591,242] },
   returnSign: { bounds: [10,158,52,57], stand: [42,236] },
   teacher: { bounds: [356,131,42,82], stand: [337,225] },
+  towerWindow: { bounds: [141,25,26,32] },
   schoolExit: { bounds: [572,142,58,65], stand: [601,237] },
   followRoad: { bounds: [572,142,58,65], stand: [730,237] },
   lane: { bounds: [882,142,56,62], stand: [903,237] },
+  cartwheel: { bounds: [1046,126,56,56], stand: [1074,230] },
   host: { bounds: [567,108,53,110], stand: [556,232] },
   window: { bounds: [484,106,70,65], stand: [508,231] },
   door: { bounds: [440,116,61,117], stand: [470,242] },
@@ -58,7 +64,8 @@ globalThis.CastleEncounters = {
   arrival: 'bridge', listen: 'bridge', threshold: 'innkeeper', loft: 'loft', stove: 'sack',
   asleep: 'sack', wake: 'schwarzer', leave: 'schwarzer', survey: 'phone', waiting: 'phone', callback: 'phone', wait: 'phone',
   morning: 'villageRoad', schoolyard: 'teacher', greeting: 'teacher', stranger: 'teacher',
-  count: 'teacher', address: 'teacher', schoolGate: 'schoolExit', road: 'lane', bend: 'lane', opened: 'host', deepSnow: 'window', doorway: 'host',
+  count: 'teacher', address: 'teacher', schoolGate: 'towerWindow', sighted: 'schoolExit',
+  road: 'followRoad', bend: 'cartwheel', turned: 'lane', opened: 'host', deepSnow: 'window', atWall: 'window', doorway: 'host',
   protest: 'phone', silence: 'phone', confirm: 'phone'
 };
 
@@ -68,10 +75,16 @@ globalThis.castleDaylight = node => node === 'morning' || ['school', 'road', 'la
 globalThis.CastleRoadWidth = 1120;
 globalThis.CastlePassages = {
   bridge: { villageRoad: ['schoolyard', 80] },
-  school: { returnSign: ['morning', 570], schoolExit: ['road', 80] },
-  road: { returnSign: ['schoolGate', 567], lane: ['deepSnow', 78] },
+  school: { backToBridge: ['morning', 570], schoolExit: ['road', 80] },
+  road: { backToSchool: ['schoolGate', 567], lane: ['deepSnow', 78] },
   lane: { returnSign: ['bend', 902] }
 };
+
+// Local coordinates on the adjoining plates of the morning street.
+globalThis.CastleBridgeApproach = 184;
+globalThis.CastleStreet = { bridge: 0, school: 768, road: 1536, lane: 2720 };
+globalThis.CastleObjects.backToBridge = CastleObjects.returnSign;
+globalThis.CastleObjects.backToSchool = CastleObjects.returnSign;
 
 // The two morning locations share a story beat but have different entrances.
 globalThis.CastleStarts = {

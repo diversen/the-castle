@@ -16,6 +16,7 @@ globalThis.castleLocales.en = {
     text: 'It was late in the evening when K. arrived. The village lay deep in snow. Nothing could be seen of the castle hill. Mist and darkness surrounded it, and not even the faintest glimmer of light gave any hint of the great castle. For a long time K. stood on the wooden bridge that led from the country road into the village, looking up into what seemed to be emptiness.'
   },
   subjects: {
+    towerWindow: 'The sunlit window', cartwheel: 'The broken cartwheel',
     villageRoad: 'To the village school', returnSign: 'Back to the bridge', teacher: 'The schoolteacher',
     schoolExit: 'To the village road', followRoad: 'Follow the road', lane: 'Into the snowy lane', window: 'The cottage window', host: 'The man in the doorway',
     portrait: 'The dark portrait', heater: 'The stove', beer: 'The beer mugs', lamp: 'The hanging lamp', stick: 'The knotted stick', loft: 'The loft ladder', hill: 'The castle hill', exit: 'Back to the bridge', door: 'The Bridge Inn', phone: 'Schwarzer at the telephone', bridge: 'The bridge', innkeeper: 'The innkeeper', sack: 'The straw sack', schwarzer: 'Schwarzer' },
@@ -32,6 +33,7 @@ globalThis.castleLocales.en = {
   teacherRecall: 'The teacher has turned back to his pupils. K. remembers the address: the butcher’s house in Swan Lane.',
   wallPhone: 'The wall telephone',
   dayDetails: {
+    cartwheel: 'A single spoke was missing. The empty notch in the hub faced the lane.',
     // Adapted from the morning view in chapter I, pp. 12–14.
     hill: 'In the clear morning air K. could pick out the separate roofs. Snow lay along their edges. He had expected one great building. From here the castle looked like a little town of its own.',
     bridge: 'In the daylight K. can follow the stream beyond the bridge. Across it, the village road runs past the inn toward the school.',
@@ -44,6 +46,8 @@ globalThis.castleLocales.en = {
   portraitQuestion: '“Is that the Count?”',
   portraitAnswer: '“The castellan,” said the innkeeper. He lowered his voice though they were quite alone.',
   cues: {
+    towerWindow: 'The teacher took a child by the hand. Beyond his shoulder, up between the roofs, one small window caught the sun.',
+    cartwheel: 'A broken cartwheel leans against the barn at the turn. Beyond it a narrow lane opens between the houses.',
     innkeeper: 'Warm air comes through the door. Behind the table the innkeeper looks up.',
     loft: 'The innkeeper points up the ladder. A little straw hangs through the hatch.',
     phone: 'Just above the straw sack hangs the telephone. K. can hear every word from here.',
@@ -79,10 +83,13 @@ globalThis.castleLocales.en = {
     stranger: '“You don’t care for it, then? None of the strangers do.” He said it as though K. had already answered.',
     count: '“How should I know the Count?” Then, in French, so the children would not follow: “Please remember who is listening.”',
     address: '“There’s no difference here between the village people and the castle. I live with the butcher in Swan Lane.” He gave K. the address and waited.',
-    schoolGate: 'The teacher turned back to his pupils. A child took his hand. Beyond the gate the village road lay empty.',
+    schoolGate: 'K. looked up. One pane in the tower caught the sun. From here the road seemed to run straight to the foot of the hill.',
+    sighted: 'K. set off with the bright pane in sight. At the end of the school fence the road began to turn.',
     road: 'An upstairs window was frozen to the edges. Beyond the roofs K. could just make out a little square of sunlight on the tower.',
-    bend: 'A shutter hung by one hinge. Beyond it, between the chimneys, the same little window shone.',
-    deepSnow: 'In the side lane the snow closed over his boots. After a few steps it took all his strength to lift a foot. He stopped beside a cottage. There was a window within throwing distance.',
+    bend: 'Beside the broken wheel K. stopped and looked back. He could barely make out the school roof. The bright pane on the tower was exactly as small as it had been at the gate. A narrow lane broke away beside the barn.',
+    turned: 'K. left the wheel behind and turned between the houses. The roofs closed over his view of the tower.',
+    deepSnow: 'The snow came over the tops of his boots. One more step would bring him within reach of the cottage wall.',
+    atWall: 'His stick broke through the crust. K. caught himself against the wall. On the other side of the frosted pane he heard a chair scrape. He gathered a handful of snow.',
     opened: 'The snow broke against the glass. A latch lifted. An old man in a brown fur jacket stood in the doorway, his head tipped to one side.',
     doorway: 'The old man stepped back. A plank slid out across the drift. For the first time that morning there was a way in.',
     arrival: 'By the time K. reached the wooden bridge, the village lay deep in snow. He stood looking up into the dark. Somewhere above him there was supposed to be a castle.',
@@ -103,6 +110,7 @@ globalThis.castleLocales.en = {
     morning: 'K. stepped out into the morning. Above the rooftops, one of the castle windows caught the sun.'
   },
   actions: {
+    lookUp: 'Look for the sunlit window.', followTower: 'Follow the road towards the tower.', tryLane: 'Try the narrow lane.', anotherStep: 'Take one more step.',
     greet: '“Good morning, sir.”',
     stranger: '“I only arrived last night.”', count: '“Do you know the Count?”',
     visit: '“May I come and see you? I hardly know anyone here.”', farewell: '“Then I shall come.”',

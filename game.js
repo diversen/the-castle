@@ -34,11 +34,36 @@
   let resting = false;
   const histories = new Map();
   const visited = new Map();
-  let cameraX = 0;
+  const viewport = $('.scene-art'), world = $('#world');
+  const fadeLayer = $('#scene-fade');
+  const fadeOutSeconds = .7, darkPauseSeconds = .2, fadeInSeconds = 1.1;
+  let doorwayFade = null;
+  const viewWidth = 640, viewHeight = 290;
+  let cameraX = 0, cameraY = 0, zoom = 1, cameraRoom;
+  const streetOrigins = {
+    backToBridge: 'school', teacher: 'school', schoolExit: 'school',
+    backToSchool: 'road', followRoad: 'road', lane: 'road', cartwheel: 'road',
+    returnSign: 'lane', window: 'lane', host: 'lane'
+  };
+  function onStreet() {
+    return outside && castleDaylight(node);
+  }
+  function streetNode(section) {
+    return place() === section ? node : visited.get(section);
+  }
+  function schoolFinished() {
+    return ['schoolGate', 'sighted'].includes(streetNode('school'));
+  }
+  function objectOrigin(id) {
+    // The distant tower is painted on the fixed skyline behind the scrolling roofs.
+    if (id === 'towerWindow') return cameraX;
+    if (onStreet()) return CastleStreet[streetOrigins[id] || 'bridge'];
+    return place() === 'bridge' ? CastleBridgeApproach : 0;
+  }
   let pointer = null;
   const arrows = new Set();
   const directions = { ArrowRight: [1,0], ArrowLeft: [-1,0], ArrowDown: [0,1], ArrowUp: [0,-1] };
-  const keyboardSpeed = 60;
+  const keyboardSpeed = 72, clickSpeed = 98;
   function place() {
     if (inVillage) return CastleStory[node][0];
     if (outside) return 'bridge';
@@ -50,15 +75,22 @@
   }
   function subjects() {
     if (inBedScene()) return [];
-    if (inVillage) {
-      if (place() === 'road') return ['returnSign', 'followRoad', 'lane'];
-      if (node === 'schoolGate') return ['teacher', 'schoolExit', 'returnSign'];
-      return [CastleEncounters[node], 'returnSign'];
+    if (onStreet()) {
+      const ids = ['bridge', 'hill', 'door', 'villageRoad', 'backToBridge', 'teacher'];
+      if (schoolFinished()) {
+        ids.push('schoolExit');
+        if (place() === 'school' && (node === 'schoolGate' || histories.has('towerWindow'))) ids.push('towerWindow');
+        if (streetNode('school') === 'sighted') ids.push('backToSchool', 'followRoad', 'lane', 'cartwheel');
+        if (streetNode('road') === 'turned') {
+          const cottage = streetNode('lane');
+          ids.push('returnSign', cottage === 'opened' || cottage === 'doorway' ? 'host' : 'window');
+        }
+      }
+      return ids;
     }
     if (outside) {
       const ids = ['hill', 'door'];
-      if (castleDaylight(node) || CastleEncounters[node] === 'bridge' || histories.has('bridge')) ids.unshift('bridge');
-      if (castleDaylight(node)) ids.push('villageRoad');
+      if (CastleEncounters[node] === 'bridge' || histories.has('bridge')) ids.unshift('bridge');
       return ids;
     }
     if (place() === 'morningInn') return ['innkeeper', 'portrait', 'exit', 'phone', 'heater', 'lamp', 'stick'];
@@ -97,10 +129,12 @@
     CastleAmbience.setRoom(place());
     const location = place();
     let exterior = '';
-    if (location === 'bridge') exterior = castleDaylight(node) ? 'bridge-day' : 'bridge-night';
-    if (location === 'school' || location === 'road') exterior = location;
-    if (location === 'lane') exterior = 'cottage';
+    if (location === 'bridge' && !onStreet()) exterior = 'bridge-night';
     canvas.dataset.exterior = exterior;
+    const street = onStreet();
+    viewport.dataset.street = String(street);
+    const width = street ? CastleStreet.lane + viewWidth : viewWidth + objectOrigin('bridge');
+    if (canvas.width !== width) canvas.width = width;
     const portrait = $('#wall-portrait');
     portrait.hidden = outside || inVillage;
     portrait.dataset.daylight = String(place() === 'morningInn');
@@ -132,22 +166,43 @@
     updateCamera(true);
   }
   function updateCamera(force = false) {
-    const road = place() === 'road';
-    const travel = CastleRoadWidth - canvas.width;
-    const offset = road ? Math.max(0, Math.min(travel, player.x - canvas.width / 2)) : 0;
-    if (!force && offset === cameraX) return;
-    cameraX = offset;
-    const pan = (offset / travel * 100) + '%';
-    canvas.style.backgroundPositionX = road ? [pan, pan, 'center'].join(', ') : '';
+    const area = onStreet() ? 'street' : outside ? place() : 'inn';
+    const reframe = area !== cameraRoom;
+    zoom = area === 'inn' ? 1.14 : 1;
+    const width = viewWidth / zoom, height = viewHeight / zoom;
+    // K. can turn and take a few steps before either edge of the camera follows.
+    const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+    const aimX = area === 'inn'
+      ? (player.x - 40) / (canvas.width - 80) * (canvas.width - width)
+      : player.x - width / 2;
+    const slack = area === 'inn' ? 2 : width * .04;
+    const followX = reframe ? aimX : clamp(cameraX, aimX - slack, aimX + slack);
+    const followY = reframe ? player.y - height * .84 :
+      clamp(cameraY, player.y - height * .92, player.y - height * .76);
+    const x = clamp(followX, 0, canvas.width - width);
+    const y = clamp(followY, 0, canvas.height - height);
+    if (!force && !reframe && x === cameraX && y === cameraY) return;
+    cameraRoom = area;
+    cameraX = x;
+    cameraY = y;
+    if (force || reframe) {
+      world.style.width = canvas.width / width * 100 + '%';
+      world.style.height = zoom * 100 + '%';
+    }
+    world.style.transform = `translate(${-100*x/canvas.width}%, ${-100*y/canvas.height}%)`;
     for (const button of $('#objects').children) {
-      const [x, , width] = CastleObjects[button.dataset.object].bounds;
-      button.style.left = (x - offset) / canvas.width * 100 + '%';
-      button.hidden = x + width <= offset || x >= offset + canvas.width;
+      const id = button.dataset.object;
+      const [localX, top, w, h] = CastleObjects[id].bounds;
+      const left = objectOrigin(id) + localX;
+      button.style.left = left / canvas.width * 100 + '%';
+      button.hidden = left + w <= x || left >= x + width || top + h <= y || top >= y + height;
     }
     updateHover();
   }
   function subjectName(id) {
-    if (id === 'returnSign') return copy.returnTo[place()];
+    if (id === 'backToBridge') return copy.returnTo.school;
+    if (id === 'backToSchool') return copy.returnTo.road;
+    if (id === 'returnSign') return copy.returnTo.lane;
     if (place() === 'morningInn' && id === 'phone') return copy.wallPhone;
     return id === 'sack' && node === 'stove' ? copy.bedside : copy.subjects[id];
   }
@@ -155,7 +210,7 @@
     $('#info').open = false;
     activeObject = id;
     const [x, , width] = CastleObjects[id].bounds;
-    $('.dialogue').dataset.side = x - cameraX + width / 2 > canvas.width / 2 ? 'left' : 'right';
+    $('.dialogue').dataset.side = objectOrigin(id) + x - cameraX + width / 2 > viewWidth / zoom / 2 ? 'left' : 'right';
     $('.dialogue').hidden = false;
     $('#subject').textContent = subjectName(id);
     if (!histories.has(id)) histories.set(id, []);
@@ -167,7 +222,7 @@
       quote.textContent = copy.excerpt.text;
       $('#transcript').replaceChildren(quote);
     }
-    const dayDetail = castleDaylight(node) ? copy.dayDetails[id] : undefined;
+    const dayDetail = castleDaylight(node) && !(id === 'cartwheel' && (node === 'bend' || history.length)) ? copy.dayDetails[id] : undefined;
     if (dayDetail || Object.hasOwn(copy.details, id)) {
       const description = document.createElement('p');
       description.className = 'entry';
@@ -181,10 +236,10 @@
         $('#transcript').append(detail);
       }
     }
-    if (id === 'teacher' && node === 'schoolGate') {
+    if (id === 'teacher' && schoolFinished()) {
       const response = document.createElement('p');
       response.className = 'entry';
-      response.textContent = copy.teacherRecall;
+      response.textContent = node === 'schoolGate' ? copy.cues.towerWindow : copy.teacherRecall;
       $('#transcript').append(response);
     }
     const current = id === CastleEncounters[node];
@@ -214,6 +269,10 @@
         appendEntry(copy.speakers.k, copy.actions[action], 'player');
         if (action === 'enter') return approach('door');
         node = next;
+        if (action === 'followTower' || action === 'tryLane' || action === 'anotherStep') {
+          refresh();
+          return approach(action === 'followTower' ? 'schoolExit' : action === 'tryLane' ? 'lane' : 'window');
+        }
         if (audible && !document.hidden && (next === 'wait' || next === 'callback')) {
           CastleAmbience.ring(next === 'callback');
         }
@@ -229,10 +288,12 @@
             player.view = 'front';
           }
           refresh();
+          if (node === 'schoolGate') openPanel('teacher');
           if (node === 'wake' || node === 'survey') openPanel(CastleEncounters[node]);
         }
       });
     }
+    if (id === 'teacher' && node === 'schoolGate') add(copy.actions.lookUp, () => approach('towerWindow'));
     if (!inBedScene()) add(copy.back, leaveScene);
     group.firstElementChild.focus({ preventScroll: true });
     const latest = $('#transcript').lastElementChild;
@@ -244,67 +305,115 @@
     player = { x, y, targetX: x, targetY: y, facing: 1, distanceWalked: 0, speed: 0, lateral: 1, view: 'side' };
   }
   function approach(id) {
+    if (id === 'schoolExit' && node === 'schoolGate') id = 'towerWindow';
+    if (id === 'lane' && streetNode('road') !== 'turned') id = 'cartwheel';
     arrows.clear();
     $('#info').open = false;
     closePanel();
     pending = id;
     if (resting && (id === 'schwarzer' || id === 'phone')) return;
     resting = false;
-    [player.targetX, player.targetY] = CastleObjects[id].stand;
+    const origin = objectOrigin(id);
+    const stand = CastleObjects[id].stand;
+    if (!stand) {
+      player.targetX = player.x;
+      player.targetY = player.y;
+      player.speed = 0;
+      return arrive(id);
+    }
+    const source = streetOrigins[id] || 'bridge';
+    const passage = onStreet() && CastlePassages[source]?.[id];
+    if (passage) {
+      // Along the street a sign is a walking destination, even across a section boundary.
+      const [entry, x] = passage;
+      player.targetX = CastleStreet[CastleStory[entry][0]] + x;
+      player.targetY = 241;
+      pending = null;
+      canvas.focus({preventScroll:true});
+    } else {
+      const [x,y] = stand;
+      player.targetX = origin + x - (id === 'window' && streetNode('lane') !== 'atWall' ? 16 : 0);
+      player.targetY = y;
+    }
   }
   function arrive(id = pending) {
     pending = null;
     if (id === 'followRoad') return;
-    const location = place();
-    const route = CastlePassages[location]?.[id];
-    if (route) {
-      const [entry, x] = route;
-      visited.set(location, node);
-      const destination = CastleStory[entry][0];
-      // Enter the long road at the end adjoining the place just left.
-      node = destination === 'road' ? entry : visited.get(destination) || entry;
-      inVillage = destination !== 'bridge';
-      outside = true;
-      leaveScene();
-      spawn(x,241);
-      player.facing = id === 'returnSign' ? -1 : 1;
-      refresh();
-    } else if (id === 'door' || id === 'exit') {
-      outside = id === 'exit';
-      if (!outside && CastleEncounters[node] === 'bridge') node = 'threshold';
-      if (outside) spawn(...CastleObjects.door.stand);
-      else {
-        returnedInDaylight = castleDaylight(node);
-        spawn(64,226);
-      }
-      refresh();
-      canvas.focus({ preventScroll: true });
+    if (id === 'door' || id === 'exit') {
+      doorwayFade = { door: id, elapsed: 0 };
+      viewport.inert = true;
+      fadeLayer.style.opacity = '0';
+      fadeLayer.hidden = false;
     } else {
-      if (id === 'hill' || id === 'bridge') player.view = 'back';
+      if (id === 'hill' || id === 'bridge' || id === 'towerWindow') player.view = 'back';
+      if (id === 'cartwheel') {
+        player.facing = -1;
+        player.view = 'side';
+      }
+      if (id === 'window' && node === 'atWall') {
+        player.facing = 1;
+        player.view = 'side';
+      }
       if ((id === 'phone' && place() === 'call') || (id === 'sack' && ['stove','asleep'].includes(node))) resting = true;
       openPanel(id);
     }
   }
+  function crossThreshold(id) {
+    outside = id === 'exit';
+    if (!outside && CastleEncounters[node] === 'bridge') node = 'threshold';
+    if (outside) spawn(objectOrigin('door') + CastleObjects.door.stand[0], CastleObjects.door.stand[1]);
+    else {
+      returnedInDaylight = castleDaylight(node);
+      spawn(64,226);
+    }
+    refresh();
+  }
+  function updateDoorwayFade(dt) {
+    const fade = doorwayFade;
+    fade.elapsed += dt;
+    let progress = Math.min(1, fade.elapsed / fadeOutSeconds);
+    if (fade.elapsed >= fadeOutSeconds) {
+      if (fade.door) {
+        crossThreshold(fade.door);
+        fade.door = null;
+        viewport.inert = true;
+      }
+      const revealTime = Math.max(0, fade.elapsed - fadeOutSeconds - darkPauseSeconds);
+      progress = 1 - Math.min(1, revealTime / fadeInSeconds);
+    }
+    // Ease gently out of full darkness before bringing the room into the light.
+    fadeLayer.style.opacity = String(progress * progress * (3 - 2 * progress));
+    if (progress === 0 && !fade.door) {
+      doorwayFade = null;
+      fadeLayer.hidden = true;
+      viewport.inert = false;
+      canvas.focus({ preventScroll: true });
+    }
+  }
   function position(event) {
-    const bounds = canvas.getBoundingClientRect();
-    return { x: (event.clientX-bounds.left)*canvas.width/bounds.width, y: (event.clientY-bounds.top)*canvas.height/bounds.height };
+    const bounds = viewport.getBoundingClientRect();
+    return { x: (event.clientX-bounds.left)*viewWidth/bounds.width, y: (event.clientY-bounds.top)*viewHeight/bounds.height };
+  }
+  function worldPoint(point) {
+    return {x: cameraX + point.x / zoom, y: cameraY + point.y / zoom};
   }
   function objectAt(p) {
     return subjects().find(id => {
       const [x,y,w,h] = CastleObjects[id].bounds;
-      return p.x >= x && p.x <= x+w && p.y >= y && p.y <= y+h;
+      const left = x + objectOrigin(id);
+      return p.x >= left && p.x <= left+w && p.y >= y && p.y <= y+h;
     });
   }
   function walk(x, y) {
     resting = false;
     pending = null;
     const outside = place() === 'bridge';
-    const width = place() === 'road' ? CastleRoadWidth : canvas.width;
+    const width = onStreet() && !schoolFinished() ? CastleStreet.school + viewWidth : canvas.width;
     player.targetX = Math.max(15, Math.min(width - 15, x));
     player.targetY = outside ? Math.max(231, Math.min(271, y)) : Math.max(213, Math.min(281,y));
   }
   function updateHover() {
-    hovered = pointer && objectAt({x: pointer.x + cameraX, y: pointer.y});
+    hovered = pointer && objectAt(worldPoint(pointer));
     canvas.style.cursor = hovered ? 'pointer' : 'default';
     canvas.title = hovered ? subjectName(hovered) : '';
   }
@@ -317,8 +426,7 @@
     if (inBedScene()) return;
     stopKeyboard();
     $('#info').open = false;
-    const p = position(event);
-    p.x += cameraX;
+    const p = worldPoint(position(event));
     const object = objectAt(p);
     if (object) return approach(object);
     leaveScene();
@@ -377,6 +485,8 @@
   }
 
   function startScene(id = 'arrival') {
+    doorwayFade = null;
+    fadeLayer.hidden = true;
     const start = CastleStarts[id];
     node = start.node;
     returnedInDaylight = false;
@@ -385,9 +495,12 @@
     pending = null;
     histories.clear();
     visited.clear();
-    if (['road', 'lane'].includes(CastleStory[node][0])) visited.set('school', 'schoolGate');
+    if (['road', 'lane'].includes(CastleStory[node][0])) visited.set('school', 'sighted');
+    if (CastleStory[node][0] === 'lane') visited.set('road', 'turned');
     closePanel();
-    spawn(...start.at);
+    cameraRoom = null;
+    const origin = onStreet() ? CastleStreet[place()] : 0;
+    spawn(origin + start.at[0],start.at[1]);
     resting = inBedScene();
     if (id === 'morningInn') player.view = 'front';
     refresh();
@@ -403,6 +516,7 @@
   function frame(time) {
     const dt = lastTime === undefined ? 0 : Math.min((time-lastTime)/1000,.05);
     lastTime = time;
+    if (doorwayFade) updateDoorwayFade(dt);
     if (arrows.size) {
       let horizontal = 0, vertical = 0;
       for (const key of arrows) {
@@ -415,41 +529,53 @@
     if (distance > 0.1) {
       // Slow down over the last few pixels so the final step settles at the target.
       const brakingSpeed = Math.sqrt(2 * 480 * distance);
-      player.speed = Math.min(arrows.size ? keyboardSpeed : 82, player.speed + 480 * dt, brakingSpeed);
-      const jump = reducedMotion && !arrows.size;
-      const step = jump ? distance : Math.min(distance, player.speed * dt);
+      player.speed = Math.min(arrows.size ? keyboardSpeed : clickSpeed, player.speed + 480 * dt, brakingSpeed);
+      const step = Math.min(distance, player.speed * dt);
       if (Math.abs(dx) > 0.5) player.facing = Math.sign(dx);
       player.lateral = Math.abs(dx) / distance;
       // Keep the current sprite orientation when movement is close to 45 degrees.
       const verticalThreshold = player.view === 'side' ? 1.2 : 1 / 1.2;
       const vertical = Math.abs(dy) > Math.abs(dx) * verticalThreshold;
       player.view = vertical ? (dy > 0 ? 'front' : 'back') : 'side';
-      if (!jump) player.distanceWalked += step;
+      player.distanceWalked += step;
       player.x += dx / distance * step;
       player.y += dy / distance * step;
-      if (jump) player.speed = 0;
     } else {
       player.speed = 0;
       if (pending) arrive();
     }
-    // Holding an arrow to a signed edge takes the same route as clicking its sign.
-    const location = place();
-    const width = location === 'road' ? CastleRoadWidth : canvas.width;
-    if (inVillage && arrows.has('ArrowLeft') && player.x <= 16) {
-      arrive('returnSign');
-    } else if (arrows.has('ArrowRight') && player.x >= width - 16) {
-      const exit = CastleEncounters[node];
-      if (CastlePassages[location]?.[exit]) arrive(exit);
-    }
-    if (place() === 'road') {
-      const section = player.x < 655 ? 'road' : 'bend';
-      if (node !== section) {
-        node = section;
-        $('#line').textContent = copy.lines[node];
+    if (onStreet()) {
+      // Walking past a landmark offers the same decision as clicking it or its sign.
+      if (node === 'schoolGate' && dx > 0 && player.x >= CastleStreet.school + CastleObjects.schoolExit.stand[0]) {
+        approach('towerWindow');
+      }
+      if (node === 'bend' && dx > 0 && player.x >= CastleStreet.road + CastleObjects.cartwheel.stand[0] && pending !== 'cartwheel') {
+        arrows.clear();
+        player.targetX = player.x;
+        player.targetY = player.y;
+        player.speed = 0;
+        arrive('cartwheel');
+      }
+      const section = player.x < CastleStreet.school ? 'bridge' :
+        player.x < CastleStreet.road ? 'school' : player.x < CastleStreet.lane ? 'road' : 'lane';
+      if (section !== place()) {
+        visited.set(place(), node);
+        inVillage = section !== 'bridge';
+        if (section === 'lane') node = visited.get('lane') || 'deepSnow';
+        else if (section === 'school') node = visited.get('school') || 'schoolyard';
+        else node = section === 'bridge' ? 'morning' : visited.get('road') || 'road';
+        refresh();
+      }
+      if (section === 'road' && node !== 'turned') {
+        const beat = player.x - CastleStreet.road < 655 ? 'road' : 'bend';
+        if (node !== beat) {
+          node = beat;
+          refresh();
+        }
       }
     }
     updateCamera();
-    drawCastleScene(ctx, place(), node, player, reducedMotion ? 0 : time, resting, cameraX);
+    drawCastleScene(ctx, place(), node, player, reducedMotion ? 0 : time, resting, schoolFinished(), visited.get('lane'));
     if (node === 'asleep' && activeObject === 'sack') {
       ctx.fillStyle = '#10131599';
       ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -458,7 +584,7 @@
       ctx.strokeStyle = '#e4c986';
       ctx.setLineDash([3,4]);
       const [x,y,w,h] = CastleObjects[hovered].bounds;
-      ctx.strokeRect(x - cameraX,y,w,h);
+      ctx.strokeRect(x + objectOrigin(hovered),y,w,h);
       ctx.setLineDash([]);
     }
     requestAnimationFrame(frame);

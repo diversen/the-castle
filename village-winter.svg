@@ -2,9 +2,7 @@
   <!-- The same distant tower follows K. from the school to the cottage. -->
   <defs>
     <linearGradient id="sky" x2=".16" y2="1"><stop stop-color="#809392"/><stop offset=".55" stop-color="#bdc6b6"/><stop offset="1" stop-color="#e0d9c0"/></linearGradient>
-    <linearGradient id="ground" x2=".1" y2="1"><stop stop-color="#bbc7b8"/><stop offset=".45" stop-color="#d8dbca"/><stop offset="1" stop-color="#afbeb4"/></linearGradient>
     <pattern id="cuts" width="23" height="11" patternUnits="userSpaceOnUse"><path d="m0 8 16-6m-8 8 14-5m-4-4 5-2" stroke="#374d50" stroke-width=".8" opacity=".6"/></pattern>
-    <pattern id="marks" width="103" height="23" patternUnits="userSpaceOnUse"><path d="m3 6 29-3m12 13 19-2m9 6 12-2" fill="none" stroke="#7d928b" stroke-width=".8" opacity=".64"/></pattern>
     <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
     <g id="tenement"><path d="m0 0 6-7 16-1 6 7v11L1 9z" fill="#72817d"/><path d="m-2 1 7-9 18-1 6 7-7-3-14 .5-6 6z" fill="#d6d8c5"/><path d="m8 1 2 .2v4H8zm10 0h3v4h-3z" fill="#415659"/></g>
     <g id="spruce"><path d="m0-25-5 10 3-1-7 10 5-1-7 7 19-1-6-8 4 2-6-10 2 1z"/></g>
@@ -19,12 +17,8 @@
   <path d="m145 63 1-32 3 1 1-5 4 1v4l4-.5 1-5 4 1 1 36z" fill="#536664"/>
   <path d="m145 32 4 1 1-5 3 .5m6 3 1-5 3 1m-15 11 1 21" stroke="#c9cbb9" fill="none"/>
   <path d="M154 40h4v6h-4z" fill="#eed49a"/>
+  <path d="m156 37 .8 4 3.7.6-3.7.9-.8 4-.7-4-3.8-.9 3.8-.6z" fill="#fff2ce"/>
   <path d="m0 139 80-19 82 0 59-15 60 2 84 12 74-16 66 1 69-12 66 8v96H0z" fill="#a6b6a9"/>
   <g fill="#657a74"><use href="#spruce" x="23" y="150"/><use href="#spruce" x="40" y="148"/><use href="#spruce" x="51" y="155"/><use href="#spruce" x="198" y="147"/><use href="#spruce" x="217" y="140"/><use href="#spruce" x="233" y="146"/><use href="#spruce" x="440" y="130"/><use href="#spruce" x="457" y="129"/><use href="#spruce" x="598" y="135"/></g>
-  <path d="m0 166 96-24 52 8 107-17 80 8 129-17 86 8 90-13v171H0z" fill="url(#ground)"/>
-  <path d="m0 194 88-23 98-9-72 16zm168-29 96-24 37 4-59 5zm144 20 116-32 69-6-87 20z" fill="#9bada3"/>
-  <path d="m0 225 125-20 85 2 144-18 111-7 175-30v15l-157 27-117 3-154 17-82-1L0 232z" fill="#b3c1b5"/>
-  <path d="m0 239 113-13 149-6-101 9-81 2zm231 28 161-20 138-7-99 12zm243 12 84-12 82-6-86 13z" fill="#e1e1ce"/>
-  <path fill="url(#marks)" d="M0 216q140-22 295-22t345-42v138H0z"/>
   <path fill="#899488" filter="url(#paper)" opacity=".08" d="M0 0h640v290H0z"/>
 </svg>

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title></title>
+  <link rel="stylesheet" href="fonts/typefaces.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="locales/en.js"></script>
   <script defer src="story.js"></script>
@@ -15,10 +16,21 @@
   <main>
     <section class="plate">
       <div class="scene-art">
-        <canvas id="room" tabindex="0" width="640" height="290" role="img"></canvas>
-        <img id="wall-portrait" src="castellan.svg" alt="" hidden>
+        <div id="world">
+          <svg id="street-print" viewBox="0 0 3360 290" aria-hidden="true">
+            <image href="village-ground.svg" width="3360" height="290"/>
+            <image href="village-school.svg" x="632" width="904" height="290"/>
+            <image href="bridge-night.svg" x="-184" width="824" height="290"/>
+            <image href="bridge-morning.svg" width="784" height="290"/>
+            <image href="village-road.svg" x="1536" width="1120" height="290"/>
+            <image href="village-cottage.svg" x="2656" width="704" height="290"/>
+            <image href="village-bend.svg" x="1536" width="1196" height="290"/>
+          </svg>
+          <canvas id="room" tabindex="0" width="640" height="290" role="img"></canvas>
+          <img id="wall-portrait" src="castellan.svg" alt="" hidden>
+          <div id="objects" role="group"></div>
+        </div>
         <div class="caption"><span class="rule"></span><h2 id="place"></h2></div>
-        <div id="objects" role="group"></div>
         <details id="info">
           <summary><span aria-hidden="true">i</span></summary>
           <div class="passage"><h2 id="speaker"></h2><p id="line"></p></div>
@@ -28,6 +40,7 @@
         <div class="subject-head"><h2 id="subject"></h2><button id="close-scene">×</button></div>
         <div class="reading"><div id="transcript" role="log"></div><div id="choices" role="group"></div></div>
       </section>
+      <div id="scene-fade" aria-hidden="true" hidden></div>
     </section>
     <footer><select id="test-scene"></select><button id="sound" aria-pressed="false" hidden></button><button id="restart"></button></footer>
   </main>

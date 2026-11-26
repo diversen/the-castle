@@ -1,10 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-136 0 904 290">
   <defs>
     <pattern id="slates" width="30" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-26)"><path d="M0 11h30M7 0v5m16 0v6M0 5h30" fill="none" stroke="#85918a" stroke-width=".8"/></pattern>
     <pattern id="lime" width="51" height="30" patternUnits="userSpaceOnUse"><path d="m3 22 14-5m-9 7 9-4m14-14 9-4" stroke="#616f68" opacity=".6" stroke-width=".7"/></pattern>
     <g id="window"><path d="m-2-2 31-1v37l-30 2z" fill="#414f50"/><path d="m2 1 23-1v29l-23 2z" fill="#9eaea7"/><path d="m2 19 14-17h4L3 27zm12 9L25 13v7l-7 8z" fill="#ccd1bd"/><path d="m11 0 3-.2v30h-3zm-10 13 25-1v2L2 16z" fill="#4f5f5c"/><path d="m-4 34 35-2-2 3-35 2z" fill="#d6dac6"/></g>
     <pattern id="pales" width="14" height="60" patternUnits="userSpaceOnUse" y="150"><path d="m3 53 1-47 3-5 4 4-2 48z" fill="#485a58"/><path d="m5 7 2-4 2 2-2 18z" fill="#aab4a6"/></pattern>
   </defs>
+  <!-- The side of the inn and the chapel meet in a narrow service yard. -->
+  <!-- Extend the gable beneath the inn front so panning cannot expose the sky at their join. -->
+  <path d="M-136 0h20l58 51-3 137-67 35h-8z" fill="#54615d"/>
+  <path d="M-136 0h22l61 48.5-7 6-68-39h-8z" fill="#26363c"/>
+  <path d="m-115 0 64 47-6 2-66-49z" fill="#cdd3c2"/>
+  <path d="m-124 73 61-17m-64 36 62-19m-62 44 60-22m-58 42 60-23m-63 49 61-29m-61 48 61-28" fill="none" stroke="#7d8879"/>
+  <path d="m-93 87 18-7-1 37-18 8z" fill="#344648"/><path d="m-90 90 12-5v27l-13 6z" fill="#94a398"/>
+  <path d="m-60 159 44-11 17 5v32l-62 11z" fill="#66786e"/>
+  <path d="m-63 157 47-13 20 5-2 7-18-5-48 13z" fill="#cbd3bf"/>
+  <path d="m-23 84 23 13v107l-23-10z" fill="#979f8f"/>
+  <path d="m-30 85 62-42 22 12L0 97z" fill="#526161"/>
+  <path d="m-31 82 63-43 23 13-3 6-21-11-57 39z" fill="#d7dac6"/>
   <!-- Bell opening and an unadorned plank door on the squat village chapel. -->
   <path d="M0 104 53 69l71 37-2 89-122 9z" fill="#a6aa99"/>
   <path d="M0 104 53 69l71 37-2 89-122 9z" fill="url(#lime)"/>
@@ -42,4 +54,14 @@
   <path d="m330 145 7-5 8 3-4 3-10 2zm63-2 7-5 7 3-4 3z" fill="#d3d6c3"/>
   <path d="m196 201 133-5-56 9-91 4zm203-3 161-6-96 12-78 2z" fill="#8fa298" opacity=".7"/>
   <path d="m312 218 6-3 5 .3-4 2zm13 1 6-3 4 1-4 2zm81-1 6-3 5 1-5 2zm-44 9 5-3 5 .5-6 3z" fill="#8e9e95"/>
+  <!-- The end wall and the final fence posts give way to the open road. -->
+  <path d="m640 38 49 34-2 100-47 10z" fill="#778577"/>
+  <path d="m640 38 49 34-2 100-47 10z" fill="url(#lime)"/>
+  <path d="m640 34 56 36-5 7-51-33z" fill="#4b5c5d"/>
+  <path d="m640 34 2-4 57 38-5 3z" fill="#d6d8c6"/>
+  <path d="m640 169 47-7 1 10-48 10z" fill="#5c6e64"/>
+  <path d="m640 155 74-3v4l-74 3z" fill="#576965"/>
+  <path d="M640 144h73v53h-73z" fill="url(#pales)"/>
+  <path d="m710 192 1-47 5-4 2 48z" fill="#415650"/>
+  <path d="m640 201 69-9 24 1-65 11z" fill="#93a699"/>
 </svg>

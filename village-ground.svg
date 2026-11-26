@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3360 290">
+  <defs>
+    <linearGradient id="snow" gradientUnits="userSpaceOnUse" x1="0" y1="125" x2="0" y2="290"><stop stop-color="#bbc7b8"/><stop offset=".45" stop-color="#d8dbca"/><stop offset="1" stop-color="#afbeb4"/></linearGradient>
+    <pattern id="marks" width="103" height="23" patternUnits="userSpaceOnUse"><path d="m3 6 29-3m12 13 19-2m9 6 12-2" fill="none" stroke="#7d928b" stroke-width=".8" opacity=".64"/></pattern>
+  </defs>
+  <!-- One continuous foreground beneath the bridge, school, road and cottage. -->
+  <path d="M0 166l96-24 52 8 107-17 80 8 129-17 86 8 90-13 115 24 91-7 125 20 156-29 82 8 121-9 175 25 122-11 90 15 177-20 110 10 136-27 88 12 117-9 165 25 94-11 142 18 159-19 160 11L3360 144v146H0z" fill="url(#snow)"/>
+  <path d="m736 177 95-22 69-4-85 17zm352 12 125-26 84-5-99 18zm478-14 91-20 56 1-79 12zm418 10 116-32 69-6-87 20zm368-13 94-23 78 6-92 8z" fill="#9bada3"/>
+  <path d="m684 225 125-20 85 2 144-18-94 23-107-1zm605-17 157-27 117-3-147 13zm572 12 181-24 152-8-120 14zm568-15 97-19 72-3-115 17z" fill="#b3c1b5"/>
+  <path d="m817 247 113-13 149-6-101 9-81 2zm474 22 84-12 82-6-86 13zm436-19 151-19 88-4-93 12zm504 20 161-20 138-7-99 12z" fill="#e1e1ce"/>
+  <path d="M0 216Q140 194 295 194T640 172Q856 186 1055 174T1495 189T1955 174T2420 187T2840 172T3360 185V290H0Z" fill="url(#marks)"/>
+</svg>

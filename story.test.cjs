@@ -16,7 +16,7 @@ test('every playable path has English copy and reaches the cottage door', () => 
     if (walkTo) visit(walkTo, [...path, id]);
     if (!walkTo && !Object.keys(choices).length) {
       assert.equal(id, 'doorway');
-      for (const required of ['threshold', 'loft', 'stove', 'asleep', 'wake', 'survey', 'waiting', 'wait', 'callback', 'confirm', 'morning', 'schoolyard', 'address', 'road', 'bend', 'deepSnow', 'opened']) assert.ok(path.includes(required));
+      for (const required of ['threshold', 'loft', 'stove', 'asleep', 'wake', 'survey', 'waiting', 'wait', 'callback', 'confirm', 'morning', 'schoolyard', 'address', 'sighted', 'road', 'bend', 'turned', 'deepSnow', 'atWall', 'opened']) assert.ok(path.includes(required));
     }
     for (const [action, next] of Object.entries(choices)) {
       assert.ok(copy.actions[action]);
@@ -43,9 +43,9 @@ test('morning signs link neighbouring places in both directions', () => {
   }
   const farewell = story.address[2].farewell;
   assert.equal(story[farewell][0], 'school');
-  assert.equal(globalThis.CastleEncounters[farewell], 'schoolExit');
+  assert.equal(globalThis.CastleEncounters[farewell], 'towerWindow');
   assert.equal(story.road[0], story.bend[0]);
   assert.equal(globalThis.CastleStarts.bend.node, 'bend');
   assert.equal(story.deepSnow[0], story.opened[0]);
-  assert.equal(globalThis.CastleEncounters[story.deepSnow[2].knock], 'host');
+  assert.equal(globalThis.CastleEncounters[story.atWall[2].knock], 'host');
 });
