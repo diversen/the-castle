@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 290">
+  <defs>
+    <pattern id="lath" width="83" height="16" patternUnits="userSpaceOnUse"><path d="m0 15 83-2M8 6l34-1m10 4 24-2m-69 6 19-2" fill="none" stroke="#959c88" stroke-width=".8"/></pattern>
+    <pattern id="tile" width="25" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-24)"><path d="M0 11h25M4 0v6m12 0v5M0 6h25" fill="none" stroke="#88948b" stroke-width=".7"/></pattern>
+    <g id="log"><path d="m0 0 17-3 6 5-15 5-7-2z" fill="#697367"/><path d="m1 1 6-2 3 3-3 3-5-1z" fill="#a99c7d"/></g>
+  </defs>
+  <!-- The white upstairs window faces the road; a woodshed shades the lower storey. -->
+  <path d="m265 200 35-15 143-6 83 15 22 9-203 11-83-6z" fill="#96a79b"/>
+  <path d="m293 91 49-45 141-9 31 44-1 119-217 6z" fill="#a0a18d"/>
+  <path d="m294 137 216-12 3 74-217 6z" fill="#586761"/>
+  <path d="m294 137 216-12 3 74-217 6z" fill="url(#lath)"/>
+  <path d="m403 49-1-30 17-2 1 33zm53-4-2-25 11-1 4 25z" fill="#485657"/>
+  <path d="m398 21 24-2-2-6-23 2zm54 1 18-2-1-4-18 1z" fill="#d5d6c3"/>
+  <path d="m406 17-3-7 8-3 33 2-21 1-12 2 3 5z" fill="#758681" opacity=".52"/>
+  <path d="m278 94 63-56 145-8 40 50z" fill="#4f5e60"/>
+  <path d="m278 94 63-56 145-8 40 50z" fill="url(#tile)"/>
+  <path d="m274 96 65-63 148-8 12 17-154 6-56 48zm80-25 31-16 93-5-87 10z" fill="#dce0ca"/>
+  <path d="m276 96 249-17 7 5-249 20z" fill="#37484a"/>
+  <path d="m294 103 214-16v6l-71 7-8 5-5-4-82 5-10 7-9-5-28 4z" fill="#455651" opacity=".54"/>
+  <path d="m304 100 5-1 3 99-7 1zm91-9 6-.5 5 106-7 1zm99-8 8-.5 5 112-8 1z" fill="#435452"/>
+  <path d="m339 101 36-3 1 32-37 3z" fill="#3a4c4e"/>
+  <path d="m342 104 29-2 1 24-30 3z" fill="#bdcbc1"/>
+  <path d="m342 104 13-1-9 6 5-1-8 11zm30 11-1 11-16 2 8-5-4 1z" fill="#e1e2cf"/>
+  <path d="m356 102 2 25m-16-11 30-3" stroke="#677872" stroke-width="2" fill="none"/>
+  <path d="m334 133 45-4-3 4-43 4z" fill="#d4d8c6"/>
+  <path d="m421 96 39-3v29l-37 3z" fill="#4e605e"/>
+  <path d="m424 99 32-2-2 21-28 3z" fill="url(#lath)"/>
+  <path d="m313 153 77-8-1 47-73 6z" fill="#354649"/>
+  <g><use href="#log" x="317" y="185"/><use href="#log" x="337" y="182"/><use href="#log" x="358" y="180"/><use href="#log" x="323" y="178"/><use href="#log" x="345" y="174"/><use href="#log" x="333" y="169"/></g>
+  <path d="m301 152 13-12 78-6 4 10-87 13z" fill="#cad1bd"/><path d="m308 154 88-11-3 6-82 10z" fill="#455654"/>
+  <path d="m426 141 42-3 2 56-44 3z" fill="#344448"/><path d="m431 144 33-2 2 50-34 2z" fill="#697366"/>
+  <path d="m436 147 24-2-1 18-23 2zm1 25 22-2v18l-22 2z" fill="#526159"/>
+  <path d="m415 200 67-7 16 5-81 7z" fill="#dfe0c9"/>
+  <!-- Split staves and snow caught on the hoops of a rain barrel. -->
+  <path d="m278 171 5-3 16-1 6 2 2 12-1 16-6 4-17 1-5-6-2-13z" fill="#465651"/>
+  <path d="m278 171 5-3 16-1 6 2-7 3-16 2z" fill="#c7cdb9"/>
+  <path d="m282 176 3 21m7-23 .5 25m8-25-1 22" fill="none" stroke="#88907c"/>
+  <path d="m276 179 30-3 1 3-31 3zm2 12 28-3v3l-28 4z" fill="#354749"/>
+  <path d="m269 203 12-6 15 1 14-4 9 3-21 6z" fill="#ced4bf"/>
+  <!-- Broken wheel tracks cross the foreground in shallow bands. -->
+  <path d="m0 224 109-12 122-4 92-4-112 9-101 3-110 13zm114 28 157-19 127-5 125-17-112 21-133 5z" fill="#92a399"/>
+  <path d="m24 230 88-10m95-5 65-5m180 20 111-15" fill="none" stroke="#dce0cb" stroke-width="2"/>
+  <path d="m0 136 68-4 1 32-69 10z" fill="#89998c"/>
+  <path d="m0 136 68-4 1 32-69 10z" fill="url(#lath)"/>
+  <path d="m8 143 12-1v13l-12 1zm34-2 13-.7v13l-13 1z" fill="#566b65"/>
+  <path d="M0 134l17-16 41 1 18 17-76 8z" fill="#75857d"/><path d="m0 131 16-17 44 1 5 5-47-1-18 17z" fill="#d3d7c5"/>
+  <path d="m0 170 24-6 23 1 24-5 8 4-25 6-31-1-23 5z" fill="#cbd2bf"/>
+</svg>

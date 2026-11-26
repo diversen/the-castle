@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <defs>
+    <pattern id="wood" width="69" height="16" patternUnits="userSpaceOnUse"><path d="m0 15 70-3M4 6l22-1 13 1m6 1 13-2m-43 6 14-2" stroke="#a4a38d" stroke-width=".85" fill="none"/></pattern>
+    <pattern id="gouge" width="23" height="10" patternUnits="userSpaceOnUse"><path d="m0 9 15-7m-6 8 15-7" stroke="#33464a" stroke-width=".85"/></pattern>
+    <pattern id="bank" width="71" height="17" patternUnits="userSpaceOnUse"><path d="m4 14 19-4m14 1 21-4m4-5 9-2" fill="none" stroke="#879d92" stroke-width=".8"/></pattern>
+  </defs>
+  <!-- A high wall and the blind end of a shed shut out the castle hill. -->
+  <path d="m0 63 103-23 93 62-6 59-190 34z" fill="#758278"/>
+  <path d="m0 63 103-23 93 62-6 59-190 34z" fill="url(#wood)"/>
+  <path d="m0 54 103-26 102 71-7 7-98-64L0 68z" fill="#425458"/>
+  <path d="m0 50 104-28 103 75-8 3-98-64L0 60z" fill="#d2d6c1"/>
+  <path d="m101 45 7 4-4 126-7 2zm80 55 6 4-4 56-7 2z" fill="#52635e"/>
+  <path d="m191 124 64-16 67 8 39-5 51 9-4 28-219 19z" fill="#88978a"/>
+  <path d="m187 123 69-19 66 8 39-5 54 12-7 4-49-9-36 5-66-8-70 20z" fill="#d7dbc6"/>
+  <!-- An old pollard, cut back repeatedly, frames the bank above the lane. -->
+  <path d="m7 203 8-43 5-42-4-27L0 68v-9l22 22-10-37-8-21 14 18 10 32 2-40 9-21-5 28 1 39 15-22 9-27 2-20 2 23-9 27-15 29 19-10 24-22 24-8-21 12-18 21-23 15-7 13-2 39 4 26 9 13-22-5z" fill="#34494c"/>
+  <path d="m18 185 8-40 2-34 7-18 11-9-12 19-3 44-5 28zm8-98-6-30 9 23z" fill="#87978b"/>
+  <path d="m34 91 28-21 19-18-18 22zm-16-17-9-16L0 53v-2l11 5zm34-11 7-22 1-13" fill="none" stroke="#b9c3b1" stroke-width="1.3"/>
+  <path d="m0 180 63-16 55 3 93-28 66-3 53 6 62-8 50 4-55 11-58 9-84-1-92 27-64 3-89 20z" fill="#869c93"/>
+  <path d="m0 181 63-20 48 4 98-29 69-4 47 6 69-8 49 5-56 10-63 6-81-2-90 26-66 2-87 21z" fill="#d9ddc9"/>
+  <path d="m0 181 63-20 48 4 98-29 69-4 47 6 69-8 49 5-56 10-63 6-81-2-90 26-66 2-87 21z" fill="url(#bank)"/>
+  <path d="m64 162 3-29 6-3-2 29zm52 1 3-38 6-2-3 38zm64-23 3-28 6-3-2 29z" fill="#546964"/>
+  <path d="m66 146 122-27-.5 5-122 26z" fill="#576d69"/>
+  <!-- The frosted sash and the black reveal are the two openings in the wall. -->
+  <path d="m462 80 178-32v169l-176 3z" fill="#68736a"/>
+  <path d="m462 80 178-32v169l-176 3z" fill="url(#wood)"/>
+  <path d="m466 83 9-1 6 131-10 2zm83-15 9-1 5 142-10 2z" fill="#3d4f4e"/>
+  <path d="m570 48-1-31 19-4 3 33z" fill="#455454"/><path d="m565 17 27-4 1 5-26 4z" fill="#c6cbb8"/>
+  <path d="m443 88 52-53 145-24v56z" fill="#485a5c"/>
+  <path d="m443 88 52-53 145-24v56z" fill="url(#gouge)"/>
+  <path d="m438 91 54-61 148-25v15L499 41l-39 42zm66-22 25-22 61-11-59 17z" fill="#dce0cc"/>
+  <path d="m442 89 198-30v10L452 98z" fill="#354649"/>
+  <path d="m486 109 62-6 2 58-62 6z" fill="#34464b"/>
+  <path d="m492 114 51-5 1 48-51 5z" fill="#99afa9"/>
+  <path d="m492 114 18-2-12 12 3-1-8 14zm52 15v28l-26 3 17-12-5 1 10-11zm-44 30 12-14-5 12z" fill="#d4ddca"/>
+  <path d="m493 134 12-17m-7 11 6-2m33 24-4 5m-3-5-7 8m-17-1 6-9" fill="none" stroke="#d6ddc8" stroke-width=".9"/>
+  <path d="m491 143 55-6v3l-55 6zm24-32 4-.5 1 49-4 .4z" fill="#475b58"/>
+  <path d="m484 165 68-7 3 4-70 8z" fill="#d8deca"/>
+  <path d="m564 107 57-4 1 112-57 4z" fill="#9a9b86"/>
+  <path d="m569 111 48-3 1 104-47 4z" fill="#293b3d"/>
+  <path d="m571 113 12-1-2 101-10 2z" fill="#1d3034"/>
+  <path d="m565 216 57-5 6 5-65 6z" fill="#c9ceba"/>
+  <path d="m0 234 88-21 53-3 76-23 83-8 49-9 76-11-77 20-54 10-68 4-82 25-57 5-87 21z" fill="#aabcb0"/>
+  <path d="m36 230 64-17 43-4 62-18 51-8-62 15-52 17-54 6zm218 42 77-15 67-4-63 9z" fill="#e2e3cf"/>
+  <path d="m388 220 64-25 35-7-43 18-34 18z" fill="#a3b4a7"/>
+</svg>

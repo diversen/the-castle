@@ -1,5 +1,5 @@
-// A limited-palette winter landscape and two views of the same inn.
-function drawCastleScene(ctx, place, node, player, time, resting = false) {
+// Actors and changing details are drawn over the engraved scene backdrops.
+function drawCastleScene(ctx, place, node, player, time, resting = false, cameraX = 0) {
   function rect(x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -17,25 +17,72 @@ function drawCastleScene(ctx, place, node, player, time, resting = false) {
     ctx.ellipse(x, y + 1, width, 3, 0, 0, Math.PI * 2);
     ctx.fill();
   }
-  function figure(footX, footY, coat, hat) {
+  function drawSchoolteacher() {
     ctx.save();
-    ctx.translate(footX, footY);
-    ctx.scale(1.3, 1.3);
+    ctx.translate(378,210);
+    if (node === 'schoolGate') ctx.scale(-1,1);
     shadow(0,0,13);
-    rect(-7,-24,6,22,'#353837');
-    rect(2,-24,6,22,'#292f30');
-    rect(-9,-3,8,4,'#202628');
-    rect(2,-3,10,4,'#202628');
-    shape([[-8,-45],[7,-46],[13,-19],[-12,-19]],coat);
-    rect(-12,-29,4,6,'#b59475');
-    rect(7,-28,4,6,'#b59475');
-    rect(-5,-56,12,12,'#c8a783');
-    rect(-7,-57,4,11,'#74624e');
-    rect(3,-51,2,2,'#3b3935');
-    rect(6,-50,3,3,'#bb9677');
-    rect(-7,-60,14,5,hat);
-    rect(-8,-56,18,3,hat);
-    rect(-6,-45,14,3,'#93806a');
+    shape([[-7,-31],[1,-31],[-2,-17],[-4,-4],[-10,-3],[-7,-18]],'#50564f');
+    shape([[1,-31],[7,-32],[8,-16],[10,-4],[4,-4],[1,-18]],'#323e41');
+    shape([[-10,-6],[-4,-5],[-4,-1],[-15,0],[-15,-2]],'#273337');
+    shape([[4,-6],[10,-6],[11,-1],[1,-1],[0,-3]],'#273337');
+    shape([[-7,-58],[1,-61],[8,-57],[11,-49],[7,-38],[11,-24],[4,-24],
+           [0,-28],[-3,-24],[-11,-22],[-9,-40],[-11,-51]],'#414e50');
+    shape([[-7,-56],[-3,-60],[2,-58],[-5,-48]],'#c2bd9f');
+    shape([[3,-58],[7,-55],[0,-50],[2,-50],[-6,-38]],'#849085');
+    shape([[-6,-76],[3,-78],[7,-71],[5,-64],[1,-58],[-5,-60],[-7,-64],
+           [-11,-65],[-8,-69]],'#b99f82');
+    shape([[-8,-73],[-8,-77],[-5,-80],[3,-81],[8,-77],[8,-69],[5,-65],[3,-71],[0,-74]],'#384446');
+    shape([[-7,-76],[-4,-79],[2,-79],[-3,-77]],'#8c9486');
+    shape([[-9,-70],[-4,-71],[-2,-69],[-8,-68]],'#455051');
+    shape([[-7,-63],[-3,-63],[1,-65],[-2,-61]],'#937e69');
+    // A slim clothbound book held in the crook of his arm.
+    shape([[-9,-48],[-3,-50],[3,-37],[-6,-34]],'#453e36');
+    shape([[-8,-47],[-4,-48],[1,-39],[-6,-36]],'#958b70');
+    shape([[5,-54],[10,-51],[9,-42],[5,-36],[-6,-37],[-5,-41],[3,-42]],'#63716d');
+    shape([[-6,-41],[-1,-42],[0,-38],[-6,-37],[-9,-39]],'#bda285');
+    ctx.restore();
+  }
+  function drawPupil(x,y,scale,facing,coat,scarf) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(facing*scale,scale);
+    shadow(0,0,10);
+    shape([[-7,-19],[1,-18],[-1,-3],[-6,-3]],'#46514d');
+    shape([[0,-20],[7,-19],[8,-4],[3,-2]],'#384447');
+    shape([[-7,-5],[-2,-4],[1,-1],[-7,0]],'#293539');
+    shape([[2,-5],[8,-5],[12,-1],[3,0]],'#293539');
+    shape([[-5,-39],[3,-41],[8,-36],[8,-27],[11,-16],[2,-14],[-10,-16],[-7,-29]],coat);
+    shape([[-5,-38],[4,-40],[7,-37],[2,-34],[4,-26],[0,-27],[-2,-34]],scarf);
+    shape([[-5,-36],[-2,-34],[-3,-26],[2,-24],[1,-21],[-7,-23]],'#596560');
+    shape([[1,-25],[4,-25],[6,-22],[2,-21]],scarf);
+    shape([[-6,-48],[2,-51],[6,-47],[6,-45],[9,-43],[6,-42],[3,-38],[-3,-39],[-6,-42]],'#bd9f81');
+    shape([[-7,-45],[-8,-49],[-5,-53],[1,-54],[6,-51],[7,-48],
+           [3,-48],[-1,-46],[-3,-42]],'#414d50');
+    shape([[-7,-49],[-2,-53],[3,-52],[-2,-50]],'#8d9587');
+    rect(4,-46,2,1,'#404848');
+    ctx.restore();
+  }
+  function drawCottageHost(steppedBack) {
+    ctx.save();
+    ctx.translate(steppedBack ? 603 : 590,steppedBack ? 210 : 217);
+    shadow(0,0,13);
+    shape([[-8,-28],[1,-27],[-2,-4],[-9,-4]],'#4f514b');
+    shape([[0,-28],[8,-27],[11,-4],[4,-4]],'#3c4544');
+    shape([[-9,-6],[-3,-5],[-3,-1],[-14,0],[-15,-2]],'#273437');
+    shape([[3,-6],[10,-6],[11,-1],[0,0],[-1,-2]],'#273437');
+    shape([[-10,-51],[-5,-56],[4,-57],[11,-52],[15,-37],[12,-28],[15,-21],
+           [9,-22],[6,-19],[1,-21],[-3,-19],[-11,-21],[-13,-30]],'#756a54');
+    shape([[-11,-49],[-7,-57],[1,-59],[9,-55],[11,-50],[6,-52],[3,-48],
+           [0,-51],[-6,-46],[-5,-51]],'#a3997e');
+    shape([[-11,-40],[-7,-44],[-10,-30],[-8,-23],[-12,-24]],'#504e43');
+    shape([[9,-50],[13,-46],[13,-36],[7,-30],[3,-32],[8,-39]],'#58574a');
+    shape([[4,-34],[8,-31],[4,-27],[0,-28],[-1,-30]],'#b09b7f');
+    shape([[-6,-68],[0,-71],[7,-67],[8,-61],[3,-55],[-2,-54],[-7,-57],
+           [-8,-60],[-12,-60],[-9,-63]],'#baa48a');
+    shape([[-9,-65],[-9,-70],[-3,-75],[3,-75],[9,-69],[8,-61],[4,-58],[3,-64],[0,-69],[-5,-69]],'#999e8e');
+    shape([[-8,-62],[-4,-62],[-2,-61],[3,-62],[1,-57],[-4,-55],[-7,-57]],'#747d70');
+    shape([[-9,-65],[-5,-66],[-3,-65],[-8,-64]],'#58605a');
     ctx.restore();
   }
   function drawSchwarzer(x, y, receiverRaised = false) {
@@ -71,13 +118,13 @@ function drawCastleScene(ctx, place, node, player, time, resting = false) {
 
     if (receiverRaised) {
       // A single bent sleeve connects the shoulder to the hand at his ear.
-      shape([[3,-55],[8,-55],[9,-49],[-3,-39],[-10,-40],[-10,-53],
-             [-6,-55],[-5,-46]],'#5b6762');
-      shape([[-11,-55],[-5,-56],[-5,-52],[-10,-51]],'#b4b39f');
-      shape([[-6,-69],[-2,-70],[1,-67],[-1,-64],[-4,-64],[-7,-57],
-             [-5,-54],[-8,-51],[-13,-54],[-12,-58],[-10,-59]],'#222d32');
-      shape([[-8,-63],[-4,-62],[-5,-58],[-9,-54],[-12,-55],[-11,-60]],'#c1a388');
-      shape([[-7,-68],[-3,-69],[-2,-68],[-6,-66]],'#91988a');
+      shape([[3,-55],[8,-54],[9,-49],[-3,-40],[-12,-41],[-6,-56],
+             [-1,-56],[-5,-47]],'#5b6762');
+      shape([[-6,-57],[-1,-57],[-1,-53],[-7,-53]],'#b4b39f');
+      shape([[1,-70],[6,-71],[8,-68],[6,-64],[3,-64],[0,-57],
+             [2,-54],[-1,-51],[-6,-54],[-5,-58],[-3,-59]],'#222d32');
+      shape([[-2,-63],[2,-62],[1,-58],[-3,-54],[-6,-55],[-5,-60]],'#c1a388');
+      shape([[1,-68],[5,-70],[6,-68],[2,-66]],'#91988a');
     } else {
       shape([[3,-56],[8,-55],[9,-48],[6,-37],[-3,-32],[-6,-36],[1,-41]],'#58645f');
       shape([[-6,-37],[-2,-33],[-5,-31],[-8,-35]],'#b4b39f');
@@ -181,7 +228,7 @@ function drawCastleScene(ctx, place, node, player, time, resting = false) {
   function drawPlayer() {
     // Schwarzer describes a ragged traveller in his thirties with a tiny pack and a knotted stick.
     // Das Schloß, chapter I. Clothing, face and ink palette are this game's interpretation.
-    const onRoad = ['bridge','school','lane'].includes(place);
+    const onRoad = ['bridge','school','road','lane'].includes(place);
     function walkingStick(handX, handY, tipX) {
       shape([[handX-2,handY-5],[handX+1,handY-6],[handX+2,handY-2],[handX+1,handY+3],
              [tipX+2,-13],[tipX,0],[tipX-2,0],[tipX,-14],[handX-2,handY+2]], '#39332b');
@@ -304,178 +351,78 @@ function drawCastleScene(ctx, place, node, player, time, resting = false) {
     ctx.restore();
   }
   function roadSign(x,y,left) {
-    rect(x+19,y+7,5,48,'#70614e');
     ctx.save();
     ctx.translate(x+(left ? 44 : 0),y);
     ctx.scale(left ? -1 : 1,1);
-    shape([[0,0],[32,0],[44,8],[32,16],[0,16]],'#544d43');
-    shape([[6,7],[26,7],[26,4],[33,8],[26,12],[26,9],[6,9]],'#e2d8b8');
+    shape([[18,9],[24,8],[23,55],[18,56]],'#4d5c56');
+    shape([[19,15],[21,14],[19,50]],'#a39e85');
+    shape([[0,1],[32,-1],[45,7],[33,16],[1,18]],'#394949');
+    shape([[0,1],[32,-1],[45,7],[31,2],[1,4]],'#d2d5bf');
+    shape([[7,8],[26,7],[26,4],[34,8],[26,13],[26,10],[7,11]],'#dfd8bb');
     ctx.restore();
   }
+  if (place === 'road') {
+    ctx.clearRect(0,0,640,290);
+    ctx.save();
+    ctx.translate(-cameraX,0);
+    roadSign(12,159,true);
+    roadSign(578,145,false);
+    roadSign(888,145,false);
+    drawPlayer();
+    ctx.restore();
+    return;
+  }
   if (place === 'school' || place === 'lane') {
-    rect(0,0,640,290,'#adbdc3');
-    shape([[0,116],[68,78],[146,65],[213,69],[288,94],[470,112],[640,88],[640,220],[0,220]],'#8e9ea1');
-    // From this road the castle resembles a cluster of low houses with one round tower.
-    for (let i=0;i<8;i++) {
-      const x=83+i*15,y=63+Math.abs(i-4)*2;
-      rect(x,y,16,12,'#767f7f');
-      shape([[x-2,y],[x+4,y-5],[x+13,y-5],[x+18,y]],'#dde0d9');
-    }
-    rect(150,38,14,28,'#727d7c');
-    for (const x of [150,156,161]) rect(x,34,3,6,'#757d7a');
-    rect(155,44,3,5,'#c7d4cf');
-    rect(0,168,640,122,'#d7dcda');
-    shape([[0,214],[203,203],[346,208],[489,189],[640,193],[640,243],[0,271]],'#c1c8c6');
+    ctx.clearRect(0,0,640,290);
     if (place === 'school') {
-      // The barn-like chapel beside the long schoolhouse.
-      rect(0,113,150,86,'#827e71');
-      shape([[0,83],[75,51],[165,114],[0,114]],'#5d696a');
-      shape([[0,80],[75,47],[168,110],[161,112],[74,54],[0,88]],'#e3e5df');
-      rect(66,132,27,66,'#535953');
-      rect(348,93,292,85,'#89877b');
-      shape([[330,97],[369,62],[640,62],[640,97]],'#e1e4df');
-      rect(345,96,295,5,'#676f6c');
-      for (const x of [389,444,499,554,609]) {
-        rect(x,115,23,32,'#535e60');
-        rect(x+3,118,17,25,'#a4b2b2');
-        rect(x+10,118,2,26,'#666e67');
-      }
-      for (let x=204;x<640;x+=12) {
-        if (x>335 && x<397) continue;
-        rect(x,153,3,49,'#606c6b');
-        rect(x-1,152,5,3,'#e0e4dd');
-      }
-      rect(198,165,141,3,'#747e78'); rect(397,165,243,3,'#747e78');
-      for (const [x,y,coat] of [[312,207,'#736456'],[333,211,'#767b6a'],[409,213,'#71677a'],[429,207,'#746457']]) {
-        ctx.save(); ctx.translate(x,y); ctx.scale(.69,.69);
-        figure(0,0,coat,'#575448'); ctx.restore();
-      }
-      figure(378,210,'#4b5353','#424747');
-    } else if (node === 'road' || node === 'bend') {
-      // The foreground changes between stretches. The distant tower stays put.
-      const first = node === 'road';
-      const houseX = first ? 305 : 254;
-      rect(houseX,92,202,115,first ? '#817569' : '#827d71');
-      shape([[houseX-14,95],[houseX+30,55],[houseX+177,55],[houseX+212,95]],'#616f74');
-      shape([[houseX-17,93],[houseX+29,51],[houseX+179,51],[houseX+184,57],
-             [houseX+32,57],[houseX-7,94]],'#eceee9');
-      const wx = houseX + (first ? 54 : 94);
-      rect(wx,117,50,54,'#545953');
-      rect(wx+4,121,42,46,first ? '#d0dbdb' : '#91a6ae');
-      rect(wx+24,120,4,49,'#67716d');
-      rect(wx+3,143,44,3,'#67716d');
-      if (!first) shape([[wx-17,121],[wx-3,126],[wx-8,171],[wx-22,166]],'#575a4d');
-      rect(wx-4,170,58,4,'#e6e9e4');
-      if (!first) shape([[400,219],[442,183],[482,161],[496,161],[459,194],[441,222]],'#aebbbb');
-      roadSign(first ? 578 : 408,145,false);
+      drawPupil(308,205,.92,1,'#736857','#a79a75');
+      drawPupil(330,211,1.05,1,'#657568','#b0aa8d');
+      drawPupil(429,205,.96,-1,'#6a6058','#ab9676');
+      drawPupil(408,212,1,-1,'#505c60','#9e8975');
+      drawSchoolteacher();
+      if (node === 'schoolGate') roadSign(578,145,false);
+    } else if (node === 'deepSnow') {
+      // The door fits the opening in the cottage plate until the latch lifts.
+      shape([[570,112],[616,108],[617,212],[572,215]],'#635f50');
+      shape([[575,117],[611,114],[612,153],[576,156]],'#475550');
+      shape([[576,165],[612,162],[613,205],[577,208]],'#48554f');
+      shape([[577,118],[607,116],[580,121],[578,150]],'#90917e');
+      shape([[579,158],[586,157],[586,160],[579,161]],'#c1ae84');
     } else {
-      rect(470,80,170,139,'#766d5f');
-      shape([[448,84],[498,39],[640,39],[640,83]],'#e5e7e0');
-      rect(469,81,171,6,'#585d58');
-      rect(489,109,60,52,'#4e534d');
-      rect(494,114,50,42,'#a8bdc4');
-      rect(518,113,4,44,'#686f66');
-      rect(492,134,54,4,'#686f66');
-      rect(485,158,67,5,'#e5e8e3');
-      rect(569,112,49,107,['opened','doorway'].includes(node) ? '#383933' : '#5c5145');
-      if (['opened','doorway'].includes(node)) {
-        figure(591,217,'#78634c','#a89b88');
-        if (node === 'doorway') shape([[580,214],[602,215],[562,244],[536,244]],'#9a8467');
-      }
-      shape([[80,194],[233,183],[350,164],[400,158],[404,170],[335,194],[330,206],[129,214]],'#e9ece6');
-      roadSign(408,145,false);
+      drawCottageHost(node === 'doorway');
     }
     roadSign(12,159,true);
-    drawPlayer();
+    // The lane ends in a drift. Walk behind its lip or pass in front of it.
+    const inCottageLane = place === 'lane';
+    const behindDrift = player.y < 254 - player.x * .04;
+    if (!inCottageLane || behindDrift) drawPlayer();
+    if (inCottageLane) {
+      shape([[257,242],[321,235],[381,234],[428,230],[479,231],[518,225],
+             [549,226],[572,222],[596,225],[536,231],[481,236],[422,234],
+             [378,239],[331,239],[279,246]],'#d5dcc9');
+      shape([[416,234],[482,235],[534,230],[559,229],[482,238]],'#a4b5a8');
+      if (node === 'doorway') {
+        shape([[580,216],[603,214],[560,246],[533,247]],'#716d5a');
+        shape([[580,215],[602,213],[559,242],[533,244]],'#a89979');
+        shape([[583,217],[594,215],[552,240],[545,241]],'#867a60');
+      }
+      if (!behindDrift) drawPlayer();
+    }
     return;
   }
   if (place === 'bridge') {
-    if (!castleDaylight(node)) {
-      ctx.clearRect(0,0,640,290);
-      drawPlayer();
+    ctx.clearRect(0,0,640,290);
+    const daylight = castleDaylight(node);
+    if (daylight) roadSign(578,150,false);
+    drawPlayer();
+    if (!daylight) {
       for (let i=0;i<108;i++) {
         const near = i % 3 === 0;
         const x = (i*71 + time*(near ? .012 : .005)) % 640;
         const y = (i*i*17 + i*11 + time*(near ? .031 : .016)) % 290;
         rect(Math.floor(x),Math.floor(y),1,near ? 2 : 1,near ? '#d8e0df' : '#aab6be');
       }
-      return;
     }
-    const sky = ctx.createLinearGradient(0,0,0,230);
-    sky.addColorStop(0,'#8398a1');
-    sky.addColorStop(1,'#e1ded0');
-    rect(0,0,640,290,sky);
-    const stone = '#667579';
-    const ridge = '#85979c';
-    // Keep the roofline above the fog so it can be picked out from the bridge.
-    rect(205,48,77,22,stone);
-    rect(211,35,14,26,stone);
-    shape([[208,36],[218,19],[228,36]],stone);
-    rect(249,31,18,30,stone);
-    for (let x=249;x<267;x+=7) rect(x,26,4,7,stone);
-    shape([[225,49],[234,39],[250,39],[256,49]],stone);
-    for (let x=211;x<280;x+=11) rect(x,53,3,5,'#414f55');
-    shape([[0,140],[102,106],[163,112],[212,65],[246,60],[281,64],
-           [302,75],[370,95],[640,99],[640,231],[0,231]],ridge);
-    // A cut-paper treeline breaks the outline of the hill.
-    for (let i=0;i<38;i++) {
-      const baseX = i*18 + (i%3)*3;
-      const baseY = 146 + Math.round(9*Math.sin(i*.39));
-      const height = 11 + (i*7)%16;
-      shape([[baseX-7,baseY],[baseX-3,baseY-7],[baseX-5,baseY-7],
-             [baseX,baseY-height],[baseX+6,baseY-5],[baseX+3,baseY-5],[baseX+8,baseY]],
-            '#738891');
-    }
-    const snow = '#d8dcd8';
-    shape([[0,184],[105,148],[202,159],[318,140],[435,154],[551,121],[640,131],[640,290],[0,290]],snow);
-    // A level bridge in elevation. The snow on the deck meets the inn threshold.
-    rect(0,219,640,71,'#869da6');
-    rect(0,229,640,48,'#aaafb0');
-    rect(0,277,352,9,'#4d4c4a');
-    for (let x=19;x<350;x+=108) {
-      rect(x,285,10,5,'#474b4a');
-      shape([[x+9,294],[x+9,287],[x+18,284],[x+29,284]],'#545857');
-    }
-    shape([[314,282],[373,228],[640,221],[640,290],[305,290]],snow);
-    rect(0,225,355,52,snow);
-    for (let x=9;x<350;x+=58) {
-      rect(x,189,6,39,'#525754');
-      rect(x-1,187,8,3,snow);
-    }
-    rect(0,193,354,5,'#505858');
-    rect(0,191,354,2,snow);
-    // K. is 80 pixels tall. The inn door has 108 pixels of clearance.
-    rect(381,83,259,144,'#776957');
-    for (let y=95;y<227;y+=15) rect(381,y,259,2,'#655b51');
-    rect(393,81,8,148,'#544e46');
-    rect(626,78,8,152,'#544e46');
-    rect(572,13,20,44,'#655e58');
-    rect(569,10,26,5,snow);
-    shape([[362,86],[423,30],[640,30],[640,89]],'#414951');
-    shape([[359,84],[421,25],[640,25],[640,34],[426,34],[369,86]],snow);
-    rect(374,85,266,6,'#504b44');
-    rect(381,224,259,9,'#5e5b53');
-    rect(440,116,61,117,'#534b42');
-    rect(446,122,49,108,'#433d38');
-    rect(449,125,43,103,'#785f4b');
-    rect(454,131,33,37,'#56483b');
-    rect(454,178,33,43,'#65513f');
-    rect(482,172,6,3,'#d3b782');
-    rect(435,230,71,5,'#a49b88');
-    rect(529,116,64,61,'#4b453d');
-    rect(534,121,54,51,'#d4c6a8');
-    rect(558,119,4,55,'#72614a');
-    rect(532,144,57,4,'#72614a');
-    rect(526,175,70,4,snow);
-    rect(389,101,36,3,'#423e39');
-    rect(393,104,2,8,'#46423b');
-    rect(417,104,2,8,'#46423b');
-    rect(390,112,33,22,'#55493c');
-    // A little bridge painted on the inn sign.
-    rect(394,122,25,2,'#ccb58b');
-    for (const x of [397,405,414]) rect(x,119,2,10,'#ccb58b');
-    roadSign(37,152,false);
-    drawPlayer();
     return;
   }
   const morning = place === 'morningInn';
@@ -521,7 +468,10 @@ function drawCastleScene(ctx, place, node, player, time, resting = false) {
     shape([[350,84],[368,83],[365,86],[354,87]],'#f0c788');
   }
   const receiverRaised = place === 'call' && ['survey','callback','confirm'].includes(node);
-  if (!receiverRaised) {
+  if (receiverRaised) {
+    shape([[139,98],[138,126],[142,146],[149,155],[155,157],[162,145],
+           [164,144],[157,158],[153,160],[148,157],[140,147],[136,126],[137,98]],'#293438');
+  } else {
     rect(131,75,6,24,'#222727');
     rect(130,95,9,5,'#222727');
   }

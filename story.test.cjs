@@ -26,3 +26,26 @@ test('every playable path has English copy and reaches the cottage door', () => 
   visit('arrival', []);
   assert.equal(visited.size, Object.keys(story).length);
 });
+
+test('morning signs link neighbouring places in both directions', () => {
+  const stops = ['bridge', 'school', 'road', 'lane'];
+  const story = globalThis.CastleStory;
+  for (const [index, place] of stops.entries()) {
+    const exits = globalThis.CastlePassages[place];
+    const neighbours = Object.entries(exits).map(([sign, [entry, x]]) => {
+      assert.ok(globalThis.CastleObjects[sign]);
+      assert.ok(globalThis.castleDaylight(entry));
+      const destination = story[entry][0];
+      assert.ok(x > 0 && x < (destination === 'road' ? globalThis.CastleRoadWidth : 640));
+      return destination;
+    });
+    assert.deepEqual(neighbours.sort(), [stops[index-1], stops[index+1]].filter(Boolean).sort());
+  }
+  const farewell = story.address[2].farewell;
+  assert.equal(story[farewell][0], 'school');
+  assert.equal(globalThis.CastleEncounters[farewell], 'schoolExit');
+  assert.equal(story.road[0], story.bend[0]);
+  assert.equal(globalThis.CastleStarts.bend.node, 'bend');
+  assert.equal(story.deepSnow[0], story.opened[0]);
+  assert.equal(globalThis.CastleEncounters[story.deepSnow[2].knock], 'host');
+});

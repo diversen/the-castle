@@ -41,7 +41,7 @@ footer { text-transform:none; letter-spacing:normal; }
 #transcript blockquote { margin:0 0 12px; padding-left:12px; border-left:2px solid var(--gold); font-style:italic; }
 
 .scene-art { position:relative; }
-#objects { position:absolute; inset:0; pointer-events:none; }
+#objects { position:absolute; inset:0; overflow:clip; pointer-events:none; }
 #objects button { position:absolute; opacity:0; padding:0; }
 #objects button:focus-visible { opacity:1; outline:2px solid var(--gold); background:#19201ee0; color:var(--paper); text-align:center; font:13px system-ui,sans-serif; }
 #info { position:absolute; top:8px; left:8px; max-width:calc(100% - 16px); }
@@ -58,7 +58,25 @@ footer { text-transform:none; letter-spacing:normal; }
 #wall-portrait[data-daylight="true"] { filter:none; }
 .portrait-detail { display:block; width:min(132px,100%); margin:0 auto 12px; }
 
-#room[data-night-bridge="true"] { background: #26353c url("bridge-night.svg") center / 100% 100% no-repeat; }
+#room[data-exterior]:where(:not([data-exterior=""])) {
+  background-color:#a5b4aa;
+  background-image:var(--foreground), var(--landscape);
+  background-position:center;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+#room { --foreground:none; --landscape:url("village-winter.svg"); }
+#room[data-exterior="bridge-night"], #room[data-exterior="bridge-day"] { --landscape:url("bridge-night.svg"); }
+#room[data-exterior="bridge-day"] { --foreground:url("bridge-morning.svg"); }
+#room[data-exterior="school"] { --foreground:url("village-school.svg"); }
+#room[data-exterior="road"] {
+  background-image:url("village-bend.svg"), url("village-road.svg"), var(--landscape);
+  background-size:175% 100%, 175% 100%, 100% 100%;
+}
+#room[data-exterior="cottage"] {
+  --foreground:url("village-cottage.svg");
+  --landscape:linear-gradient(172deg,#859894 0%,#bdc6b7 48%,#dce0cd 59%,#b6c4b8 100%);
+}
 
 /* Light behind the engraved surface changes when K. wakes in the morning. */
 #room[data-inn-light="night"], #room[data-inn-light="day"] {

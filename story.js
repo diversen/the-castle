@@ -15,14 +15,15 @@ globalThis.CastleStory = {
   silence:   ['call', 'narrator', { sleepAgain: 'callback' }],
   callback:  ['call', 'narrator', { listenOn: 'confirm' }],
   confirm:   ['call', 'schwarzer', { rest: 'morning' }],
-  morning:   ['bridge', 'narrator', { setOut: 'schoolyard' }],
+  morning:   ['bridge', 'narrator', {}, 'schoolyard'],
   schoolyard: ['school', 'narrator', { greet: 'greeting' }],
   greeting:   ['school', 'teacher', { stranger: 'stranger', count: 'count' }],
   stranger:   ['school', 'teacher', { count: 'count' }],
   count:      ['school', 'teacher', { visit: 'address' }],
-  address:    ['school', 'teacher', { farewell: 'road' }],
-  road:       ['lane', 'narrator', {}, 'bend'],
-  bend:       ['lane', 'narrator', { turn: 'deepSnow' }],
+  address:    ['school', 'teacher', { farewell: 'schoolGate' }],
+  schoolGate: ['school', 'narrator', {}, 'road'],
+  road:       ['road', 'narrator', {}, 'bend'],
+  bend:       ['road', 'narrator', {}, 'deepSnow'],
   deepSnow:   ['lane', 'narrator', { knock: 'opened' }],
   opened:     ['lane', 'narrator', { requestRest: 'doorway' }],
   doorway:    ['lane', 'narrator', {}]
@@ -33,11 +34,13 @@ globalThis.CastleObjects = {
   bridge: { bounds: [8,191,315,16], stand: [142,242] },
   hill: { bounds: [192,12,104,79], stand: [175,242] },
   exit: { bounds: [8,98,43,104], stand: [41,223] },
-  villageRoad: { bounds: [34,146,56,62], stand: [66,242] },
+  villageRoad: { bounds: [572,145,56,62], stand: [591,242] },
   returnSign: { bounds: [10,158,52,57], stand: [42,236] },
   teacher: { bounds: [356,131,42,82], stand: [337,225] },
-  roadEnd: { bounds: [572,142,58,65], stand: [601,237] },
-  lane: { bounds: [393,126,75,91], stand: [420,237] },
+  schoolExit: { bounds: [572,142,58,65], stand: [601,237] },
+  followRoad: { bounds: [572,142,58,65], stand: [730,237] },
+  lane: { bounds: [882,142,56,62], stand: [903,237] },
+  host: { bounds: [567,108,53,110], stand: [556,232] },
   window: { bounds: [484,106,70,65], stand: [508,231] },
   door: { bounds: [440,116,61,117], stand: [470,242] },
   innkeeper: { bounds: [309,120,35,82], stand: [299,216] },
@@ -55,11 +58,20 @@ globalThis.CastleEncounters = {
   arrival: 'bridge', listen: 'bridge', threshold: 'innkeeper', loft: 'loft', stove: 'sack',
   asleep: 'sack', wake: 'schwarzer', leave: 'schwarzer', survey: 'phone', waiting: 'phone', callback: 'phone', wait: 'phone',
   morning: 'villageRoad', schoolyard: 'teacher', greeting: 'teacher', stranger: 'teacher',
-  count: 'teacher', address: 'teacher', road: 'roadEnd', bend: 'lane', opened: 'window', deepSnow: 'window', doorway: 'window',
+  count: 'teacher', address: 'teacher', schoolGate: 'schoolExit', road: 'lane', bend: 'lane', opened: 'host', deepSnow: 'window', doorway: 'host',
   protest: 'phone', silence: 'phone', confirm: 'phone'
 };
 
-globalThis.castleDaylight = node => node === 'morning' || ['school', 'lane'].includes(CastleStory[node][0]);
+globalThis.castleDaylight = node => node === 'morning' || ['school', 'road', 'lane'].includes(CastleStory[node][0]);
+
+// Signs join neighbouring places. Each arrival stands just inside the corresponding exit.
+globalThis.CastleRoadWidth = 1120;
+globalThis.CastlePassages = {
+  bridge: { villageRoad: ['schoolyard', 80] },
+  school: { returnSign: ['morning', 570], schoolExit: ['road', 80] },
+  road: { returnSign: ['schoolGate', 567], lane: ['deepSnow', 78] },
+  lane: { returnSign: ['bend', 902] }
+};
 
 // The two morning locations share a story beat but have different entrances.
 globalThis.CastleStarts = {
@@ -72,6 +84,7 @@ globalThis.CastleStarts = {
   morningBridge: { node: 'morning', location: 'bridge', at: CastleObjects.door.stand },
   school:        { node: 'schoolyard', location: 'village', at: [95,241] },
   road:          { node: 'road', location: 'village', at: [95,241] },
-  lane:          { node: 'deepSnow', location: 'village', at: CastleObjects.lane.stand },
+  bend:          { node: 'bend', location: 'village', at: [865,241] },
+  lane:          { node: 'deepSnow', location: 'village', at: [78,241] },
   cottage:       { node: 'opened', location: 'village', at: CastleObjects.window.stand }
 };

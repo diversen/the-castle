@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-480 0 1120 290">
+  <defs>
+    <pattern id="cuts" width="20" height="9" patternUnits="userSpaceOnUse"><path d="m-2 9 15-7m-1 7 9-4" stroke="#38494a" stroke-width=".9"/></pattern>
+    <pattern id="grain" width="55" height="18" patternUnits="userSpaceOnUse"><path d="m0 15 55-3m-50-6 24-2m5 4 15-2" fill="none" stroke="#849183" stroke-width=".8"/></pattern>
+  </defs>
+  <!-- A leaning gable and a barn leave only a slit of daylight between them. -->
+  <path d="m200 195 117-32 85 4 48 14-36 22-96 9z" fill="#96a89d"/>
+  <path d="m424 211 43-39 27-46 16-3-21 47-40 49-62 19z" fill="#9aaea4"/>
+  <path d="m436 208 40-39 20-36-11 35-30 36z" fill="#dbe0cd"/>
+  <path d="m232 105 49-57 115 12 18 46-2 86-181 14z" fill="#8b9686"/>
+  <path d="m231 106 52-57 45 48 3 100-100 9z" fill="#a4a894"/>
+  <path d="m330 103 79 6 4 84-82 5z" fill="#65736a"/>
+  <path d="m330 103 79 6 4 84-82 5z" fill="url(#grain)"/>
+  <path d="m354 63-1-34 14 2 2 33z" fill="#455657"/><path d="m351 30 20 2-1-5-20-2z" fill="#d7d9c4"/>
+  <path d="m217 111 62-67 119 11 24 54-93-3-46-50-53 58z" fill="#48595a"/>
+  <path d="m282 48 114 10 22 47-86-5z" fill="url(#cuts)"/>
+  <path d="m217 107 60-68 123 12 7 16-119-15 44 48-7 .5-45-46-54 59z" fill="#d6dac7"/>
+  <path d="m279 65 1 28-19 2z" fill="#6c7c71"/><path d="m266 90 11-16-.5 16z" fill="#405355"/>
+  <path d="m236 112 6-1-1 87-7 1zm83-9 7 .5 3 91-7 1z" fill="#56665f"/>
+  <path d="m254 120 47-3 1 45-49 3z" fill="#3a4b4d"/><path d="m259 124 37-2 .5 36-38 3z" fill="#99ada7"/>
+  <path d="m260 125 11-1-13 18zm36 17-.5 15-18 2z" fill="#c7d1bf"/>
+  <path d="m277 123 1 36m-21-18 40-2" stroke="#52645f" stroke-width="2.5"/>
+  <path d="m250 166 56-4-3 5-56 3z" fill="#d7dcc9"/>
+  <path d="m249 120 9 4-12 43-15-7 12-41z" fill="#465752" stroke="#829080"/>
+  <path d="m245 125 6 2-9 28-5-2zm-7 26 9 3m-5-21 10 3" fill="none" stroke="#9d9d85"/>
+  <path d="m352 125 31 3 1 64-32 2z" fill="#3e5051"/>
+  <path d="m356 130 22 1 1 56-23 1z" fill="#52635c"/>
+  <path d="m352 192 38-3 15 5-56 4z" fill="#c6cfba"/>
+  <path d="m530 107 110-28v107l-120-16z" fill="#53635f"/>
+  <path d="m530 107 110-28v107l-120-16z" fill="url(#grain)"/>
+  <path d="m510 113 56-59 74-8v36z" fill="#3d5053"/><path d="m505 115 59-66 76-9v10l-72 8-51 57z" fill="#cdd3bf"/>
+  <path d="m535 115 6-1-9 52-5-.5zm79-22 8-2-5 86-7-1z" fill="#34484b"/>
+  <!-- A cartwheel with one broken spoke rests against the barn. -->
+  <g transform="translate(594 155) skewX(-11)" fill="none">
+    <ellipse rx="24" ry="26" stroke="#374a4b" stroke-width="4"/>
+    <path d="m-22-5 43 10m-20-30-2 49m-15-41 27 29m-29 6 32-36" stroke="#465752" stroke-width="2"/>
+    <path d="M-23-7q6-22 25-18l7 2" stroke="#c0c7b3" stroke-width="2"/>
+    <circle r="4" fill="#384748" stroke="#86907d"/>
+  </g>
+  <path d="m511 169 45-4 84 9v19l-60-8-65-10z" fill="#d4d9c6"/>
+  <path d="m0 243 179-28 173-10-120 13-177 25zm256 6 91-14 87-32-51 28-47 11z" fill="#a2b3a6"/>
+</svg>

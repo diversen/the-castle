@@ -16,8 +16,8 @@ globalThis.castleLocales.en = {
     text: 'It was late in the evening when K. arrived. The village lay deep in snow. Nothing could be seen of the castle hill. Mist and darkness surrounded it, and not even the faintest glimmer of light gave any hint of the great castle. For a long time K. stood on the wooden bridge that led from the country road into the village, looking up into what seemed to be emptiness.'
   },
   subjects: {
-    villageRoad: 'The village road', returnSign: 'Back to the bridge', teacher: 'The schoolteacher',
-    roadEnd: 'Follow the road', lane: 'The narrow lane', window: 'The cottage window',
+    villageRoad: 'To the village school', returnSign: 'Back to the bridge', teacher: 'The schoolteacher',
+    schoolExit: 'To the village road', followRoad: 'Follow the road', lane: 'Into the snowy lane', window: 'The cottage window', host: 'The man in the doorway',
     portrait: 'The dark portrait', heater: 'The stove', beer: 'The beer mugs', lamp: 'The hanging lamp', stick: 'The knotted stick', loft: 'The loft ladder', hill: 'The castle hill', exit: 'Back to the bridge', door: 'The Bridge Inn', phone: 'Schwarzer at the telephone', bridge: 'The bridge', innkeeper: 'The innkeeper', sack: 'The straw sack', schwarzer: 'Schwarzer' },
   // Object descriptions paraphrase Das Schloß, chapter I (1926), pp. 1–2, 6, 9–12.
   // https://de.wikisource.org/wiki/Das_Schlo%C3%9F/Das_erste_Kapitel
@@ -28,6 +28,8 @@ globalThis.castleLocales.en = {
     lamp: 'By this light a man lying on the floor can make out the faces at the tables. The far wall is harder to see.',
     stick: 'The wood is knotted. K. kept the stick within reach even when he lay down to sleep.'
   },
+  returnTo: { school: 'Back to the bridge', road: 'Back to the school', lane: 'Back to the bend' },
+  teacherRecall: 'The teacher has turned back to his pupils. K. remembers the address: the butcher’s house in Swan Lane.',
   wallPhone: 'The wall telephone',
   dayDetails: {
     // Adapted from the morning view in chapter I, pp. 12–14.
@@ -52,13 +54,12 @@ globalThis.castleLocales.en = {
   starts: {
     arrival: 'Arrival on the bridge', inn: 'Evening at the inn', stove: 'Bedding by the stove',
     waking: 'Schwarzer wakes K.', phone: 'The telephone call', morningInn: 'Morning at the inn',
-    morningBridge: 'The bridge in daylight', school: 'The village school', road: 'The main road',
+    morningBridge: 'The bridge in daylight', school: 'The village school', road: 'The village road', bend: 'The bend',
     lane: 'The snowy lane', cottage: 'At the cottage door'
   },
   restart: 'Begin again',
   choices: 'Choose a reply or action',
   end: 'At the cottage door',
-  mainRoad: 'The village road',
   morningView: 'In daylight the hill is visible from the inn, with the castle windows high above the bridge.',
   speakers: { teacher: 'The schoolteacher', narrator: 'Narrator', k: 'K.', landlord: 'The innkeeper', schwarzer: 'Schwarzer' },
   places: {
@@ -67,7 +68,8 @@ globalThis.castleLocales.en = {
     bridge: ['The wooden bridge', 'Snow falls on a low wooden bridge. Beyond the bridge, two castle towers rise out of the mist. An inn window glows nearby.'],
     inn: ['The Bridge Inn', 'A stove warms the room. Two men sit at their beer. A ladder leads to the loft.'],
     school: ['The village school', 'Beside the chapel, children crowd around a slight, upright teacher at the school gate.'],
-    lane: ['Beyond the bend', 'The road skirts the hill. A narrow lane runs beside a cottage with a frosted window.'],
+    road: ['The village road', 'The road runs past a woodshed and bends between two gables. One small window shines on the distant tower.'],
+    lane: ['The snowy lane', 'High banks of snow shut out the hill. A single frosted window looks onto the lane.'],
     call: ['The telephone', 'The telephone hangs above K.’s bedding. The men have turned their chairs to watch.']
   },
   // Morning walk, freely adapted from chapter I, pp. 13–20.
@@ -77,6 +79,7 @@ globalThis.castleLocales.en = {
     stranger: '“You don’t care for it, then? None of the strangers do.” He said it as though K. had already answered.',
     count: '“How should I know the Count?” Then, in French, so the children would not follow: “Please remember who is listening.”',
     address: '“There’s no difference here between the village people and the castle. I live with the butcher in Swan Lane.” He gave K. the address and waited.',
+    schoolGate: 'The teacher turned back to his pupils. A child took his hand. Beyond the gate the village road lay empty.',
     road: 'An upstairs window was frozen to the edges. Beyond the roofs K. could just make out a little square of sunlight on the tower.',
     bend: 'A shutter hung by one hinge. Beyond it, between the chimneys, the same little window shone.',
     deepSnow: 'In the side lane the snow closed over his boots. After a few steps it took all his strength to lift a foot. He stopped beside a cottage. There was a window within throwing distance.',
@@ -100,10 +103,10 @@ globalThis.castleLocales.en = {
     morning: 'K. stepped out into the morning. Above the rooftops, one of the castle windows caught the sun.'
   },
   actions: {
-    setOut: 'Take the road past the chapel.', greet: '“Good morning, sir.”',
+    greet: '“Good morning, sir.”',
     stranger: '“I only arrived last night.”', count: '“Do you know the Count?”',
     visit: '“May I come and see you? I hardly know anyone here.”', farewell: '“Then I shall come.”',
-    turn: 'Leave the main road and try the lane.', knock: 'Toss a snowball against the window.',
+    knock: 'Toss a snowball against the window.',
     listen: 'Stand a little longer and look up.', enter: 'Cross to the inn and ask for a bed.',
     accept: '“Straw will do. Thank you.”', fetch: 'Carry the sack down to the stove.', sleep: 'Lie down and close your eyes.',
     permit: '“Leave? From whom?”', name: '“My name is K. I am the land surveyor the Count sent for.”',

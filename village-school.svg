@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <defs>
+    <pattern id="slates" width="30" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-26)"><path d="M0 11h30M7 0v5m16 0v6M0 5h30" fill="none" stroke="#85918a" stroke-width=".8"/></pattern>
+    <pattern id="lime" width="51" height="30" patternUnits="userSpaceOnUse"><path d="m3 22 14-5m-9 7 9-4m14-14 9-4" stroke="#616f68" opacity=".6" stroke-width=".7"/></pattern>
+    <g id="window"><path d="m-2-2 31-1v37l-30 2z" fill="#414f50"/><path d="m2 1 23-1v29l-23 2z" fill="#9eaea7"/><path d="m2 19 14-17h4L3 27zm12 9L25 13v7l-7 8z" fill="#ccd1bd"/><path d="m11 0 3-.2v30h-3zm-10 13 25-1v2L2 16z" fill="#4f5f5c"/><path d="m-4 34 35-2-2 3-35 2z" fill="#d6dac6"/></g>
+    <pattern id="pales" width="14" height="60" patternUnits="userSpaceOnUse" y="150"><path d="m3 53 1-47 3-5 4 4-2 48z" fill="#485a58"/><path d="m5 7 2-4 2 2-2 18z" fill="#aab4a6"/></pattern>
+  </defs>
+  <!-- Bell opening and an unadorned plank door on the squat village chapel. -->
+  <path d="M0 104 53 69l71 37-2 89-122 9z" fill="#a6aa99"/>
+  <path d="M0 104 53 69l71 37-2 89-122 9z" fill="url(#lime)"/>
+  <path d="m0 92 53-34 83 48-5 7-80-44L0 103z" fill="#495859"/>
+  <path d="m0 91 52-36 86 49-6 3-79-43L0 97z" fill="#dadbc7"/>
+  <path d="m28 72 1-25 15-8 10 5 1 18-7 5-1-18-10 4-1 16z" fill="#57655f"/>
+  <path d="m22 48 13-18 22 10-2 6-18-7z" fill="#38494b"/>
+  <path d="m35 51 7-3 2 9 3 2-13 4 2-4z" fill="#354548"/>
+  <path d="m52 194 2-48q0-11 12-18 13 6 13 19l-1 45z" fill="#606d65"/>
+  <path d="m56 193 1-46q1-10 9-14 9 6 9 15l-1 44z" fill="#344449"/>
+  <path d="m60 150 1 38m9-47-1 46m-12-27 17-1m-20 35 27-2" fill="none" stroke="#849184"/>
+  <path d="m6 151 1-26 10-5 2 28z" fill="#4b5b59"/><path d="m12 123-.5 26m-5-11 11-2" stroke="#a6b1a0"/>
+  <path d="m0 201 120-11 19 3-61 8-78 7z" fill="#c7ceba"/>
+  <path d="m0 204 53-4-32 11-21 3zm70-7 42-5-38 12-23 2z" fill="#839990"/>
+
+  <!-- Long schoolroom with tall, evenly spaced sashes and a lean-to porch. -->
+  <path d="m331 94 309-15v101l-305 8z" fill="#989e8d"/>
+  <path d="m331 94 309-15v101l-305 8z" fill="url(#lime)"/>
+  <path d="m314 100 41-45 285-16v46z" fill="#536365"/>
+  <path d="m314 100 41-45 285-16v46z" fill="url(#slates)"/>
+  <path d="m313 96 40-45 287-17v10l-280 17-34 34zm105-17 32-20 111-8-104 12z" fill="#d6d8c6"/>
+  <path d="m312 99 328-20v9L323 107z" fill="#39494b"/>
+  <path d="m333 106 307-18v7l-121 8-4 5-4-4-130 7-9 7-3-5-35 3z" fill="#58665e" opacity=".65"/>
+  <path d="m569 47-2-27 15-2 2 29z" fill="#53605d"/><path d="m563 21 23-2-2-5-23 3z" fill="#c8cbb7"/>
+  <path d="m335 107 37-3 1 77-37 1z" fill="#54635c"/><path d="m342 115 24-2 2 66-27 1z" fill="#39494a"/>
+  <use href="#window" x="386" y="115"/><use href="#window" x="441" y="111"/><use href="#window" x="496" y="108"/><use href="#window" x="551" y="105"/><use href="#window" x="606" y="102"/>
+  <path d="m332 180 308-12v13l-309 8z" fill="#67766e"/>
+  <path d="m465 159 12-.5 1-5 7-.5m-22 12 13-.5m69-8 15-1 1-4 11-1" fill="none" stroke="#798476"/>
+  <path d="m373 184 40-1-9 5-56 7-21-2z" fill="#dae0cd"/>
+
+  <!-- The teacher stands in the break between these two stretches of fence. -->
+  <path d="m197 169 140-4v4l-140 6zm202-6 241-8v4l-241 9z" fill="#576965"/>
+  <path d="M196 151h142v53H196zm204-3 240-4v53l-240 4z" fill="url(#pales)"/>
+  <path d="m332 198 1-53 7-2 2 54zm62-2 2-53 7-3 1 55z" fill="#394b4c"/>
+  <path d="m330 145 7-5 8 3-4 3-10 2zm63-2 7-5 7 3-4 3z" fill="#d3d6c3"/>
+  <path d="m196 201 133-5-56 9-91 4zm203-3 161-6-96 12-78 2z" fill="#8fa298" opacity=".7"/>
+  <path d="m312 218 6-3 5 .3-4 2zm13 1 6-3 4 1-4 2zm81-1 6-3 5 1-5 2zm-44 9 5-3 5 .5-6 3z" fill="#8e9e95"/>
+</svg>

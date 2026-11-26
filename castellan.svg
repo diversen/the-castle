@@ -1,31 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 148">
-  <!-- A bowed profile with the sitter's left hand spread over his hair. -->
-  <path fill="#3a2e29" d="M0 0h120v148H0z"/>
-  <path fill="none" stroke="#a38a65" stroke-width="2" d="M4 4h112v140H4z"/>
-  <path fill="#54483c" d="M8 8h104v132H8z"/>
-  <path fill="#675848" d="M10 10h100v102L87 85 51 64 10 87z"/>
-  <!-- The shoulders rise around the lowered head. -->
-  <path fill="#303739" d="M9 139v-20q2-19 20-26l19-11 25 4 17 12q15 6 20 25v16z"/>
-  <path fill="#505453" d="m29 94 18-11 17 13-9 28-12-15-10 2z"/>
-  <path fill="#b1a28a" d="m56 89 23 3-8 34-13-22z"/>
-  <g transform="rotate(31 66 66)">
-    <!-- The forehead leans out over a heavy, curved nose. -->
-    <path fill="#c09271" d="M40 57q-2-23 18-27 21-5 30 14l2 12-2 6q1 5 7 11 2 4-7 5l-2 9-15 6-22-10z"/>
-    <path fill="#dbad87" d="M68 41q12-4 17 5l3 10-5 5-13-1z"/>
-    <path fill="#564039" d="m72 60 12-2 4 3-6 2-9 1z"/>
-    <path fill="#704d40" d="m76 66 7-2 3 1-6 2z"/>
-    <path fill="#aa795e" d="m84 65 1 8 7 1-4 3-7-2z"/>
-    <!-- Hair and full beard form separate masses, with silver along the jaw. -->
-    <path fill="#363331" d="M38 73q-12-13-7-32 4-17 22-21 20-5 33 10l1 9q-8-5-15-3-10 2-13 11l-8 11-2 14z"/>
-    <path fill="#696159" d="M34 50q0-22 20-25-13 7-15 21l-4 13zm19-15q13-14 25-5-12-1-20 8z"/>
-    <path fill="#9a725e" d="M48 59q-6-7-10 0-1 10 8 12l4-4z"/>
-    <path fill="#494440" d="m48 64 6 7q9 9 18 8l7-4 7 2 2 9-4 9-1 9-7-4-1 8-8-4-3 5-11-9q-9-9-11-21z"/>
-    <path fill="#797068" d="m46 75 9 13 8 6-9-3 5 10q-10-7-13-18zm19 11 8 8 7-4-6 10zm8-9 8-4 7 4-5 3z"/>
-    <path fill="#3b3331" d="m82 81 6-1-1 2-5 1z"/>
+  <defs>
+    <pattern id="gouges" width="19" height="13" patternUnits="userSpaceOnUse">
+      <path d="m-2 11 14-8m-7 11 12-7m-1-5 6-3" fill="none" stroke="#354345" stroke-width=".85"/>
+    </pattern>
+  </defs>
+  <!-- Worn mitres enclose the same print on the wall and in the close-up. -->
+  <path fill="#293439" d="M0 0h120v148H0z"/>
+  <path fill="#78796a" d="M2 2h116l-6 6H8v132l-6 6z"/>
+  <path fill="#424944" d="m118 2-6 6v132H8l-6 6h116z"/>
+  <path fill="none" stroke="#b2a389" stroke-width=".85" d="m5 4 80 .4m-81 4 .5 80m4 54 66 .4m41-96-.5 62"/>
+  <path fill="#808576" d="M9 9h102v130H9z"/>
+  <path fill="#636f67" d="M9 9h102v35L96 54l12-17-27 19-51 23-21 22z"/>
+  <path fill="url(#gouges)" d="M9 9h102v18L72 48 29 69 9 83z"/>
+  <path fill="#939787" d="m75 54 31-23-15 15zm17 3 16-12-9 10z"/>
+
+  <!-- Sloping shoulders cradle the beard. The light collar separates it from the coat. -->
+  <path fill="#283438" d="M9 139v-25l11-16 25-16 16-3 26 11 17 14 7 19v16z"/>
+  <path fill="#515e59" d="m12 126 11-23 25-21 8 3-10 16-7 2 2 5-21 24z"/>
+  <path fill="#a1a393" d="m51 88 17-3 14 10-14 29-13-19z"/>
+  <path fill="#47534f" d="m82 94 7 4-3 11 4 3-22 21 11-19z"/>
+  <path fill="#66726a" d="m89 104 12 8 5 11-10-10zm-3 14 13 14-9-5z"/>
+
+  <!-- The tilted brow, nose and beard make a single downward-facing profile. -->
+  <g transform="rotate(33 64 67)">
+    <path fill="#bdab8f" d="m40 55 2-15 12-11 16-1 14 6 6 14-1 13 3 7 6 5-3 3-7 1-2 10-14 9-23-10-9-17z"/>
+    <path fill="#d2bea0" d="m64 43 12-7 8 4 4 13-6 5-10-1zm13 23 5-3 3 6 8 5-10-2z"/>
+    <path fill="#8d8270" d="m52 56 12-9 8 9-3 10 6 10-13-4-9-9z"/>
+    <path fill="#354043" d="m69 58 8-3 9 2 2 3-9-1-8 4zm7 7 8-3 2 1-6 4z"/>
+    <path fill="#283337" d="m32 68-5-14 3-17 10-12 17-7 17 2 12 8 3 12-11-5-12 2-9 9-5 16-7 7-5 7z"/>
+    <path fill="#788277" d="m32 50 3-13 13-10-9 12zm9-5 9-15 14-6-10 8zm14-7 14-11 11 3-12 2z"/>
+    <path fill="#a99a82" d="m41 59 5-3 6 4-4 11-6-2z"/>
+    <path fill="#344043" d="m47 66 6 3 7 8 11 2 8-5 9 3 1 11-5 8-2 13-6-6-2 10-7-5-2 5-13-12-8-16-2-12z"/>
+    <path fill="#727d73" d="m45 75 10 13 7 5-9-3 5 12-9-11zm13 9 9 5 6 1-7 2zm6 11 8 6 10-7-8 12zm10-15 7-5 7 4-7-1z"/>
+    <path fill="#9ba091" d="m47 80 7 9-5-3zm12 14 8 7-3-1zm16 6 6-7-3 6z"/>
   </g>
-  <!-- Bent forearm, cuff, palm and four separated fingers. -->
-  <path fill="#404747" d="m12 113 11-27 9-32 11 3-5 42-8 24-12 4z"/>
-  <path fill="#b8aa94" d="m30 62 3-11 12 4-3 11z"/>
-  <path fill="#be9172" stroke="#745443" stroke-width="1" stroke-linejoin="round" d="m32 53 2-12 5-12 4-9q2-3 4 0l-4 14 9-15q3-4 5-1l-8 18 13-15q3-2 4 1L54 41l12-9q3-1 3 2L53 50l-5 5 7-2q4 0 3 3l-14 7-8-4z"/>
-  <path fill="#d2a584" d="m36 43 5-10-2 12 4 7-4 4z"/>
+
+  <!-- The wrist meets the temple; slivers of dark hair separate the fingers. -->
+  <path fill="#3d4a4a" d="m10 113 11-25 10-34 14 4-5 43-11 27-14 2z"/>
+  <path fill="#788178" d="m14 109 10-21 5-18-3 26zm14 7 7-15 3-22 1 24z"/>
+  <path fill="#acb09e" d="m28 64 4-13 14 4-4 13z"/>
+  <path fill="#beaa8c" stroke="#534f47" stroke-width="1.1" d="m31 54 2-13 6-13 5-9 3 1-4 16 10-18 4-1 1 3-9 19 14-17 3 1-1 4-12 17 13-10 3 1-1 3-15 15-5 4 8-2 2 2-3 3-13 6-8-5z"/>
+  <path fill="#decaab" d="m35 43 6-12-3 14 3 6-3 5zm11-4 8-13-6 14zm8 6 10-8-8 8z"/>
+  <path fill="#938673" d="m40 58 6-8 6-3-6 7-1 5z"/>
 </svg>

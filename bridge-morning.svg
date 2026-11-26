@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <!-- Day breaks over the same bridge timbers and inn as the night plate below. -->
+  <defs>
+    <linearGradient id="dawn" x2=".15" y2="1"><stop stop-color="#849796"/><stop offset=".55" stop-color="#c5ccbb"/><stop offset="1" stop-color="#e2d9be"/></linearGradient>
+    <pattern id="snowcuts" width="77" height="19" patternUnits="userSpaceOnUse"><path d="m4 9 18-1m17 6 17-3m7-8 8-1" fill="none" stroke="#849590" stroke-width=".8"/></pattern>
+    <pattern id="hillside" width="16" height="9" patternUnits="userSpaceOnUse"><path d="m0 8 14-7m-2 8 6-3" stroke="#475d60" stroke-width=".85"/></pattern>
+    <g id="roof"><path d="M0 0 6-7l13-1 6 6v9L2 9z" fill="#737f78"/><path d="m-1 0 6-8 14-1 5 5-17-1-6 6z" fill="#e0dfca"/><path d="m9 2 2-.3v3H9zm7-1h2v3h-2z" fill="#405356"/></g>
+  </defs>
+  <path d="M0 0h556L412 14l-65 84 28 6 3 28-61-20-56-37-66-4-57 34-31 9-51-9L0 131z" fill="url(#dawn)"/>
+  <path d="m0 52 133-16 56 1-99 8zm15 18 101-11 84-7-62 10zm254-45 95-13-33 8z" fill="#dde0ce" opacity=".67"/>
+  <path d="m0 131 55-33 50 9 67-38 45-6 35-10 43 8 40 18 44 39 2 41-380 6z" fill="#81938e"/>
+  <path d="m0 131 55-33 50 9 67-38 45-6 35-10 43 8 40 18 44 39 2 41-380 6z" fill="url(#hillside)"/>
+  <path d="m9 131 49-26 42 9 75-39 42-7-48 14-60 39-47-9zm126-12 99-42 51-8 34 10-27-4-50 12zm51 0 51-21 39-5-40 11z" fill="#cbd2c0"/>
+  <use href="#roof" x="178" y="69"/><use href="#roof" x="197" y="62"/>
+  <use href="#roof" x="222" y="57"/><use href="#roof" x="259" y="54"/><use href="#roof" x="278" y="62"/>
+  <path d="m210 55 1-21 7-13 7 13v20zm36 2 1-28 4 1 1-5 4 1v4l4-.5 1-5 5 1-1 32z" fill="#546766"/>
+  <path d="m209 35 9-15 3 7-4-3-5 12zm38-6 4 1 1-5 4 1m4 3 1-5 4 1" fill="none" stroke="#d2d4bf"/>
+  <path d="M252 37h4v7h-4z" fill="#efd59b"/>
+  <g fill="#617872">
+    <path id="fir" d="m0 0 3-7-2 1 5-11-2 1 5-12 4 10-2-1 4 9-2-1 5 9z"/>
+    <use href="#fir" x="32" y="151"/><use href="#fir" x="42" y="149"/><use href="#fir" x="92" y="148"/>
+    <use href="#fir" x="258" y="140"/><use href="#fir" x="270" y="140"/><use href="#fir" x="337" y="139"/>
+  </g>
+  <path d="m0 154 101-10 70 8 87-16 57 5 62-16 2 32-108 14-98 15-173 32z" fill="#c6cfbe"/>
+  <path d="m8 180 90-22 57 3-71 3zm162-11 75-19 50-2-31 5z" fill="#94a69e"/>
+  <path d="m0 219 82-19 93-8 74-17 113-14-75 19-69 13-118 12-100 24z" fill="#758e8f"/>
+  <path d="m65 208 87-11 42-2-58 8zm151-19 41-9 45-6-55 13z" fill="#c9d1be"/>
+  <path d="m368 103 272-34v155l-259 1z" fill="#c8c7a7" opacity=".20"/>
+  <path d="m350 94 63-79L638 0l-43 10-176 14zm41-10 28-38 63-9-62 15zm111-27 29-26 101-15-96 22z" fill="#d4d6c3"/>
+  <path d="m533 117 59-6 1 62-60 3z" fill="#9dacaa"/>
+  <path d="m532 117 14-1-6 34-7 17zm60-7-11 2 6 29 6 12z" fill="#6a736c"/>
+  <path d="m539 158 28-31-14 22-18 19zm34-6 16-23-8 18z" fill="#d7d9c6"/>
+  <path d="m555 114 5-1 2 62-6 1zm-24 29 63-5v4l-63 5z" fill="#414d4d"/>
+  <path d="m0 225 354-2 29 4 46 3 78-5 133-3v68H0z" fill="#cbd1c0"/>
+  <path d="m0 225 354-2 29 4 46 3 78-5 133-3v68H0z" fill="url(#snowcuts)"/>
+  <path d="m0 276 355-3-7 8L0 287z" fill="#495a59"/>
+  <path d="m0 194 353-4-1 6L0 202z" fill="#425452"/>
+  <path d="m0 193 353-4-7 2-346 5z" fill="#e4e2cd"/>
+  <g fill="#465752"><path id="post" d="m8 187 6-1 3 41-7 1z"/><use href="#post" x="60"/><use href="#post" x="123"/><use href="#post" x="189"/><use href="#post" x="253"/><use href="#post" x="325"/></g>
+  <g fill="#94a59e"><path id="shade" d="m10 228 7-1-30 17-7-1z"/><use href="#shade" x="60"/><use href="#shade" x="123"/><use href="#shade" x="189"/><use href="#shade" x="253"/><use href="#shade" x="325"/></g>
+  <path d="m0 14 35 27 34 10 39-5-39 8-36-8L0 31zm29 27 7-20-1-21h3l2 23-6 21zm34 10 16-19 19-9-16 11-13 19z" fill="#394a4c"/>
+</svg>

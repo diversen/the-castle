@@ -62,7 +62,7 @@ globalThis.CastleAmbience = (() => {
   function setRoom(next) {
     room = next;
     if (!context) return;
-    const outdoors = ['bridge','school','lane'].includes(room);
+    const outdoors = ['bridge','school','road','lane'].includes(room);
     const now = context.currentTime;
     windFilter.frequency.setTargetAtTime(outdoors ? 680 : 240, now, 0.18);
     windLevel.gain.setTargetAtTime(outdoors ? 0.12 : 0.014, now, 0.18);
