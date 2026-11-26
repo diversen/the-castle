@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <!-- The transparent plaster and floor take their light from the scene beneath the print. -->
+  <defs>
+    <pattern id="plaster" width="77" height="47" patternUnits="userSpaceOnUse">
+      <path d="m3 31 9-3m-6 5 6-2m29-20 14-5m-10 6 8-3m9 30 4-2" fill="none" stroke="#202e32" stroke-width=".65" opacity=".52"/>
+    </pattern>
+    <pattern id="scoring" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path d="m-2 8 13-6m-4 13 7-4" fill="none" stroke="#18252a" stroke-width=".85"/>
+    </pattern>
+    <pattern id="boards" width="146" height="31" patternUnits="userSpaceOnUse">
+      <path d="m2 7 27-1 19-2m10 2 28-1m12 15 37-3m-115 9 21-2 23 1m5-12 5-2 18 1-12 2z" stroke="#a8aa96" opacity=".55" stroke-width=".8" fill="none"/>
+      <path d="m8 11 26-2m17 9 13 1 29-3m10 9 21-1" stroke="#253033" stroke-width=".9" fill="none"/>
+    </pattern>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/></filter>
+    <radialGradient id="soot" cx=".5" cy=".5" r=".5">
+      <stop stop-color="#151e22" stop-opacity=".7"/><stop offset="1" stop-color="#172327" stop-opacity="0"/>
+    </radialGradient>
+    <g id="cup">
+      <path d="m0 0 9-.5-.7 9-6.7.6z" fill="#a89d82" stroke="#343a37"/>
+      <path d="m9 1 3-.4.5 4-4 1" fill="none" stroke="#ad9e7f"/>
+      <path d="m2 2 .7 5" stroke="#c6b898"/>
+    </g>
+    <g id="rung">
+      <path d="m0 1 32-2 1.5 4-33 2z" fill="#827a64" stroke="#253032"/>
+      <path d="m2 1 24-1" stroke="#b1a185" stroke-width=".8"/>
+    </g>
+  </defs>
+
+  <!-- Low beamed ceiling and rough plaster over the timber wainscot. -->
+  <path d="M0 0h640v198H0z" fill="url(#plaster)"/>
+  <path d="M0 0h640v18L520 24l-15 19-5-15-185-4-46 7-52-4-113 8-5 13-8-15-91 7z" fill="#1d2c31" opacity=".44"/>
+  <path d="M0 0h640v9l-113 5-140-3-137 6-143-1L0 24z" fill="#1c292f"/>
+  <path d="m0 18 102-9 144 2 90-6-82 9-147-1L0 22zm403-10 113 1 124-7v3l-125 7z" fill="#80877c"/>
+  <path d="m0 22 64-3L0 60zm239-8 19-1 11 16 34-16 18 1-53 30zm284-1 15-1-14 69-9 6z" fill="#283335"/>
+  <path d="m0 53 44-28m223 11 41-20m213 55 8-48" fill="none" stroke="#858a7b"/>
+  <path d="m0 27 91-9-17 7-25 4L0 65zm240-7 17-2 10 16 37-16 11 1-49 27zm266 17 12-16-4 55-8 15zm94-17 40-4v12l-27 4-20 10z" fill="url(#scoring)" opacity=".65"/>
+  <path d="m260 51 7 12-3 9 8 7-5-10 3-7zm152-24-5 8 1 8-7 9 5-3-3 9 8-14-1-8z" fill="#364141" opacity=".74"/>
+
+  <path d="M0 135q130-5 233-2t198 0 209-5v71H0z" fill="#293536" opacity=".68"/>
+  <g fill="none" stroke="#1c282d" stroke-width="2">
+    <path d="m25 134 1 66m47-68 2 65m41-66 1 68m43-67 2 65m93-65 2 67m44-65 1 64m42-65 2 65m43-66 1 65m42-65 2 66m44-67 1 66m41-67 2 67m46-70 1 69m41-70 2 70"/>
+  </g>
+  <path d="M0 132q118-4 233-2t198 0 209-5v5q-124 6-209 5t-198 0T0 137zM0 190l240 3 232-2 168-5v13H0z" fill="#243134"/>
+  <path d="m0 132 118-3 110 1m207 0 105-2 100-4" fill="none" stroke="#aaab94" opacity=".65"/>
+
+  <!-- The boards run across the stage so K. stays on one scale. -->
+  <path d="M0 199h640v91H0z" fill="#433f39" opacity=".32"/>
+  <path d="M0 199h640v91H0z" fill="url(#boards)"/>
+  <path d="m0 204 176-2 174 2 290-6m-640 19 197-3 223 1 220-4M0 232l199-3 154 1 287-6M0 254l133-4 244-1 263-6M0 281l266-6 177 1 197-7m-510-65 5 10m325-13 6 12m-222 3-5 13m329-16 8 12m-493 6-7 19m270-18 6 17m-196 3-9 27m365-32 12 26" fill="none" stroke="#283336" stroke-width="1.4"/>
+  <path d="m0 235 102-2m130 19 99-1m127 26 123-5m-534 11 124-3m250-62 67-1" fill="none" stroke="#b0ae98" opacity=".64"/>
+
+  <!-- The outside door, the deep window reveal and its weathered sill. -->
+  <path d="m3 97 49-4 4 108-51 5z" fill="#202c31"/>
+  <path d="m8 98 42-3 1 104-42 2z" fill="#7c7969"/>
+  <path d="m12 102 35-2 1 96-35 2z" fill="#3b4442"/>
+  <path d="m17 108 25-2v37l-24 2zm1 46 24-1 1 36-25 2z" fill="#273337" stroke="#797c6b"/>
+  <path d="m18 110 20-2m-18 50v29m1-52 9-7m-8 10 11-9m-22 71 38-2" fill="none" stroke="#647067"/>
+  <path d="m36 147 8-1v3l-7 1z" fill="#cead74"/>
+  <path d="m4 201 49-3 3 4-53 4z" fill="#9a9c87"/>
+  <path d="m54 39 60-4 1 93-57 6z" fill="#263438"/>
+  <path d="m58 41 53-3-1 88-50 4z" fill="#7f887b"/>
+  <path d="m62 44 46-2 1 81-46 3z" fill="#28373a"/>
+  <path d="m54 128 62-5 3 6-62 5z" fill="#333e3f"/>
+  <path d="m54 128 62-5-3 3-55 5z" fill="#afb09b"/>
+
+  <!-- The stove is black cast iron with a bright lip around the firebox. -->
+  <ellipse cx="216" cy="119" rx="53" ry="79" fill="url(#soot)"/>
+  <path d="m193 191 48-2 34 8-86 5-13-3z" fill="#283537" opacity=".79"/>
+  <path d="m207 0 17 1 2 125-19 1z" fill="#202c31"/>
+  <path d="m211 0 5 1 2 119-4 1z" fill="#53605e"/>
+  <path d="m206 45 19-1v4l-19 1zm1 52 19-1v4l-19 1z" fill="#152329" stroke="#52605b"/>
+  <path d="m193 125 45-2 1 66-46 3z" fill="#354041" stroke="#1a262c" stroke-width="2"/>
+  <path d="m188 120 51-2 5 4-2 4-53 2z" fill="#29353a"/>
+  <path d="m188 121 51-2 4 2-53 3z" fill="#919484"/>
+  <path d="m196 131 37-2v18l-36 2z" fill="url(#scoring)" stroke="#858878"/>
+  <path d="m207 140 6-5 5 4 6-5m-10 10 5-5 4 2" fill="none" stroke="#92917c"/>
+  <path d="m200 179 1-20q13-13 28-4l2 24z" fill="#171f22" stroke="#8c826a"/>
+  <path d="m195 185 42-2 3 5-48 4zm1 5 6-1-2 7-6 1zm34-2 6-1 3 6-6 1z" fill="#202d31"/>
+  <path d="m199 185 31-2m-1-17 5-.5" stroke="#a59a80"/>
+
+  <!-- Wall telephone. The receiver is drawn with the actors as it changes hands. -->
+  <path d="m135 62 30-3 4 48-33 3z" fill="#253134"/>
+  <path d="m137 64 25-2 2 41-25 3z" fill="#756a54" stroke="#ad9c7a"/>
+  <path d="m142 69 15-1 4 5-20 2z" fill="#222c30"/>
+  <path d="m146 81 9-2 5 5-2 4-13 1-3-3z" fill="#202b2e" stroke="#a09170"/>
+  <path d="m145 97 12-1m-22-15 6-1" stroke="#bea582" stroke-width="2"/>
+
+  <!-- Crockery shelf, trestle table, and the oil lamp above them. -->
+  <path d="m281 90 94-2 3 5-96 3z" fill="#273237"/>
+  <path d="m281 90 93-2-2 2-90 3z" fill="#a1967b"/>
+  <path d="m290 95 12-1-11 10zm69-2 10-.5-9 9z" fill="#37413e"/>
+  <use href="#cup" x="291" y="80"/><use href="#cup" x="305" y="80"/>
+  <path d="m322 89 2-6 2-2-1-7 5-.5-1 7 3 3 1 5z" fill="#344641" stroke="#8b9381"/>
+  <use href="#cup" x="346" y="79"/>
+  <path d="m355 0 1 43 2 24m1-67-1 42" fill="none" stroke="#243033" stroke-width="1.6"/>
+  <path d="m341 81 8-6 4-7 9-1 4 6 10 7-1 3-32 2z" fill="#253136"/>
+  <path d="m345 80 9-7 2-4m-12 14 27-2" stroke="#9a9c85" fill="none"/>
+  <path d="m351 84 17-1-4 4-10 1z" fill="#a69e82"/>
+  <path d="m310 164 8-1-2 43-7 1zm85 0 7-1 4 41-7 1z" fill="#263134"/>
+  <path d="m315 181 86-2-1 5-86 2z" fill="#404945"/>
+  <path d="m300 161 9-5 95-1 9 4-1 8-111 3z" fill="#343b39"/>
+  <path d="m300 161 9-5 95-1 9 4z" fill="#93846b"/>
+  <path d="m302 163 109-3m-102 6 28-.8m27-2 21-.7" stroke="#7a7665" fill="none"/>
+  <use href="#cup" x="371" y="149"/>
+  <path d="m350 157 14-1-1 2-12 1z" fill="#c1b297"/>
+
+  <!-- Narrow loft opening; the two uneven rails are cut from different timbers. -->
+  <path d="m549 14 58-2-6 24-52 3z" fill="#19262b"/>
+  <path d="m549 16 54-2m-58 24 59-4" stroke="#969681" stroke-width="2"/>
+  <path d="m561 34 5-1-3 165-7 3zm29-2 5-.5 2 164-6 2z" fill="#565c52" stroke="#243135" stroke-width="2"/>
+  <path d="m562 36-3 157m33-157 1 151" stroke="#b0a48a" fill="none"/>
+  <use href="#rung" x="561" y="46"/><use href="#rung" x="561" y="63"/>
+  <use href="#rung" x="561" y="80"/><use href="#rung" x="560" y="97"/>
+  <use href="#rung" x="560" y="114"/><use href="#rung" x="560" y="131"/>
+  <use href="#rung" x="560" y="148"/><use href="#rung" x="559" y="165"/>
+  <use href="#rung" x="559" y="182"/>
+  <path d="M0 0h640v290H0z" fill="#808680" filter="url(#paper)" opacity=".072"/>
+</svg>

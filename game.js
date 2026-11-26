@@ -88,9 +88,11 @@
     $('.scene-art').inert = inBedScene();
     $('#close-scene').hidden = inBedScene();
     CastleAmbience.setRoom(place());
+    canvas.dataset.nightBridge = String(place() === 'bridge' && !castleDaylight(node));
     const portrait = $('#wall-portrait');
     portrait.hidden = outside || inVillage;
     portrait.dataset.daylight = String(place() === 'morningInn');
+    canvas.dataset.innLight = outside || inVillage ? '' : (place() === 'morningInn' ? 'day' : 'night');
     $('#info').open = false;
     hovered = null;
     canvas.title = '';
@@ -379,7 +381,10 @@
       const step = jump ? distance : Math.min(distance, player.speed * dt);
       if (Math.abs(dx) > 0.5) player.facing = Math.sign(dx);
       player.lateral = Math.abs(dx) / distance;
-      player.view = Math.abs(dy) > Math.abs(dx) ? (dy > 0 ? 'front' : 'back') : 'side';
+      // Keep the current sprite orientation when movement is close to 45 degrees.
+      const verticalThreshold = player.view === 'side' ? 1.2 : 1 / 1.2;
+      const vertical = Math.abs(dy) > Math.abs(dx) * verticalThreshold;
+      player.view = vertical ? (dy > 0 ? 'front' : 'back') : 'side';
       if (!jump) player.distanceWalked += step;
       player.x += dx / distance * step;
       player.y += dy / distance * step;

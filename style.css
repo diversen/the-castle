@@ -57,3 +57,18 @@ footer { text-transform:none; letter-spacing:normal; }
 #wall-portrait { position:absolute; left:68%; top:8.28%; width:11.25%; height:auto; pointer-events:none; filter:brightness(.48); }
 #wall-portrait[data-daylight="true"] { filter:none; }
 .portrait-detail { display:block; width:min(132px,100%); margin:0 auto 12px; }
+
+#room[data-night-bridge="true"] { background: #26353c url("bridge-night.svg") center / 100% 100% no-repeat; }
+
+/* Light behind the engraved surface changes when K. wakes in the morning. */
+#room[data-inn-light="night"], #room[data-inn-light="day"] {
+  background: url("inn-interior.svg") center / 100% 100% no-repeat, var(--inn-light);
+}
+#room[data-inn-light="night"] {
+  --inn-light: radial-gradient(ellipse 26% 61% at 56% 37%, #a98d68 0%, #85765f 32%, transparent 88%),
+    radial-gradient(ellipse 18% 53% at 34% 67%, #8d7051, transparent),
+    radial-gradient(ellipse at 18% 30%, #6b7976, #535d59 54%, #38474a);
+}
+#room[data-inn-light="day"] {
+  --inn-light: radial-gradient(ellipse at 15% 34%, #c4c8b6, #9fa99b 44%, #6b7977);
+}
