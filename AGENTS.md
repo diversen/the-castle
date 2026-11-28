@@ -7,6 +7,7 @@ The current experiment is an original folk tale. At the Gallows Inn the travelle
 - Draw on the atmosphere of Otfried Preußler’s *Krabat*. Ground the traveller’s unease in ordinary work, hunger, winter light and unfamiliar customs. Let the uncanny emerge through his own experiences and dreams, with original characters, dialogue and plot.
 - English is the game's primary language. Write and edit the story in `locales/en.js` first, then update the Danish translation in `locales/da.js`.
 - In each locale, `lines` holds dialogue and narration, `actions` holds the player's choices, and `places` holds scene names and descriptions. Keep the IDs stable when editing wording so `story.js` can use the same scenes and choices in both languages.
+- Use the `player` speaker in `lodgingDialogue` for the traveller’s inner thoughts. Thoughts appear in white italics, player choices in gold, and scene descriptions in the narrator’s regular type throughout the game.
 - Keep literary source notes in code comments. The black title screen offers both languages. Credits are planned for later.
 - Let the player decide when the next passage appears, including pauses and discoveries. Preserve story progress when the traveller retraces his steps. Returning to the inn in daylight should bring him back to the morning room.
 - Let the traveller observe distant landmarks from where he stands. For people, doors and nearby objects, walk him to the interaction point before it opens. Keep the camera still while the player reads.

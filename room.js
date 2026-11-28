@@ -2,6 +2,7 @@
 const walkingStepLength = 32;
 
 function drawLodgingScene(ctx, scene, flags, player, time) {
+  const flamePhase = time * .005;
   const lightInHand = carryingCandle(scene, flags);
   const loafInHand = (scene === 'loft' || scene === 'evening') && flags.has('bread') && !flags.has('served') && !flags.has('bedTalk');
   function rect(x, y, w, h, color) {
@@ -83,7 +84,17 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
 
   function candle(x, base) {
     rect(x-1,base-12,3,13,'#d1bf98');
-    shape([[x-1,base-12],[x-2,base-15],[x+1,base-21+Math.sin(time*.005)],[x+2,base-16]],'#f4d59a');
+    const lean = 3.6*Math.sin(flamePhase*.55) + 1.2*Math.sin(flamePhase);
+    const tip = base-25 + 3*Math.sin(flamePhase);
+    const shoulder = x + lean*.45;
+    ctx.save();
+    ctx.shadowColor = '#ffc67b';
+    ctx.shadowBlur = 7;
+    shape([[x,base-12],[x-2,base-14],[shoulder-2,base-18],[x+lean,tip],
+           [shoulder+2,base-18],[x+2,base-15]],'#eba859');
+    ctx.restore();
+    shape([[x,base-13],[x-1.2,base-15],[shoulder,tip+4],[x+1.4,base-16]],'#fff1c2');
+    rect(x,base-14,1,2,'#574339');
   }
   function loaf(x,y) {
     ctx.save();
@@ -253,6 +264,34 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   }
 
   ctx.clearRect(0,0,640,290);
+  if (scene === 'cold') {
+    const fallen = flags.has('triedToStand');
+    ctx.save();
+    ctx.translate(player.x,player.y);
+    shadow(fallen ? 5 : -5,0,fallen ? 42 : 25);
+    // The stick lies out of reach. Both poses keep the same knee on the ground.
+    shape([[27,5],[73,0],[78,1],[73,3],[27,7]],'#555249');
+    shape([[-35,-4],[-31,-9],[-18,-7],[-9,-18],[1,-15],[-10,-2],[-30,0]],'#343b3b');
+    if (fallen) {
+      shape([[-28,-10],[-17,-13],[0,-8],[7,-5],[2,-2],[-16,-6],[-30,-3]],'#474b47');
+      shape([[-13,-16],[11,-21],[24,-15],[21,-5],[2,-3],[-17,-7]],'#48534f');
+      shape([[-11,-20],[2,-23],[9,-17],[4,-12],[-13,-12]],'#756b55');
+      shape([[13,-14],[23,-13],[18,-6],[28,-4],[27,-1],[11,-3]],'#606762');
+      ctx.translate(29,-10);
+      ctx.rotate(.8);
+    } else {
+      shape([[-13,-19],[8,-26],[18,-21],[19,-4],[23,-2],[22,0],[12,0],[9,-16],[-6,-9]],'#424642');
+      shape([[-15,-17],[-6,-42],[4,-48],[13,-41],[8,-23],[0,-14]],'#48534f');
+      shape([[-17,-23],[-14,-39],[-6,-43],[-1,-36],[-6,-22]],'#756b55');
+      shape([[5,-42],[12,-40],[12,-29],[19,-22],[16,-19],[5,-26]],'#606762');
+      rect(16,-22,6,4,'#c5a485');
+      ctx.translate(8,-53);
+      ctx.rotate(.32);
+    }
+    drawPlayerProfile(fallen);
+    ctx.restore();
+    return;
+  }
   if (scene === 'loft') {
     if (!flags.has('bread')) {
       loaf(442,165);
@@ -263,18 +302,20 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   }
   if (outdoorScene(scene)) {
     if (roadEnding(scene)) return;
-    if (scene === 'marshDusk') {
-      shape([[528,90],[534,85],[547,85],[553,90],[551,94],[530,95]],'#596663');
-      rect(540,90,3,3,'#f2ce92');
+    if (onMarsh(scene)) {
+      // The toe points away from the inn, with the heel a little deeper in the snow.
+      for (let i=0; i<11; i++) {
+        const x = 466 + i*18;
+        const y = 232 + i*.85 + (i%2 ? 3 : -3);
+        ctx.save();
+        ctx.translate(x,y);
+        ctx.rotate(i%2 ? .13 : -.08);
+        shape([[-7,0],[-6,-2],[-3,-3],[1,-2],[1,1],[-3,2],[-6,2]],'#97a69b');
+        shape([[3,-2],[6,-2],[6,1],[3,2]],'#89998f');
+        shape([[-7,1],[-4,2],[1,1],[0,2],[-5,3]],'#e2e3d2');
+        ctx.restore();
+      }
     }
-    ctx.save();
-    ctx.translate(onMarsh(scene) ? 580 : 63,209);
-    if (onMarsh(scene)) ctx.scale(-1,1);
-    shape([[-3,-49],[3,-50],[5,0],[-2,1]],'#514f43');
-    shape([[-31,-45],[-20,-53],[29,-52],[29,-38],[-19,-37]],'#696b5c');
-    shape([[-32,-46],[-20,-55],[29,-54],[30,-51],[-20,-51]],'#d2d3c0');
-    shape([[-23,-45],[-13,-50],[-15,-47],[18,-48],[18,-45],[-15,-44],[-11,-41]],'#d5c8a8');
-    ctx.restore();
     drawPlayer();
     return;
   }
@@ -285,9 +326,24 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   shape([[63,100],[81,86],[94,91],[108,85],[108,121],[64,125]],dreaming ? '#91a39a' : '#798b84');
   shape([[82,44],[85,44],[87,124],[83,124]],'#404d4d');
   shape([[63,82],[107,79],[108,83],[64,86]],'#455352');
-  const pulse = 2*Math.sin(time*.005);
-  shape([[199,181],[201,162+pulse],[208,171],[216,152-pulse],[221,169],[230,159+pulse],[228,180]],dreaming ? '#577e90' : '#c48a53');
-  shape([[204,179],[205,169],[211,174],[217,161+pulse],[221,173],[226,169],[223,180]],dreaming ? '#a3c8cc' : '#ebc489');
+  const draught = 3*Math.sin(flamePhase*.4) + 1.6*Math.sin(flamePhase);
+  const leftTip = 161 + 5*Math.sin(flamePhase);
+  const middleTip = 151 + 5*Math.sin(flamePhase*.8) + 2*Math.sin(flamePhase + 2);
+  const rightTip = 159 + 5*Math.sin(flamePhase*.9 + 1);
+  shape([[199,181],[200,171],[202+draught,leftTip],[206,167],[208,172],
+         [210,163],[216+draught,middleTip],[217,163],[220,169],[223,166],
+         [230+draught,rightTip],[229,172],[228,180]],dreaming ? '#577e90' : '#cb8250');
+  shape([[202,180],[204+draught,leftTip+6],[211,174],[211,168],[216+draught,middleTip+8],
+         [218,169],[221,173],[227+draught,rightTip+7],[224,180]],dreaming ? '#a3c8cc' : '#efb975');
+  shape([[209,180],[213,173],[216+draught,middleTip+15],[219,176],[223,173],[221,180]],dreaming ? '#c0d7cf' : '#ffe1a9');
+  // A single ember lifts off the fire, cools, then disappears into the chimney.
+  const rise = (time % 3800) / 2200;
+  if (rise > 0 && rise < 1) {
+    ctx.save();
+    ctx.globalAlpha = Math.sin(Math.PI * rise);
+    rect(217 + 4*Math.sin(rise*5), 162 - 20*rise, 1.6, 2.4, dreaming ? '#d6ece7' : '#ffd391');
+    ctx.restore();
+  }
 
   if (dreaming && !flags.has('letter')) drawLetter(215,174);
   if (scene === 'evening') {

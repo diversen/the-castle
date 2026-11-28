@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <defs>
+    <pattern id="cut" width="17" height="11" patternUnits="userSpaceOnUse"><path d="m-2 10 14-5m-5 8 13-6" fill="none" stroke="#526462" stroke-width=".9"/></pattern>
+    <path id="ridge" d="M0 115 62 97l55 6 51-13 45 10 64 3 66-15 41 7 76-20 59 12 72-17 49 12v66H0z"/>
+  </defs>
+  <use href="#ridge" fill="#879791"/><use href="#ridge" fill="url(#cut)" opacity=".7"/>
+</svg>

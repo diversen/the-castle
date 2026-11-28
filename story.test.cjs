@@ -41,7 +41,9 @@ test('all checkpoint interactions, story branches and transitions have English t
     assert.ok(copy.starts[id] && copy.places[scene],id);
     const flags=new Set(initial);
     for (const target of subjects(scene,flags)) {
-      assert.ok(objects[target] && copy.subjects[target] && dialogue[encounter(scene,target,flags)],target);
+      assert.ok(objects[target] && copy.subjects[target],target);
+      const route = objects[target].routes?.[scene];
+      assert.ok(route ? passages[route] : dialogue[encounter(scene,target,flags)],target);
     }
   }
 });

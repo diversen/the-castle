@@ -2,8 +2,8 @@
 (() => {
   const $ = selector => document.querySelector(selector);
   const canvas = $('#room'), ctx = canvas.getContext('2d');
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let copy;
+  const sky = $('#sky'), lowClouds = $('#low-clouds'), highClouds = $('#high-clouds');
   const sound = $('#sound');
   sound.hidden = !window.AudioContext;
   let audible = false;
@@ -21,7 +21,6 @@
 
   let scene, player, activeObject, pending, hovered, pointer, lastTime;
   let flags = new Set();
-  let sceneSince = 0;
   const histories = new Map();
   let currentLine, remainingActions;
   const saveKey = 'borrowed-shadow.v1:' + location.pathname;
@@ -46,11 +45,13 @@
   function renderEntry({line, action}) {
     const kind = action ? 'player' : lodgingDialogue[line][0];
     const entry = document.createElement('div');
-    entry.className = 'entry ' + kind;
+    entry.className = 'entry';
     const byline = document.createElement('span');
     byline.className = 'byline';
     byline.textContent = copy.speakers[kind];
     const paragraph = document.createElement('p');
+    if (action) paragraph.className = 'chosen-action';
+    else if (kind === 'player') paragraph.className = 'thought';
     paragraph.textContent = action ? copy.actions[action] : copy.lines[line];
     if (line) entry.dataset.line = line;
     entry.append(byline, paragraph);
@@ -67,9 +68,26 @@
   }
   $('#close-scene').onclick = leaveScene;
 
+  const endingAction = $('#ending-action');
+  endingAction.onclick = () => {
+    if (scene !== 'cold' || doorwayFade) return;
+    if (flags.has('triedToStand')) {
+      beginPassage(lodgingPassages.snowByMorning);
+    } else {
+      flags.add('triedToStand');
+      refresh();
+    }
+  };
+  function focusScene() {
+    const target = scene === 'cold' ? endingAction : roadEnding(scene) ? $('#ending') : canvas;
+    target.focus({preventScroll:true});
+  }
+
   function refresh() {
     InnAmbience.setRoom(scene, scene === 'dream' && !flags.has('letter'));
     canvas.dataset.scene = scene;
+    sky.dataset.scene = scene;
+    sky.style.display = outdoors() && scene !== 'cold' && scene !== 'lost' ? '' : 'none';
     canvas.dataset.innLight = outdoors() ? '' : scene === 'evening' ? 'night' : scene === 'morning' ? 'day' : scene;
     canvas.dataset.carriedLight = String(carryingCandle(scene, flags));
     $('#place').textContent = copy.places[scene][0];
@@ -79,9 +97,17 @@
     $('#info').hidden = ended;
     $('.caption').hidden = ended;
     $('#ending').hidden = !ended;
+    $('#ending').dataset.scene = scene;
+    endingAction.hidden = scene !== 'cold';
     if (ended) {
       $('#ending-title').textContent = copy.places[scene][0];
-      $('#ending-text').textContent = note;
+      const text = $('#ending-text');
+      text.className = scene === 'cold' ? 'thought' : '';
+      if (scene === 'cold') {
+        const fallen = flags.has('triedToStand');
+        text.textContent = copy.lines[fallen ? 'coldCheek' : 'coldKnee'];
+        endingAction.textContent = copy.actions[fallen ? 'closeEyes' : 'tryToStand'];
+      } else text.textContent = note;
     }
     $('#line').textContent = note;
     $('#speaker').textContent = copy.speakers.narrator;
@@ -92,6 +118,7 @@
       const [,,w,h] = boundsOf(id);
       Object.assign(button.style, {width:w/viewWidth*100+'%', height:h/viewHeight*100+'%'});
       button.dataset.object = id;
+      if (lodgingObjects[id].trailEnd) button.dataset.trail = '';
       button.textContent = copy.subjects[id];
       button.onclick = () => approach(id);
       return button;
@@ -99,19 +126,19 @@
     updateCamera(true);
   }
   function updateCamera(force = false, travellerMoved = false) {
-    const area = outdoors() ? 'yard' : 'inn';
+    const area = outdoors() ? scene : 'inn';
     const reframe = area !== cameraRoom;
-    zoom = area === 'inn' ? 1.14 : 1;
+    zoom = roadEnding(scene) ? 1 : 1.14;
     const width = viewWidth / zoom, height = viewHeight / zoom;
     // The traveller can turn and take a few steps before either edge of the camera follows.
     const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
-    const aimX = area === 'inn'
-      ? (player.x - 40) / (canvas.width - 80) * (canvas.width - width)
-      : player.x - width / 2;
-    const slack = area === 'inn' ? 2 : width * .04;
-    const followX = reframe ? aimX : clamp(cameraX, aimX - slack, aimX + slack);
-    const followY = reframe ? player.y - height * .84 :
-      clamp(cameraY, player.y - height * .92, player.y - height * .76);
+    const aimX = (player.x - 40) / (canvas.width - 80) * (canvas.width - width);
+    const followX = reframe ? aimX : clamp(cameraX, aimX - 2, aimX + 2);
+    // Keep the raven and the sky in view until the traveller walks into the foreground.
+    const anchor = outdoors() ? .98 : .84;
+    const margin = outdoors() ? .01 : .08;
+    const aimY = player.y - height * anchor;
+    const followY = reframe ? aimY : clamp(cameraY, aimY - height * margin, aimY + height * margin);
     const x = clamp(followX, 0, canvas.width - width);
     const y = clamp(followY, 0, canvas.height - height);
     const cameraChanged = force || reframe || x !== cameraX || y !== cameraY;
@@ -142,11 +169,6 @@
     updateHover();
   }
 
-  function dialogueOptions(id, line) {
-    const entries = Object.entries(lodgingDialogue[line][1]);
-    if (id === 'traveller') entries.push(['feelStrength', {next:hungerThought(scene, flags)}]);
-    return entries;
-  }
   function openPanel(id, line = lodgingEncounter(scene, id, flags), remainingThoughts) {
     $('#info').open = false;
     activeObject = id;
@@ -156,6 +178,9 @@
     $('.dialogue').dataset.side = x + w/2 - cameraX > viewWidth/zoom/2 ? 'left' : 'right';
     $('.dialogue').hidden = false;
     $('#subject').textContent = copy.subjects[id];
+    const bodyThought = $('#body-thought');
+    bodyThought.hidden = id !== 'traveller';
+    bodyThought.textContent = bodyThought.hidden ? '' : copy.condition[hungerThought(scene, flags)];
     const history = historyFor(id);
     if (history.at(-1)?.line !== line) history.push({line});
     $('#transcript').replaceChildren(...history.map(renderEntry));
@@ -170,7 +195,7 @@
       button.addEventListener('click', callback);
       group.append(button);
     }
-    const options = remainingThoughts ?? dialogueOptions(id, line);
+    const options = remainingThoughts ?? Object.entries(lodgingDialogue[line][1]);
     for (const [action, effect] of options) {
       add(copy.actions[action], () => {
         history.push({action});
@@ -195,15 +220,25 @@
     player = { x, y, targetX: x, targetY: y, facing: 1, distanceWalked: 0, speed: 0, lateral: 1, view: 'side' };
   }
 
+  function trailHeight(trail, x) {
+    const [sx,sy] = trail.stand, [ex,ey] = trail.trailEnd;
+    return sy + (ey-sy) * (x-sx) / (ex-sx);
+  }
   function approach(id) {
     if (doorwayFade || !subjects().includes(id)) return;
     arrows.clear();
     closePanel();
     $('#info').open = false;
     pending = id;
-    const stand = lodgingObjects[id].stand;
+    const object = lodgingObjects[id], stand = object.stand;
     if (stand) {
       [player.targetX, player.targetY] = stand;
+      if (object.trailEnd) {
+        const endX = object.trailEnd[0];
+        const left = Math.min(stand[0],endX), right = Math.max(stand[0],endX);
+        player.targetX = Math.max(left, Math.min(right, player.x));
+        player.targetY = trailHeight(object, player.targetX);
+      }
       canvas.focus({preventScroll:true});
     } else {
       player.targetX = player.x;
@@ -214,7 +249,15 @@
   }
   function arrive() {
     const id = pending;
+    const object = lodgingObjects[id];
+    if (object.trailEnd && player.targetX !== object.trailEnd[0]) {
+      [player.targetX, player.targetY] = object.trailEnd;
+      return;
+    }
     pending = null;
+    if (object.trailEnd) {
+      return beginPassage(lodgingPassages[object.routes[scene]]);
+    }
     if (id === 'gallows' || id === 'raven' || id === 'hearth') player.view = 'back';
     if (id === 'keeper') {
       player.view = 'side';
@@ -226,6 +269,7 @@
     if (doorwayFade) return;
     closePanel();
     doorwayFade = {destination, elapsed:0, crossed:false};
+    if (destination.scene === 'lost') InnAmbience.setRoom('lost', false);
     viewport.inert = true;
     fadeLayer.hidden = false;
     fadeLayer.style.opacity = '0';
@@ -237,7 +281,6 @@
     if (fade.elapsed >= fadeOutSeconds) {
       if (!fade.crossed) {
         scene = fade.destination.scene;
-        sceneSince = lastTime;
         spawn(...fade.destination.at);
         refresh();
         fade.crossed = true;
@@ -251,7 +294,7 @@
       fadeLayer.hidden = true;
       viewport.inert = false;
       if (fade.destination.read) openPanel(...fade.destination.read);
-      else (roadEnding(scene) ? $('#ending') : canvas).focus({preventScroll:true});
+      else focusScene();
     }
   }
   function position(event) {
@@ -276,7 +319,7 @@
   function updateHover() {
     hovered = pointer && objectAt(worldPoint(pointer));
     canvas.style.cursor = hovered ? 'pointer' : 'default';
-    canvas.title = hovered ? copy.subjects[hovered] : '';
+    canvas.title = hovered && !lodgingObjects[hovered].trailEnd ? copy.subjects[hovered] : '';
   }
   canvas.addEventListener('pointermove', event => {
     pointer = position(event);
@@ -369,7 +412,6 @@
     closePanel();
     cameraRoom = null;
     scene = location;
-    sceneSince = lastTime || 0;
     spawn(...at);
     refresh();
     sceneMenu.value = '';
@@ -391,11 +433,21 @@
         vertical += directions[key][1];
       }
       walk(player.x + horizontal * 16, player.y + vertical * 16);
+      if ((horizontal < 0 && player.x <= 17) || (horizontal > 0 && player.x >= viewWidth-17)) {
+        const trail = subjects().find(id => {
+          const object = lodgingObjects[id];
+          return object.trailEnd && Math.sign(object.trailEnd[0] - player.x) === horizontal &&
+            Math.abs(player.y - trailHeight(object, player.x)) <= 15;
+        });
+        if (trail) approach(trail);
+      }
     }
     const dx = player.targetX-player.x, dy = player.targetY-player.y, distance = Math.hypot(dx,dy);
+    const trailEnd = lodgingObjects[pending]?.trailEnd;
+    const joiningTrail = trailEnd && player.targetX !== trailEnd[0];
     if (distance > 0.1) {
       // Slow down over the last few pixels so the final step settles at the target.
-      const brakingSpeed = Math.sqrt(2 * 480 * distance);
+      const brakingSpeed = joiningTrail ? clickSpeed : Math.sqrt(2 * 480 * distance);
       player.speed = Math.min(arrows.size ? keyboardSpeed : clickSpeed, player.speed + 480 * dt, brakingSpeed);
       const step = Math.min(distance, player.speed * dt);
       if (Math.abs(dx) > 0.5) player.facing = Math.sign(dx);
@@ -412,11 +464,17 @@
       player.x += dx / distance * step;
       player.y += dy / distance * step;
     } else {
-      player.speed = 0;
+      if (!joiningTrail) player.speed = 0;
       if (pending) arrive();
     }
     updateCamera(false, distance > 0.1);
-    drawLodgingScene(ctx, scene, flags, player, reducedMotion ? 0 : time - sceneSince);
+    if (sky.style.display !== 'none') {
+      const driftPeriod = onMarsh(scene) || scene === 'across' ? 185_000 : 210_000;
+      lowClouds.setAttribute('transform', 'translate(' + (time % driftPeriod / driftPeriod * viewWidth) + ' 0)');
+      const highPeriod = driftPeriod * 2;
+      highClouds.setAttribute('transform', 'translate(' + (time % highPeriod / highPeriod * viewWidth) + ' 0)');
+    }
+    drawLodgingScene(ctx, scene, flags, player, time);
     if (hovered) {
       ctx.strokeStyle = '#e4c986';
       ctx.setLineDash([3,4]);
@@ -435,6 +493,7 @@
       sessionStorage.setItem(saveKey, JSON.stringify({
         scene: destination?.scene ?? scene, at: destination?.at ?? [player.x, player.y],
         facing: destination ? 1 : player.facing, view: destination ? 'side' : player.view,
+        trail: !destination && lodgingObjects[pending]?.trailEnd ? pending : undefined,
         flags: [...flags], histories: [...histories], panel, lang: copy.lang, audible
       }));
     } catch { /* The game can also run with browser storage disabled. */ }
@@ -457,7 +516,7 @@
     $('#opening').hidden = true;
     $('#game').hidden = false;
     startScene(resume && [resume.scene, resume.at, resume.flags]);
-    (roadEnding(scene) ? $('#ending') : canvas).focus({ preventScroll: true });
+    focusScene();
     if (resume) {
       player.facing = resume.facing === -1 ? -1 : 1;
       player.view = ['side','front','back'].includes(resume.view) ? resume.view : 'side';
@@ -467,10 +526,16 @@
         const [key, entries] = history;
         histories.set(key, entries.filter(e => e && (e.action ? Object.hasOwn(copy.actions, e.action) : Object.hasOwn(lodgingDialogue, e.line))));
       }
-      const [id, line, actions] = Array.isArray(resume.panel) ? resume.panel : [];
+      const [id, savedLine, actions] = Array.isArray(resume.panel) ? resume.panel : [];
+      // Older sessions could be open on the former strength question.
+      const line = id === 'traveller' && Object.hasOwn(copy.condition, savedLine)
+        ? historyFor(id).at(-1)?.line ?? lodgingEncounter(scene, id, flags) : savedLine;
       if (subjects().includes(id) && Object.hasOwn(lodgingDialogue, line)) {
-        const remaining = Array.isArray(actions) ? dialogueOptions(id, lodgingEncounter(scene, id, flags)).filter(([key]) => actions.includes(key)) : undefined;
+        const remaining = Array.isArray(actions) ? Object.entries(lodgingDialogue[lodgingEncounter(scene, id, flags)][1]).filter(([key]) => actions.includes(key)) : undefined;
         openPanel(id, line, remaining);
+      }
+      if (subjects().includes(resume.trail) && lodgingObjects[resume.trail].trailEnd) {
+        approach(resume.trail);
       }
     }
     audible = !sound.hidden && (resume?.audible ?? true);

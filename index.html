@@ -25,6 +25,20 @@
   <main id="game" hidden>
     <section class="plate">
       <div class="scene-art">
+        <svg id="sky" viewBox="0 0 640 290" aria-hidden="true" focusable="false">
+          <defs>
+            <g id="cloud-bank">
+              <path d="M8 50l19-6 14-1 15-9 18-1 16-8 26 2 12-3 25 4 34-2-24 7-35 3-21 8-36-1-27 6zM270 35l31-9 16 1 19-10 30 1 18-6 32 3 24-2-18 7-42 4-21 6-37 1zM507 59l22-8 21-1 14-8 27-1 13-4 24 3-26 7-28 3-28 7z" fill="#ccd0bf"/>
+              <path d="m34 48 42-9 29 1 22-6 30-2-36 10-34 2zm266-15 27-7 25 1 30-7-23 9-33 2z" fill="#84928c"/>
+            </g>
+            <path id="cloud-wisps" d="m4 21 49-9 35 1-24 4zm164 33 33-11 62-8-45 12zm173-45 60-8 36 1-50 6zm144 24 38-10 52-4-57 11z" fill="#e1e1cc"/>
+          </defs>
+          <g id="high-clouds" opacity=".43"><use href="#cloud-wisps" x="-640"/><use href="#cloud-wisps"/></g>
+          <g id="low-clouds" opacity=".73"><use href="#cloud-bank" x="-640"/><use href="#cloud-bank"/></g>
+          <image id="yard-skyline" href="yard-skyline.svg" width="640" height="290"/>
+          <image id="marsh-skyline" href="marsh-skyline.svg" width="640" height="290"/>
+          <g id="distant-inn"><path d="m528 90 6-5h13l6 5-2 4-21 1z" fill="#596663"/><path d="M540 90h3v3h-3z" fill="#f2ce92"/></g>
+        </svg>
         <div id="world">
           <canvas id="room" tabindex="0" width="640" height="290" role="img"></canvas>
           <div id="objects" role="group"></div>
@@ -35,11 +49,13 @@
           <div class="passage"><h2 id="speaker"></h2><p id="line"></p></div>
         </details>
         <div id="ending" tabindex="-1" aria-labelledby="ending-title" hidden>
-          <h2 id="ending-title"></h2><p id="ending-text"></p>
+          <h2 id="ending-title"></h2><p id="ending-text" aria-live="polite"></p>
+          <button id="ending-action" hidden></button>
         </div>
       </div>
       <section class="dialogue" hidden aria-labelledby="subject">
         <div class="subject-head"><h2 id="subject"></h2><button id="close-scene">×</button></div>
+        <p id="body-thought" class="thought" hidden></p>
         <div class="reading"><div id="transcript" role="log"></div><div id="choices" role="group"></div></div>
       </section>
       <div id="scene-fade" aria-hidden="true" hidden></div>

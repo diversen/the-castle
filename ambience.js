@@ -3,7 +3,8 @@ globalThis.InnAmbience = (() => {
   let context, windFilter, windLevel, paperLevel;
   let room = 'dusk';
   let rustling = false;
-  let raven, hearth;
+  let raven, hearth, winterWind;
+  let windFade, windTarget;
   let footstepBuffer;
   const footstepVolume = 0.5;
 
@@ -43,6 +44,12 @@ globalThis.InnAmbience = (() => {
     // https://freesound.org/people/AugustSandberg/sounds/508844/
     hearth = new Audio('audio/hearth.mp3');
     hearth.loop = true;
+    // Winter wind in conifers, recorded by TRP (CC0). Filtered and crossfaded for looping.
+    // https://freesound.org/people/TRP/sounds/575245/
+    winterWind = new Audio('audio/winter-wind.ogg');
+    winterWind.loop = true;
+    winterWind.volume = 0;
+    winterWind.onplaying = winterWind.onerror = () => setRoom(room, rustling);
     const rate = context.sampleRate;
     windFilter = context.createBiquadFilter();
     windFilter.type = 'lowpass';
@@ -76,6 +83,20 @@ globalThis.InnAmbience = (() => {
     setRoom(room, rustling);
   }
 
+  function fadeRecordedWind(target) {
+    if (target === windTarget) return;
+    windTarget = target;
+    cancelAnimationFrame(windFade);
+    const from = winterWind.volume;
+    const start = performance.now();
+    function fade(now) {
+      const t = Math.max(0, Math.min(1, (now - start) / 1200));
+      winterWind.volume = from + (target - from) * t;
+      if (t < 1) windFade = requestAnimationFrame(fade);
+    }
+    windFade = requestAnimationFrame(fade);
+  }
+
   function setRoom(next, hearPaper) {
     if (next !== room) raven?.pause();
     room = next;
@@ -84,7 +105,11 @@ globalThis.InnAmbience = (() => {
     const outdoors = outdoorScene(room);
     const now = context.currentTime;
     windFilter.frequency.setTargetAtTime(outdoors ? 680 : 240, now, 0.18);
-    windLevel.gain.setTargetAtTime(outdoors ? 0.12 : 0.014, now, 0.18);
+    const recorded = !winterWind.paused && !winterWind.error && winterWind.readyState >= 2;
+    fadeRecordedWind(outdoors && room !== 'lost' ? .23 : 0);
+    // Retain the muffled indoor wind and cover browsers that cannot play the recording.
+    const windVolume = room === 'lost' ? 0 : outdoors ? (recorded ? 0 : .12) : .014;
+    windLevel.gain.setTargetAtTime(windVolume, now, room === 'lost' ? 0.35 : 0.18);
     hearth.muted = outdoors;
     hearth.volume = room === 'dream' || room === 'loft' ? .12 : .55;
     paperLevel.gain.setTargetAtTime(rustling ? .045 : 0, now, 0.12);
@@ -96,10 +121,12 @@ globalThis.InnAmbience = (() => {
     if (enabled) {
       // Use a media element so the recording also plays when index.html opens from disk.
       hearth.play().catch(() => {});
+      winterWind.play().catch(() => setRoom(room, rustling));
       await context.resume();
     } else {
       raven.pause();
       hearth.pause();
+      winterWind.pause();
       await context.suspend();
     }
   }

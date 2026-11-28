@@ -2,9 +2,9 @@
 
 A playable folk tale set over one night and one morning at the Gallows Inn. A traveller with an empty purse accepts a bed in exchange for a letter lost in the inn. Search the room in a dream and decide what to do with the seal before morning.
 
-Open `index.html` directly in a browser, choose Danish or English on the title screen and select **Begynd** or **Begin**. The wind starts as you enter the first scene. Click the floor or use the arrow keys to walk. Click a person or object to approach, or reach them with Tab and Enter. Choose a line with the mouse or its number key. Escape or **Step back** closes the conversation. The ⓘ opens the scene narration. Click the traveller himself to read his thoughts wherever he stands. **Ambient sound** toggles the wind and hearth.
+Open `index.html` directly in a browser, choose Danish or English on the title screen and select **Begynd** or **Begin**. The wind starts as you enter the first scene. Click the floor or use the arrow keys to walk. Click a person or object to approach, or reach them with Tab and Enter. Choose a line with the mouse or its number key. Escape or **Step back** closes the conversation. The ⓘ opens the scene narration. Click the traveller himself to read his thoughts wherever he stands. **Ambient sound** toggles the wind and hearth. Clouds, hearth flames and candlelight animate automatically.
 
-The fingerpost in the yard leads to the reed cutters’ shelter from the moment the traveller arrives. At dusk he can follow his tracks back to the lit inn. In the morning he can also catch a sledge back. How he fares on the crossing depends on what he ate. **Test a scene…** includes two morning marsh checkpoints for trying the crossing with and without food. **Begin again** starts a new night.
+Wheel ruts lead left from the inn towards the marsh. Bootprints lead right towards the inn. Click either set of tracks or walk to its edge to travel. At the shelter, decide whether to venture out across the marsh. At dusk he can follow his tracks back to the lit inn. In the morning he can also catch a sledge back. How he fares on the crossing depends on what he ate. **Test a scene…** includes two morning marsh checkpoints for trying the crossing with and without food. **Begin again** starts a new night.
 
 ## Story and translation
 

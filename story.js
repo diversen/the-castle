@@ -5,8 +5,8 @@ const lodgingObjects = {
   sign: { bounds:[398,121,45,40], stand:[420,228] },
   raven: { bounds:[144,5,37,27] },
   gallows: { bounds:[125,24,89,106] },
-  roadSign: { bounds:[30,154,65,57], stand:[96,228] },
-  innSignpost: { bounds:[548,154,65,57], stand:[535,228] },
+  roadSign: { bounds:[0,218,192,47], stand:[192,250], trailEnd:[-30,234], routes:{dusk:'eveningMarsh', yard:'marshRoad'} },
+  innSignpost: { bounds:[458,217,182,40], stand:[458,232], trailEnd:[670,242], routes:{marshDusk:'eveningYard', marsh:'innYard'} },
   windbreak: { bounds:[140,118,112,80], stand:[252,226] },
   keeper: { bounds:[300,120,44,83], stand:[273,223] },
   candle: { bounds:[376,129,25,34], stand:[366,220] },
@@ -31,7 +31,7 @@ const lodgingStarts = {
   roadFed: ['marsh', [308,229], ['bargain','letter','bootsOn','ate']]
 };
 
-function roadEnding(scene) { return scene === 'lost' || scene === 'across'; }
+function roadEnding(scene) { return scene === 'cold' || scene === 'lost' || scene === 'across'; }
 function onMarsh(scene) { return scene === 'marsh' || scene === 'marshDusk'; }
 function outdoorScene(scene) {
   return scene === 'dusk' || scene === 'yard' || onMarsh(scene) || roadEnding(scene);
@@ -80,8 +80,6 @@ function lodgingEncounter(scene, id, flags) {
     case 'innDoor': return scene === 'yard' ? 'dayDoor' : 'enterInn';
     case 'gallows': return 'hill';
     case 'sign': return 'paintedSign';
-    case 'roadSign': return scene === 'dusk' ? 'lastWindow' : 'beyondInn';
-    case 'innSignpost': return scene === 'marshDusk' ? 'windowBehind' : 'innBehind';
     case 'windbreak':
       if (scene === 'marshDusk') return marshCondition(flags) === 'roadFaint' ? 'failingLight' : 'eveningStakes';
       return marshCondition(flags);
@@ -131,14 +129,12 @@ function lodgingEncounter(scene, id, flags) {
 }
 
 const lodgingDialogue = {
-  lastWindow:['narrator',{followMarsh:{to:'eveningMarsh'}}], windowBehind:['narrator',{retrace:{to:'eveningYard'}}],
-  failingLight:['player',{retrace:{to:'eveningYard'},riskCrossing:{to:'lostRoad'}}],
-  eveningStakes:['player',{retrace:{to:'eveningYard'},walkOn:{to:'farBank'}}],
-  roadBreath:['player',{}], roadEmpty:['player',{}],
-  beyondInn:['narrator',{followMarsh:{to:'marshRoad'}}], innBehind:['narrator',{retrace:{to:'innYard'}}],
+  failingLight:['player',{riskCrossing:{to:'coldDeath'}}],
+  eveningStakes:['player',{walkOn:{to:'farBank'}}],
+  roadBreath:['player',{}],
   roadSteady:['narrator',{walkOn:{to:'farBank'},takeCover:{next:'underRoof'}}],
   roadCrust:['player',{walkOn:{to:'farBank'},takeCover:{next:'underRoof'}}],
-  roadFaint:['player',{takeCover:{next:'underRoof'},riskCrossing:{to:'lostRoad'}}],
+  roadFaint:['player',{takeCover:{next:'underRoof'},riskCrossing:{to:'coldDeath'}}],
   underRoof:['narrator',{returnBySledge:{to:'innYard'}}],
   soreFeet:['player',{thinkOfSupper:{next:'spoonOnHook'},traceRoad:{next:'lastFerry'}}],
   thawingHands:['player',{offerWork:{next:'woodAsh'},findAPlace:{next:'benchEnd'}}],
@@ -198,15 +194,14 @@ const lodgingDialogue = {
   steadyBoots:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
   slowBoots:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
   heavyBoots:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
-  twoMeals:['player',{}], morningBread:['player',{}], restedOnBroth:['player',{}], warmWithBroth:['player',{}],
-  oneCrustSinceYesterday:['player',{}], ryeStillOnTeeth:['player',{}], nightWithoutFood:['player',{}], emptySinceTheRoad:['player',{}],
   emptyBed:['narrator',{}], openDoor:['narrator',{stepOut:{to:'yard'}}]
 };
 
 const lodgingPassages = {
   eveningMarsh:{scene:'marshDusk',at:[496,229]}, eveningYard:{scene:'dusk',at:[98,231]},
   marshRoad:{scene:'marsh',at:[496,229]}, innYard:{scene:'yard',at:[98,231]},
-  lostRoad:{scene:'lost',at:[78,230]}, farBank:{scene:'across',at:[78,230]},
+  coldDeath:{scene:'cold',at:[462,219]}, snowByMorning:{scene:'lost',at:[462,219]},
+  farBank:{scene:'across',at:[78,230]},
   upstairs:{scene:'loft', at:[132,226]}, downstairs:{scene:'evening', at:[558,228]},
   inside:{scene:'evening', at:[65,228]}, dusk:{scene:'dusk', at:[483,231]},
   dream:{scene:'dream', at:[512,231], read:['bed','paperSound']},

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <defs>
+    <pattern id="cut" width="21" height="10" patternUnits="userSpaceOnUse"><path d="m-3 10 19-9m-5 11 15-7" fill="none" stroke="#202e31" stroke-width=".9"/></pattern>
+    <path id="ridge" d="M0 117l72-29 59 9 59-31 29 4 35-20 39 8 49 36 52-9 48 25 47-11 151 25v71H0z"/>
+    <path id="pine" d="m0-22-5 10 3-1-6 9 4-1-5 6h17l-6-9 3 2-6-12z"/>
+  </defs>
+  <use href="#ridge" fill="#657778"/><use href="#ridge" fill="url(#cut)" opacity=".5"/>
+  <path d="m0 131 78-36 50 9 60-29-56 35-43-5zm150-9 72-37 36-19 20 2-51 27z" fill="#a9b5a7"/>
+  <g fill="#526663"><use href="#pine" x="55" y="134"/><use href="#pine" x="68" y="133"/><use href="#pine" x="244" y="125"/><use href="#pine" x="253" y="124"/><use href="#pine" x="277" y="128"/><use href="#pine" x="320" y="120"/></g>
+</svg>
