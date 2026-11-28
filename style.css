@@ -60,7 +60,7 @@ footer { text-transform:none; letter-spacing:normal; }
 #scene-fade { position:absolute; inset:0; z-index:2; background:#000; pointer-events:none; }
 #world { position:absolute; inset:0 auto auto 0; width:100%; height:100%; }
 #room { position:relative; }
-#objects { position:absolute; inset:0; overflow:clip; pointer-events:none; }
+#objects { position:absolute; inset:0; z-index:2; overflow:clip; pointer-events:none; }
 #objects button { position:absolute; opacity:0; padding:0; }
 #objects button:focus-visible { opacity:1; outline:2px solid var(--gold); background:#19201ee0; color:var(--paper); text-align:center; font:13px system-ui,sans-serif; }
 #info { position:absolute; top:8px; left:8px; max-width:calc(100% - 16px); }
@@ -80,6 +80,16 @@ footer { text-transform:none; letter-spacing:normal; }
   filter:sepia(.18) brightness(.82);
   background:url("gallows-yard.svg") center / 100% 100% no-repeat, linear-gradient(#465258,#d2ac82 55%,#c0b9a4);
 }
+#room:is([data-scene="marsh"], [data-scene="marshDusk"], [data-scene="lost"], [data-scene="across"]) {
+  background: #aab5af url("marsh-road.svg") center / 100% 100% no-repeat;
+}
+#room[data-scene="marshDusk"] { filter:sepia(.18) brightness(.72); }
+#ending {
+  position:absolute; inset:0; display:grid; align-content:end; justify-items:start;
+  padding:clamp(16px,4vw,46px); color:var(--paper);
+  background:linear-gradient(transparent 5%, #182023eb 100%);
+}
+#ending p { max-width:48ch; margin:.5em 0 0; line-height:1.45; }
 #room[data-inn-light="dream"] {
   background:url("plaster-reverse.svg") center / 100% 100% no-repeat, url("inn-interior.svg") center / 100% 100% no-repeat, radial-gradient(ellipse at 35% 55%,#a2aaa0,#667a7c 45%,#344852 90%);
   filter:saturate(.55);
@@ -88,10 +98,77 @@ footer { text-transform:none; letter-spacing:normal; }
   background: url("inn-interior.svg") center / 100% 100% no-repeat, var(--inn-light);
 }
 #room[data-inn-light="night"] {
-  --inn-light: radial-gradient(ellipse 26% 61% at 56% 37%, #a98d68 0%, #85765f 32%, transparent 88%),
-    radial-gradient(ellipse 18% 53% at 34% 67%, #8d7051, transparent),
+  --inn-light: radial-gradient(ellipse 28% 61% at 34% 61%, #a98d68 0%, #85765f 32%, transparent 88%),
+    var(--table-glow, radial-gradient(ellipse 14% 29% at 61% 48%, #8d795f, transparent)),
     radial-gradient(ellipse at 18% 30%, #6b7976, #535d59 54%, #38474a);
 }
 #room[data-inn-light="day"] {
   --inn-light: radial-gradient(ellipse at 15% 34%, #c4c8b6, #9fa99b 44%, #6b7977);
+}
+#room[data-scene="loft"] {
+  background: url("bread-loft.svg") center / 100% 100% no-repeat, #373936;
+}
+#room[data-carried-light="true"][data-inn-light="night"] {
+  --table-glow: none;
+}
+
+/* Light falls over the printed scenery and the figures in the same world coordinates. */
+#world:has(#room[data-inn-light="night"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: rgb(12 19 24 / .32);
+  mask-image: radial-gradient(ellipse 34% 66% at 33.6% 59%, transparent 25%, black),
+    radial-gradient(ellipse 17% 32% at 60.7% 47.5%, transparent 20%, black);
+  mask-composite: intersect;
+}
+#world:has(#room[data-inn-light="night"]),
+#world:has(#room[data-inn-light="day"]) {
+  --fire-colour: 246 163 85;
+  --candlelight: radial-gradient(ellipse 6% 11% at 60.7% 47.5%, rgb(255 218 148 / .34), transparent),
+    radial-gradient(ellipse 11% 4% at 60% 55%, rgb(248 195 121 / .21), transparent);
+}
+#world:has(#room[data-inn-light="dream"]) {
+  --fire-colour: 155 204 214;
+  --candlelight: none;
+}
+#world:has(#room[data-carried-light="true"]) {
+  --candlelight: radial-gradient(ellipse 17% 33% at var(--hand-x) var(--hand-y), rgb(255 208 132 / .34), transparent);
+}
+#world:has(#room[data-carried-light="true"])::before {
+  mask-image: radial-gradient(ellipse 34% 66% at 33.6% 59%, transparent 25%, black),
+    radial-gradient(ellipse 17% 32% at var(--hand-x) var(--hand-y), transparent 20%, black);
+}
+#world:has(#room[data-scene="loft"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--candlelight),
+    radial-gradient(ellipse 41% 77% at var(--hand-x) var(--hand-y), transparent 17%, rgb(14 20 22 / .62));
+}
+#world:has(#room[data-inn-light="day"]) { --light-strength: .42; }
+#world:has(#room[data-inn-light="dream"]) { --light-strength: .76; }
+#world:has(#room:is([data-inn-light="night"], [data-inn-light="day"], [data-inn-light="dream"]))::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: var(--candlelight),
+    radial-gradient(ellipse 9% 20% at 33.6% 59%, rgb(var(--fire-colour) / .46), transparent),
+    radial-gradient(ellipse 30% 48% at 33.6% 56%, rgb(var(--fire-colour) / .32), transparent),
+    radial-gradient(ellipse 25% 12% at 34% 72%, rgb(var(--fire-colour) / .35), transparent);
+  opacity: var(--light-strength, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #world::after { animation: firelight 3.7s ease-in-out infinite; }
+  @keyframes firelight {
+    0%, 44%, 100% { opacity: var(--light-strength, 1); }
+    21%, 73% { opacity: calc(var(--light-strength, 1) * .83); }
+    61% { opacity: calc(var(--light-strength, 1) * .94); }
+  }
 }

@@ -74,17 +74,13 @@
   <path d="m178 196 68-4 8 5-76 7-7-3z" fill="#8e9280"/>
   <path d="m125 69 7 14 1 36 5 7 1-11-3-25-1-16zm18-2 1 19 8 11-4-14 1-18z" fill="#687462"/>
   <path d="m122 68 31-4m-16 2 5 41" fill="none" stroke="#303e3e" stroke-width="2"/>
-  <!-- Crockery shelf, trestle table, and the oil lamp above them. -->
+  <!-- Crockery shelf and trestle table. -->
   <path d="m281 90 94-2 3 5-96 3z" fill="#273237"/>
   <path d="m281 90 93-2-2 2-90 3z" fill="#a1967b"/>
   <path d="m290 95 12-1-11 10zm69-2 10-.5-9 9z" fill="#37413e"/>
   <use href="#cup" x="291" y="80"/><use href="#cup" x="305" y="80"/>
   <path d="m322 89 2-6 2-2-1-7 5-.5-1 7 3 3 1 5z" fill="#344641" stroke="#8b9381"/>
   <use href="#cup" x="346" y="79"/>
-  <path d="m355 0 1 43 2 24m1-67-1 42" fill="none" stroke="#243033" stroke-width="1.6"/>
-  <path d="m341 81 8-6 4-7 9-1 4 6 10 7-1 3-32 2z" fill="#253136"/>
-  <path d="m345 80 9-7 2-4m-12 14 27-2" stroke="#9a9c85" fill="none"/>
-  <path d="m351 84 17-1-4 4-10 1z" fill="#a69e82"/>
   <path d="m310 164 8-1-2 43-7 1zm85 0 7-1 4 41-7 1z" fill="#263134"/>
   <path d="m315 181 86-2-1 5-86 2z" fill="#404945"/>
   <path d="m300 161 9-5 95-1 9 4-1 8-111 3z" fill="#343b39"/>

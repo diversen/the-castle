@@ -1,5 +1,9 @@
 // Actors and changing details are drawn over the engraved scene backdrops.
+const walkingStepLength = 32;
+
 function drawLodgingScene(ctx, scene, flags, player, time) {
+  const lightInHand = carryingCandle(scene, flags);
+  const loafInHand = (scene === 'loft' || scene === 'evening') && flags.has('bread') && !flags.has('served') && !flags.has('bedTalk');
   function rect(x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -24,10 +28,11 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     const skin = daylight ? '#beaa92' : '#c4a486';
     shadow(0,0,15);
 
-    shape([[-10,-29],[1,-28],[-4,-16],[-8,-5],[-14,-5],[-11,-18]],'#4f514b');
-    shape([[0,-28],[11,-27],[10,-15],[12,-5],[4,-4],[1,-16]],'#353f40');
     shape([[-14,-7],[-7,-6],[-8,-1],[-18,0],[-17,-3],[-14,-4]],'#293237');
     shape([[4,-8],[11,-7],[13,-2],[12,0],[1,0],[0,-2],[4,-4]],'#293237');
+    shape([[-10,-38],[10,-38],[12,-23],[17,-5],[6,-4],[-2,-6],[-15,-4],[-19,-6],[-13,-20]],'#4d5651');
+    shape([[4,-34],[8,-31],[10,-17],[14,-6],[7,-5]],'#374442');
+    shape([[-11,-25],[-10,-16],[-15,-7],[-17,-7]],'#798071');
 
     shape([[-7,-57],[1,-59],[9,-56],[14,-49],[13,-35],[16,-25],
            [7,-23],[-1,-26],[-11,-24],[-13,-35],[-12,-49]],'#424c49');
@@ -48,14 +53,18 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     shape([[10,-43],[15,-45],[17,-40],[12,-37],[8,-38]],linen);
     shape([[10,-39],[13,-36],[8,-33],[0,-34],[-5,-37],[-4,-39],[2,-37]],skin);
 
-    // The brim, brow and cheek each read as a single cut at game scale.
-    shape([[-8,-70],[-3,-75],[5,-73],[8,-67],[6,-61],[2,-57],[-3,-56],
-           [-8,-59],[-8,-63],[-12,-64],[-9,-68]],skin);
-    shape([[0,-71],[7,-72],[8,-67],[5,-62],[1,-61],[-1,-63],[2,-66]],'#62665e');
-    shape([[-9,-62],[-5,-62],[-2,-60],[2,-61],[0,-58],[-4,-57],[-8,-59]],'#797467');
-    shape([[-10,-69],[-6,-70],[-4,-69],[-9,-67]],'#353d3e');
-    shape([[-12,-69],[-10,-74],[-4,-79],[5,-78],[10,-72],[12,-60],[5,-63],[4,-71],[-4,-74]],'#b5ae94');
-    shape([[5,-73],[10,-72],[14,-53],[8,-56],[5,-64]],'#807e6e');
+    // Gathered linen at the nape leaves the cheek and chin in the light.
+    shape([[-4,-65],[4,-66],[4,-58],[1,-54],[-4,-56]],skin);
+    shape([[-9,-71],[-5,-76],[3,-75],[7,-69],[4,-64],[1,-61],[-3,-58],
+           [-6,-58],[-8,-60],[-8,-63],[-11,-64],[-9,-67]],skin);
+    shape([[0,-72],[4,-71],[4,-67],[1,-64],[-1,-65]],'#ad8e78');
+    rect(-8,-68,3,1,'#49413c');
+    rect(-8,-62,3,1,'#976e62');
+    shape([[-10,-71],[-6,-76],[3,-76],[7,-70],[5,-65],[2,-63],[1,-70],[-3,-73]],'#665e51');
+    shape([[-11,-72],[-9,-76],[-4,-79],[4,-79],[10,-75],[12,-70],[11,-65],
+           [7,-63],[4,-66],[3,-72],[-2,-75],[-6,-74]],linen);
+    shape([[4,-76],[9,-74],[10,-70],[7,-65],[6,-68],[8,-71]],'#898777');
+    shape([[7,-65],[11,-66],[14,-61],[10,-62],[12,-54],[9,-56],[7,-62]],linen);
     ctx.restore();
   }
   function drawPlayerProfile(eyesClosed) {
@@ -72,14 +81,29 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     shape([[-6,7],[0,11],[7,10],[6,14],[0,17],[-7,13]],'#616054');
   }
 
+  function candle(x, base) {
+    rect(x-1,base-12,3,13,'#d1bf98');
+    shape([[x-1,base-12],[x-2,base-15],[x+1,base-21+Math.sin(time*.005)],[x+2,base-16]],'#f4d59a');
+  }
+  function loaf(x,y) {
+    ctx.save();
+    ctx.translate(x,y);
+    shape([[-11,0],[-10,-5],[-6,-9],[2,-10],[9,-7],[12,-2],[10,2],[-5,3]],'#976e47');
+    shape([[-8,-5],[-4,-8],[4,-8],[8,-5],[2,-6],[-1,-4],[-4,-5]],'#c4a67c');
+    shape([[-11,0],[0,1],[11,-2],[10,2],[-5,3]],'#634e3b');
+    if (loafInHand && flags.has('crust')) {
+      shape([[5,-7],[9,-6],[11,-2],[9,1],[5,2],[6,0],[4,-2],[6,-3]],'#c3ac85');
+    }
+    ctx.restore();
+  }
   function drawPlayer() {
-    const onRoad = scene === 'yard' || scene === 'dusk';
+    const onRoad = outdoorScene(scene);
     function walkingStick(handX, handY, tipX) {
       shape([[handX-2,handY-5],[handX+1,handY-6],[handX+2,handY-2],[handX+1,handY+3],
              [tipX+2,-13],[tipX,0],[tipX-2,0],[tipX,-14],[handX-2,handY+2]], '#39332b');
       rect(handX-2,handY-5,3,2,'#ab9470');
     }
-    const phase = (player.distanceWalked % 64) / 64;
+    const phase = (player.distanceWalked / (2 * walkingStepLength)) % 1;
     const angle = phase * Math.PI * 2;
     const weight = Math.min(1, player.speed / 65);
     const reach = .3 + .7 * player.lateral;
@@ -127,6 +151,8 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
       for (const side of [-1,1]) {
         const cuff = -33 - Math.round(side*stride*4);
         rect(side*12-3,-50,6,cuff+50,'#59605c');
+        if (lightInHand && side === (front ? 1 : -1)) candle(side*14,cuff+4);
+        if (loafInHand && side === (front ? -1 : 1)) loaf(side*12,cuff+1);
         rect(side*12-2,cuff,5,5,'#bb997a');
       }
       shape([[-8,-71],[-3,-77],[6,-74],[8,-65],[5,-59],[1,-55],[-5,-58],[-8,-64]],
@@ -177,6 +203,7 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     shape([[1,-53],[6,-53],[8-elbow,-43],[10-arm,-35],[6-arm,-33],[2-elbow,-42]],'#394446');
     if (onRoad) walkingStick(9-arm,-32,12-arm);
     rect(6-arm,-35,5,5,'#a78a70');
+    if (loafInHand) loaf(9-arm,-32);
     const hem = Math.round(sway * 2);
     shape([[-8,-55],[5,-57],[10,-51],[10,-38],[14,-23],[0,-22],[-3,-25],[-7,-23],[-9,-25],[-13,-21],[-15+hem,-23],[-11,-42]],'#424a49');
     shape([[-8,-54],[-3,-56],[-4,-39],[-10+hem,-25],[-15+hem,-23]],'#303b3c');
@@ -188,10 +215,16 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     shape([[bagX-5,-47],[bagX,-51],[bagX+4,-48],[bagX+2,-43],[bagX-5,-44]],'#988d70');
     shape([[-10,-51],[-6,-54],[0,-53],[-2,-50],[-8,-49]],'#a99f84');
     shape([[3,-34],[8,-35],[9,-29],[4,-28]],'#727668');
-    shape([[-8,-53],[-2,-53],[elbow,-43],[arm+2,-35],[arm-4,-32],
-           [elbow-7,-41]],'#606762');
-    rect(arm-4,-35,6,3,'#645744');
-    rect(arm-3,-32,5,5,'#c5a485');
+    if (lightInHand) {
+      shape([[-8,-53],[-2,-53],[1,-41],[12,-41],[14,-37],[-1,-35],[-5,-38]],'#606762');
+      candle(15,-37);
+      rect(11,-41,6,5,'#c5a485');
+    } else {
+      shape([[-8,-53],[-2,-53],[elbow,-43],[arm+2,-35],[arm-4,-32],
+             [elbow-7,-41]],'#606762');
+      rect(arm-4,-35,6,3,'#645744');
+      rect(arm-3,-32,5,5,'#c5a485');
+    }
     ctx.translate(0,-68);
     drawPlayerProfile(false);
     ctx.restore();
@@ -220,7 +253,28 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   }
 
   ctx.clearRect(0,0,640,290);
-  if (scene === 'dusk' || scene === 'yard') {
+  if (scene === 'loft') {
+    if (!flags.has('bread')) {
+      loaf(442,165);
+      shape([[430,160],[438,155],[448,156],[444,162],[439,164],[436,170],[425,169]],'#ada58e');
+    }
+    drawPlayer();
+    return;
+  }
+  if (outdoorScene(scene)) {
+    if (roadEnding(scene)) return;
+    if (scene === 'marshDusk') {
+      shape([[528,90],[534,85],[547,85],[553,90],[551,94],[530,95]],'#596663');
+      rect(540,90,3,3,'#f2ce92');
+    }
+    ctx.save();
+    ctx.translate(onMarsh(scene) ? 580 : 63,209);
+    if (onMarsh(scene)) ctx.scale(-1,1);
+    shape([[-3,-49],[3,-50],[5,0],[-2,1]],'#514f43');
+    shape([[-31,-45],[-20,-53],[29,-52],[29,-38],[-19,-37]],'#696b5c');
+    shape([[-32,-46],[-20,-55],[29,-54],[30,-51],[-20,-51]],'#d2d3c0');
+    shape([[-23,-45],[-13,-50],[-15,-47],[18,-48],[18,-45],[-15,-44],[-11,-41]],'#d5c8a8');
+    ctx.restore();
     drawPlayer();
     return;
   }
@@ -236,24 +290,38 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   shape([[204,179],[205,169],[211,174],[217,161+pulse],[221,173],[226,169],[223,180]],dreaming ? '#a3c8cc' : '#ebc489');
 
   if (dreaming && !flags.has('letter')) drawLetter(215,174);
+  if (scene === 'evening') {
+    shape([[191,167],[203,166],[207,169],[205,175],[201,178],[195,178],[191,174]],'#333c39');
+    shape([[191,167],[195,165],[202,165],[206,167],[203,169],[195,169]],'#9c8665');
+    shape([[247,189],[274,188],[277,191],[276,194],[272,195],[273,206],[269,206],[268,195],
+           [253,196],[251,207],[247,207],[249,196],[245,195]],'#514d40');
+    shape([[245,191],[252,187],[274,187],[277,190],[269,193],[246,194]],'#958a6f');
+  }
 
-  // A low cord bed, with a straw pillow and the loose thread in its woven cover.
+  // A low cord bed with a straw pillow and a woven cover.
   shape([[503,203],[513,186],[591,180],[614,193],[605,207],[510,214]],'#514d42');
   shape([[506,201],[518,187],[591,183],[607,192],[599,199],[512,208]],'#c1b499');
   shape([[526,189],[582,185],[602,191],[595,204],[534,209]],dreaming ? '#798e91' : '#717d72');
   shape([[536,189],[540,188],[551,207],[547,208]],'#a8ae99');
   shape([[511,207],[602,198],[611,192],[611,199],[604,204],[602,217],[598,218],[598,205],[515,214],[513,224],[508,225]],'#544f42');
   shape([[515,194],[524,188],[536,188],[544,195],[534,199],[519,201]],'#d3c9ae');
-  shape([[531,195],[536,194],[540,200],[545,202],[544,204],[538,201]],'#a35649');
 
   // The empty chair marks the place where the innkeeper asked for the letter.
   rect(309,151,3,50,'#574e42'); rect(309,180,29,4,'#70644f'); rect(335,181,3,20,'#574e42');
   if (!dreaming) {
     drawInnkeeper(morning);
     shape([[298,158],[317,152],[332,155],[314,162]],'#a5997b');
-    rect(387,142,3,16,'#d1bf98');
-    shape([[387,142],[386,139],[389,133+pulse],[390,138]],'#ecc78a');
-    if (morning && flags.has('brokenSeal')) drawLetter(350,156,true);
+    shape([[382,158],[386,156],[385,152],[392,152],[391,156],[395,157],[395,159],[382,160]],'#9c8968');
+    if (!lightInHand) candle(388,154);
+    if (scene === 'evening' && flags.has('served')) {
+      shape([[339,154],[359,153],[356,159],[351,161],[343,160]],'#745744');
+      shape([[339,154],[343,151],[354,150],[360,153],[353,156],[343,156]],flags.has('ate') ? '#544b3f' : '#bc9359');
+      if (!flags.has('ate')) loaf(329,156);
+    }
+    if (morning) {
+      if (!flags.has('deniedReading') && !flags.has('breakfast')) loaf(333,155);
+      if (flags.has('brokenSeal')) drawLetter(350,156,true);
+    }
   }
   drawPlayer();
   if (dreaming && flags.has('letter')) drawLetter(player.x+8*player.facing,player.y-32,flags.has('brokenSeal'));

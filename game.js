@@ -23,6 +23,8 @@
   let flags = new Set();
   let sceneSince = 0;
   const histories = new Map();
+  let currentLine, remainingActions;
+  const saveKey = 'borrowed-shadow.v1:' + location.pathname;
   const viewport = $('.scene-art'), world = $('#world'), fadeLayer = $('#scene-fade');
   const viewWidth = 640, viewHeight = 290;
   const fadeOutSeconds = .7, darkPauseSeconds = .2, fadeInSeconds = 1.1;
@@ -30,7 +32,7 @@
   const arrows = new Set();
   const directions = { ArrowRight:[1,0], ArrowLeft:[-1,0], ArrowDown:[0,1], ArrowUp:[0,-1] };
   const keyboardSpeed = 72, clickSpeed = 98;
-  function outdoors() { return scene === 'dusk' || scene === 'yard'; }
+  function outdoors() { return outdoorScene(scene); }
   function subjects() { return lodgingSubjects(scene); }
   function boundsOf(id) {
     const { bounds } = lodgingObjects[id];
@@ -41,17 +43,17 @@
     if (!histories.has(key)) histories.set(key, []);
     return histories.get(key);
   }
-  function appendEntry(speaker, text, kind) {
+  function renderEntry({line, action}) {
+    const kind = action ? 'player' : lodgingDialogue[line][0];
     const entry = document.createElement('div');
     entry.className = 'entry ' + kind;
     const byline = document.createElement('span');
     byline.className = 'byline';
-    byline.textContent = kind === 'player' && activeObject === 'traveller' ? copy.speakers.self : speaker;
-    const line = document.createElement('p');
-    line.textContent = text;
-    entry.append(byline, line);
-    historyFor(activeObject).push(entry);
-    $('#transcript').append(entry);
+    byline.textContent = copy.speakers[kind];
+    const paragraph = document.createElement('p');
+    paragraph.textContent = action ? copy.actions[action] : copy.lines[line];
+    if (line) entry.dataset.line = line;
+    entry.append(byline, paragraph);
     return entry;
   }
   function closePanel() {
@@ -68,9 +70,19 @@
   function refresh() {
     InnAmbience.setRoom(scene, scene === 'dream' && !flags.has('letter'));
     canvas.dataset.scene = scene;
-    canvas.dataset.innLight = outdoors() ? '' : scene === 'evening' ? 'night' : scene === 'dream' ? 'dream' : 'day';
+    canvas.dataset.innLight = outdoors() ? '' : scene === 'evening' ? 'night' : scene === 'morning' ? 'day' : scene;
+    canvas.dataset.carriedLight = String(carryingCandle(scene, flags));
     $('#place').textContent = copy.places[scene][0];
     const note = copy.places[scene][1];
+    const ended = roadEnding(scene);
+    world.inert = ended;
+    $('#info').hidden = ended;
+    $('.caption').hidden = ended;
+    $('#ending').hidden = !ended;
+    if (ended) {
+      $('#ending-title').textContent = copy.places[scene][0];
+      $('#ending-text').textContent = note;
+    }
     $('#line').textContent = note;
     $('#speaker').textContent = copy.speakers.narrator;
     canvas.setAttribute('aria-label', note);
@@ -104,6 +116,11 @@
     const y = clamp(followY, 0, canvas.height - height);
     const cameraChanged = force || reframe || x !== cameraX || y !== cameraY;
     if (!cameraChanged && !travellerMoved) return;
+    if (carryingCandle(scene, flags)) {
+      const handSide = player.view === 'back' ? -1 : player.view === 'front' ? 1 : player.facing;
+      world.style.setProperty('--hand-x', (player.x + 12 * handSide) / canvas.width * 100 + '%');
+      world.style.setProperty('--hand-y', (player.y - 48) / canvas.height * 100 + '%');
+    }
     cameraRoom = area;
     cameraX = x;
     cameraY = y;
@@ -125,6 +142,11 @@
     updateHover();
   }
 
+  function dialogueOptions(id, line) {
+    const entries = Object.entries(lodgingDialogue[line][1]);
+    if (id === 'traveller') entries.push(['feelStrength', {next:hungerThought(scene, flags)}]);
+    return entries;
+  }
   function openPanel(id, line = lodgingEncounter(scene, id, flags), remainingThoughts) {
     $('#info').open = false;
     activeObject = id;
@@ -135,11 +157,10 @@
     $('.dialogue').hidden = false;
     $('#subject').textContent = copy.subjects[id];
     const history = historyFor(id);
-    $('#transcript').replaceChildren(...history);
-    const [speaker, choices] = lodgingDialogue[line];
-    if (history.at(-1)?.dataset.line !== line) {
-      appendEntry(copy.speakers[speaker],copy.lines[line],speaker).dataset.line = line;
-    }
+    if (history.at(-1)?.line !== line) history.push({line});
+    $('#transcript').replaceChildren(...history.map(renderEntry));
+    currentLine = line;
+    remainingActions = remainingThoughts?.map(([action]) => action);
     const group = $('#choices');
     group.replaceChildren();
     function add(label, callback) {
@@ -149,12 +170,13 @@
       button.addEventListener('click', callback);
       group.append(button);
     }
-    const options = remainingThoughts ?? Object.entries(choices);
+    const options = remainingThoughts ?? dialogueOptions(id, line);
     for (const [action, effect] of options) {
       add(copy.actions[action], () => {
-        appendEntry(copy.speakers.player, copy.actions[action], 'player');
-        if (effect.mark) {
-          flags.add(effect.mark);
+        history.push({action});
+        if (effect.mark || effect.unmark) {
+          if (effect.mark) flags.add(effect.mark);
+          if (effect.unmark) flags.delete(effect.unmark);
           refresh();
         }
         if (effect.to) {
@@ -194,6 +216,10 @@
     const id = pending;
     pending = null;
     if (id === 'gallows' || id === 'raven' || id === 'hearth') player.view = 'back';
+    if (id === 'keeper') {
+      player.view = 'side';
+      player.facing = 1;
+    }
     openPanel(id);
   }
   function beginPassage(destination) {
@@ -225,7 +251,7 @@
       fadeLayer.hidden = true;
       viewport.inert = false;
       if (fade.destination.read) openPanel(...fade.destination.read);
-      else canvas.focus({preventScroll:true});
+      else (roadEnding(scene) ? $('#ending') : canvas).focus({preventScroll:true});
     }
   }
   function position(event) {
@@ -258,7 +284,7 @@
   });
   canvas.addEventListener('pointerleave', () => { pointer = null; updateHover(); });
   canvas.addEventListener('click', event => {
-    if (doorwayFade) return;
+    if (doorwayFade || roadEnding(scene)) return;
     stopKeyboard();
     $('#info').open = false;
     const p = worldPoint(position(event));
@@ -280,7 +306,7 @@
   canvas.addEventListener('keydown', event => {
     if (!Object.hasOwn(directions, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
-    if (doorwayFade || event.repeat || arrows.has(event.key)) return;
+    if (doorwayFade || roadEnding(scene) || event.repeat || arrows.has(event.key)) return;
     closePanel();
     arrows.add(event.key);
     // Give a tap shorter than one animation frame a small, immediate destination.
@@ -333,8 +359,7 @@
     sceneMenu.value = '';
   }
 
-  function startScene(id = 'arrival') {
-    const [location, at, initialFlags] = lodgingStarts[id];
+  function startScene([location, at, initialFlags] = lodgingStarts.arrival) {
     doorwayFade = null;
     fadeLayer.hidden = true;
     viewport.inert = false;
@@ -351,7 +376,7 @@
   }
   sceneMenu.onchange = () => {
     if (!Object.hasOwn(lodgingStarts, sceneMenu.value)) return;
-    startScene(sceneMenu.value);
+    startScene(lodgingStarts[sceneMenu.value]);
     if (!activeObject) canvas.focus({ preventScroll: true });
   };
   $('#restart').onclick = () => { startScene(); canvas.focus(); };
@@ -379,7 +404,11 @@
       const verticalThreshold = player.view === 'side' ? 1.2 : 1 / 1.2;
       const vertical = Math.abs(dy) > Math.abs(dx) * verticalThreshold;
       player.view = vertical ? (dy > 0 ? 'front' : 'back') : 'side';
+      const previousFootfall = Math.floor(player.distanceWalked / walkingStepLength);
       player.distanceWalked += step;
+      if (audible && !document.hidden && Math.floor(player.distanceWalked / walkingStepLength) > previousFootfall) {
+        InnAmbience.playFootstep();
+      }
       player.x += dx / distance * step;
       player.y += dy / distance * step;
     } else {
@@ -397,15 +426,62 @@
     }
     requestAnimationFrame(frame);
   }
-  setLanguage(new URLSearchParams(location.search).get('lang'));
+  function saveSession() {
+    if (!player) return;
+    // A chosen crossing is committed even if the page reloads during its fade.
+    const destination = doorwayFade?.destination;
+    const panel = destination ? destination.read : activeObject && [activeObject, currentLine, remainingActions];
+    try {
+      sessionStorage.setItem(saveKey, JSON.stringify({
+        scene: destination?.scene ?? scene, at: destination?.at ?? [player.x, player.y],
+        facing: destination ? 1 : player.facing, view: destination ? 'side' : player.view,
+        flags: [...flags], histories: [...histories], panel, lang: copy.lang, audible
+      }));
+    } catch { /* The game can also run with browser storage disabled. */ }
+  }
+  window.addEventListener('pagehide', saveSession);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) saveSession(); });
+
+  function readSession() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(saveKey));
+      if (saved && Object.hasOwn(lodgingLocales.en.places, saved.scene) &&
+          Array.isArray(saved.at) && saved.at.length === 2 && saved.at.every(Number.isFinite) &&
+          Array.isArray(saved.flags)) return saved;
+    } catch { /* Missing or unreadable progress starts at the title screen. */ }
+  }
+  const saved = readSession();
+  setLanguage(saved?.lang ?? new URLSearchParams(location.search).get('lang'));
   $('#languages').onchange = event => setLanguage(event.target.value);
-  $('#begin').onclick = () => {
+  function begin(resume) {
     $('#opening').hidden = true;
     $('#game').hidden = false;
-    startScene();
-    audible = !sound.hidden;
+    startScene(resume && [resume.scene, resume.at, resume.flags]);
+    (roadEnding(scene) ? $('#ending') : canvas).focus({ preventScroll: true });
+    if (resume) {
+      player.facing = resume.facing === -1 ? -1 : 1;
+      player.view = ['side','front','back'].includes(resume.view) ? resume.view : 'side';
+      updateCamera(true);
+      for (const history of Array.isArray(resume.histories) ? resume.histories : []) {
+        if (!Array.isArray(history) || !Array.isArray(history[1])) continue;
+        const [key, entries] = history;
+        histories.set(key, entries.filter(e => e && (e.action ? Object.hasOwn(copy.actions, e.action) : Object.hasOwn(lodgingDialogue, e.line))));
+      }
+      const [id, line, actions] = Array.isArray(resume.panel) ? resume.panel : [];
+      if (subjects().includes(id) && Object.hasOwn(lodgingDialogue, line)) {
+        const remaining = Array.isArray(actions) ? dialogueOptions(id, lodgingEncounter(scene, id, flags)).filter(([key]) => actions.includes(key)) : undefined;
+        openPanel(id, line, remaining);
+      }
+    }
+    audible = !sound.hidden && (resume?.audible ?? true);
     syncSound();
-    canvas.focus({ preventScroll: true });
+    if (resume && audible) {
+      // Some browsers require fresh user activation for audio after a reload.
+      document.addEventListener('click', syncSound, {once:true});
+      document.addEventListener('keydown', syncSound, {once:true});
+    }
     requestAnimationFrame(frame);
-  };
+  }
+  $('#begin').onclick = () => begin();
+  if (saved) begin(saved);
 })();

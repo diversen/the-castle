@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <defs>
+    <linearGradient id="sky" x2=".25" y2="1"><stop stop-color="#667b80"/><stop offset=".75" stop-color="#bfc5b8"/><stop offset="1" stop-color="#d5d3bf"/></linearGradient>
+    <pattern id="cut" width="17" height="11" patternUnits="userSpaceOnUse"><path d="m-2 10 14-5m-5 8 13-6" fill="none" stroke="#526462" stroke-width=".9"/></pattern>
+    <pattern id="marks" width="93" height="28" patternUnits="userSpaceOnUse"><path d="m4 8 21-3m8 15 16-2m13-9 25-4" stroke="#a2afa5" fill="none" stroke-width=".9"/></pattern>
+    <path id="ridge" d="M0 115 62 97l55 6 51-13 45 10 64 3 66-15 41 7 76-20 59 12 72-17 49 12v66H0z"/>
+    <g id="reed" fill="none" stroke="#68756c" stroke-width="1.6"><path d="m0 0-4-17-7-13m11 30 2-17 6-20M1-4l6-10 8-6"/><path d="m8-36 4-6m-22 13-4-5" stroke-width="3"/></g>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v290H0z"/>
+  <path fill="#ccd0c1" opacity=".58" d="m0 58 85-18 89-10-53 11zm242-12 93-22 117-11-90 16zm209 16 97-23 90-8-65 14z"/>
+  <use href="#ridge" fill="#879791"/><use href="#ridge" fill="url(#cut)" opacity=".7"/>
+  <path d="m0 124 77-12 94 7 72-9 69 2 58-10 129-3 71-12 70 3v200H0z" fill="#bac4b7"/>
+  <path d="m0 164 93-17 119-5 110-18 120-11-95 18-123 21-131 3zm302 16 81-21 128-14 129-22v9l-142 25-96 7z" fill="#9caca3"/>
+  <g><use href="#reed" x="61" y="176"/><use href="#reed" transform="translate(80 171) scale(.72)"/><use href="#reed" x="355" y="170"/><use href="#reed" transform="translate(368 170) scale(.57)"/><use href="#reed" x="501" y="162"/></g>
+  <path d="M0 215 112 192l109-4 104-14 113 2 98-16 104-11v141H0z" fill="#d2d5c3"/>
+  <path d="m0 252 109-20 144-13 110-3 116-14 161-8-132 13-140 16-117 1-132 15zm161 15 118-20 151-11 124-3-115 9-152 11z" fill="#b1beb4"/>
+  <path d="M0 211 640 158v132H0z" fill="url(#marks)"/>
+  <!-- Turf-roofed shelter for the reed cutters, open on the leeward side. -->
+  <path d="m139 194 5-47 40-30 68 13-7 64-40 6z" fill="#44514c"/>
+  <path d="m148 148 45-15-2 58-43 2z" fill="#283536"/>
+  <path d="m196 133 51 9-4 51-49 4z" fill="#777866"/>
+  <path d="m195 142 48 6m-49 4 49 5m-48 4 47 4m-48 5 47 2m-47 6 46 2m-46 5 45 2" stroke="#535b50" fill="none"/>
+  <path d="m134 149 43-36 60 5 22 19-9 6-65-9-42 21z" fill="#535b51"/>
+  <path d="m131 147 45-36 63 5 21 20-26-13-57-4-35 29zm56-16 59 6-8 2-44-4z" fill="#d9d9c7"/>
+  <path d="m144 150 5-3-4 50-5 1zm47-17 6 1-3 63-6 1z" fill="#303e3c"/>
+  <path d="m147 185 32-2 1 3-33 2zm-14 12 71-5 47 2-47 5-83 3z" fill="#abb7ab"/>
+  <path d="m94 156 2-27 3-1-1 27zm-53-13 1-18h2l-1 17zm-26-9v-12h2v11z" fill="#6f7a70"/>
+  <path d="M0 0h640v290H0z" filter="url(#grain)" opacity=".065"/>
+</svg>

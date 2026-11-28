@@ -3,11 +3,11 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 
-function play(start, reducedMotion = false) {
+function play(start, reducedMotion = false, sessionStorage) {
   class Element {
     children = [];
     dataset = {};
-    style = {};
+    style = {setProperty(key, value) { this[key] = value; }};
     events = {};
     append(...items) { this.children.push(...items); }
     replaceChildren(...items) { this.children = items; }
@@ -32,7 +32,7 @@ function play(start, reducedMotion = false) {
   });
   let frame, time = 0;
   const env = vm.createContext({
-    document, window: new Element(), location: {search: ''}, URLSearchParams,
+    document, window: new Element(), location: {search: ''}, URLSearchParams, sessionStorage,
     matchMedia: () => ({matches: reducedMotion}), requestAnimationFrame: callback => { frame = callback; }
   });
   for (const file of ['locales/en.js','locales/da.js','story.js','room.js','ambience.js','game.js']) {
@@ -44,10 +44,12 @@ function play(start, reducedMotion = false) {
     render(ctx, scene, flags, player, time);
     env.pose = {scene, flags:[...flags], x:player.x, y:player.y};
   };
-  assert.equal(frame, undefined);
-  get('#begin').onclick();
-  get('#test-scene').value = start;
-  get('#test-scene').onchange();
+  if (start) {
+    assert.equal(frame, undefined);
+    get('#begin').onclick();
+    get('#test-scene').value = start;
+    get('#test-scene').onchange();
+  }
   function tick() { frame(time += 40); }
   function camera() {
     const [x,y] = world.style.transform.match(/[-\d.]+(?=%)/g).map(Number);
@@ -60,6 +62,24 @@ function play(start, reducedMotion = false) {
   tick();
   return {env, get, canvas, tick, camera, pointAt, document};
 }
+
+test('reloading the tab restores the dream, the letter and the current passage', () => {
+  const data = new Map();
+  const storage = {setItem: (key, value) => data.set(key, value), getItem: key => data.get(key) ?? null};
+  const game = play('dream', false, storage);
+  game.get('#objects').children.find(b => b.dataset.object === 'hearth').onclick();
+  for (let i=0; i<140; i++) game.tick();
+  game.get('#choices').firstElementChild.events.click();
+  game.tick();
+  game.env.window.events.pagehide();
+
+  const resumed = play(undefined, false, storage);
+  assert.deepEqual({...resumed.env.pose, flags:[...resumed.env.pose.flags]}, {...game.env.pose, flags:[...game.env.pose.flags]});
+  assert.ok(resumed.env.pose.flags.includes('letter'));
+  assert.equal(resumed.get('#opening').hidden, true);
+  assert.equal(resumed.get('#transcript').children.at(-1).dataset.line, 'coldPaper');
+  assert.equal(resumed.get('#choices').children.length, 1);
+});
 
 test('a landmark can be observed in place; a physical object is approached smoothly', () => {
   for (const reduced of [false,true]) {
@@ -110,7 +130,7 @@ test('the traveller can pause for a thought at his current position in every sce
     assert.deepEqual(env.pose,before);
     assert.deepEqual(camera(),view);
     assert.equal(get('#transcript').children.at(-1).dataset.line,line);
-    for (const count of [3,2]) {
+    for (const count of [4,3,2]) {
       const buttons = get('#choices').children;
       assert.equal(buttons.length,count);
       buttons[0].events.click();
@@ -122,7 +142,7 @@ test('the traveller can pause for a thought at his current position in every sce
     assert.equal(get('#choices').children.length,1);
     get('#choices').firstElementChild.events.click();
     self.onclick();
-    assert.equal(get('#choices').children.length,3);
+    assert.equal(get('#choices').children.length,4);
   }
 });
 
@@ -146,8 +166,9 @@ test('scene crossings use two seconds of cover and the arrow keys still move dia
   assert.equal(get('#scene-fade').hidden,true);
 });
 
-for (const open of [false,true]) {
-  test('the dream bargain can be declined and resumed; return the letter ' + (open ? 'open' : 'sealed'), () => {
+for (const [supper, reply] of [['broth','sealed'],['crust','honest'],['none','lie']]) {
+  test('the inn remembers supper and the morning reply: ' + supper + ', ' + reply, () => {
+    const open = reply !== 'sealed';
     const {get,tick,env} = play('arrival');
     const copy = env.lodgingLocales.en;
     const lastLine = () => get('#transcript').children.at(-1).dataset.line;
@@ -163,12 +184,43 @@ for (const open of [false,true]) {
       button.events.click();
       for (let i=0; i<54; i++) tick();
     }
+    inspect('traveller'); choose('feelStrength'); assert.equal(lastLine(), 'emptySinceTheRoad');
     inspect('innDoor'); choose('enter');
-    inspect('keeper'); choose('emptyPurse'); choose('askRisk'); choose('decline');
+    inspect('keeper'); choose('askBed');
+    if (supper === 'none') {
+      choose('justSleep');
+    } else {
+      choose('askFood'); choose('fetchBread');
+      inspect('ladder'); assert.equal(lastLine(), 'darkRungs');
+      inspect('candle'); choose('takeCandle');
+      inspect('exit'); assert.equal(lastLine(), 'draught');
+      inspect('candle'); choose('replaceCandle');
+      inspect('ladder'); assert.equal(lastLine(), 'darkRungs');
+      inspect('candle'); choose('takeCandle');
+      inspect('ladder'); choose('climb'); assert.equal(env.pose.scene, 'loft');
+      inspect('hatch'); choose('descend');
+      inspect('ladder'); choose('climb');
+      inspect('breadCloth'); choose('takeLoaf');
+      inspect('breadCloth'); assert.equal(lastLine(), 'bareShelf');
+      if (supper === 'crust') {
+        choose('eatCrust');
+        inspect('breadCloth'); assert.equal(lastLine(), 'crumbsOnLinen');
+      }
+      inspect('hatch'); choose('descend');
+      inspect('keeper'); choose('giveBread');
+      if (supper === 'broth') { inspect('keeper'); choose('eat'); }
+      else assert.equal(lastLine(), 'noBroth');
+    }
+    inspect('traveller'); choose('feelStrength');
+    assert.equal(lastLine(), {none:'emptySinceTheRoad',crust:'ryeStillOnTeeth',broth:'warmWithBroth'}[supper]);
+    inspect('keeper');
+    if (supper === 'broth') { choose('emptyPurse'); choose('askPrice'); }
+    else choose('emptyPurse');
+    choose('askRisk'); choose('decline');
     inspect('bed'); assert.equal(lastLine(), 'noBed');
     inspect('exit'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
     inspect('innDoor'); choose('enter');
-    inspect('keeper'); choose('emptyPurse'); choose('askRisk'); choose('accept');
+    inspect('keeper'); choose('reconsider'); choose('askRisk'); choose('accept');
     inspect('bed'); choose('sleep'); assert.equal(lastLine(), 'paperSound');
     inspect('table'); assert.equal(lastLine(), 'emptyPlace');
     inspect('exit'); choose('turnLatch'); assert.equal(env.pose.scene, 'dream');
@@ -185,12 +237,73 @@ for (const open of [false,true]) {
     assert.equal(env.pose.scene, 'morning');
     const morningLine = open ? 'morningQuestion' : 'morningCoffee';
     assert.equal(lastLine(), morningLine);
-    if (open) choose('answerHand');
+    inspect('exit');
+    assert.equal(lastLine(), {none:'heavyBoots',crust:'slowBoots',broth:'steadyBoots'}[supper]);
+    inspect('keeper');
+    if (open) choose(reply === 'lie' ? 'denyReading' : 'answerHand');
+    if (reply !== 'lie') choose('eatBreakfast');
+    inspect('traveller'); choose('feelStrength');
+    assert.equal(lastLine(), {none:'nightWithoutFood',crust:'morningBread',broth:'twoMeals'}[supper]);
     inspect('exit'); choose('stepOut');
     inspect('raven'); assert.equal(lastLine(), 'morningRaven');
     inspect('sign'); assert.equal(lastLine(), 'paintedSign');
     inspect('innDoor'); choose('enter'); inspect('keeper');
     assert.equal(env.pose.scene, 'morning');
-    assert.equal(lastLine(), morningLine);
+    assert.equal(lastLine(), reply === 'lie' ? 'quietTable' : 'breakfastCleared');
+    inspect('exit'); choose('stepOut');
+    inspect('roadSign'); choose('followMarsh'); inspect('windbreak');
+    assert.equal(lastLine(), supper === 'none' ? 'roadFaint' : 'roadSteady');
+    choose('takeCover'); choose('returnBySledge');
+    assert.equal(env.pose.scene, 'yard');
+    inspect('roadSign'); choose('followMarsh'); inspect('windbreak');
+    choose(supper === 'none' ? 'riskCrossing' : 'walkOn');
+    assert.equal(env.pose.scene, supper === 'none' ? 'lost' : 'across');
+    assert.equal(get('#ending').hidden, false);
+    assert.equal(get('#objects').children.length, 0);
   });
 }
+
+test('the first evening offers a way back to supper and a deliberate fatal crossing', () => {
+  const {get, tick, env} = play('arrival');
+  function interact(object, line, action) {
+    get('#objects').children.find(b => b.dataset.object === object).onclick();
+    for (let i=0; i<150; i++) tick();
+    assert.equal(get('#transcript').children.at(-1).dataset.line, line);
+    get('#choices').children.find(b => b.children[1] === env.lodgingLocales.en.actions[action]).events.click();
+    for (let i=0; i<54; i++) tick();
+  }
+  interact('roadSign','lastWindow','followMarsh');
+  interact('windbreak','failingLight','retrace');
+  assert.equal(env.pose.scene,'dusk');
+  interact('innDoor','enterInn','enter');
+  assert.equal(env.pose.scene,'evening');
+  interact('exit','eveningExit','stepOut');
+  interact('roadSign','lastWindow','followMarsh');
+  interact('innSignpost','windowBehind','retrace');
+  assert.equal(env.pose.scene,'dusk');
+  interact('roadSign','lastWindow','followMarsh');
+  interact('windbreak','failingLight','riskCrossing');
+  assert.equal(env.pose.scene,'lost');
+  assert.equal(get('#ending').hidden,false);
+});
+
+test('a crust alone is enough for a hard crossing, and a road ending survives reload', () => {
+  const data = new Map();
+  const storage = {setItem:(k,v)=>data.set(k,v), getItem:k=>data.get(k) ?? null};
+  const game = play('roadHungry', false, storage);
+  assert.equal(game.env.marshCondition(new Set(['crust'])), 'roadCrust');
+  assert.equal(game.env.marshCondition(new Set(['breakfast'])), 'roadSteady');
+  game.get('#objects').children.find(b => b.dataset.object === 'windbreak').onclick();
+  for (let i=0;i<70;i++) game.tick();
+  game.get('#choices').children[1].events.click();
+  game.env.window.events.pagehide();
+  const resumed = play(undefined,false,storage);
+  assert.equal(resumed.env.pose.scene,'lost');
+  const before = resumed.env.pose;
+  resumed.canvas.events.keydown({key:'ArrowRight',preventDefault(){}});
+  for (let i=0;i<12;i++) resumed.tick();
+  assert.deepEqual(resumed.env.pose,before);
+  resumed.get('#restart').onclick(); resumed.tick();
+  assert.equal(resumed.env.pose.scene,'dusk');
+  assert.equal(resumed.get('#ending').hidden,true);
+});
