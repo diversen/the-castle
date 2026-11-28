@@ -35,11 +35,17 @@ function play(start, reducedMotion = false) {
     document, window: new Element(), location: {search: ''}, URLSearchParams,
     matchMedia: () => ({matches: reducedMotion}), requestAnimationFrame: callback => { frame = callback; }
   });
-  for (const file of ['locales/en.js','story.js','room.js','ambience.js','game.js']) {
+  for (const file of ['locales/en.js','locales/da.js','story.js','room.js','ambience.js','game.js']) {
     vm.runInContext(readFileSync(require.resolve('./' + file), 'utf8'), env);
   }
   // Observe the coordinates fed to the renderer while driving the normal game controls.
-  env.drawCastleScene = (ctx, place, node, player) => { env.pose = {place, node, x:player.x, y:player.y}; };
+  const render = env.drawLodgingScene;
+  env.drawLodgingScene = (ctx, scene, flags, player, time) => {
+    render(ctx, scene, flags, player, time);
+    env.pose = {scene, flags:[...flags], x:player.x, y:player.y};
+  };
+  assert.equal(frame, undefined);
+  get('#begin').onclick();
   get('#test-scene').value = start;
   get('#test-scene').onchange();
   function tick() { frame(time += 40); }
@@ -55,219 +61,136 @@ function play(start, reducedMotion = false) {
   return {env, get, canvas, tick, camera, pointAt, document};
 }
 
-test('holding the arrow and clicking a visible neighbour both cross the street without a cut', () => {
-  const {env, get, canvas, tick, camera, pointAt} = play('road');
-  const places = new Set();
-  canvas.events.keydown({key:'ArrowRight', preventDefault() {}});
-  let x = env.pose.x, pan = camera().x;
-  for (let frames = 0; env.pose.x < env.CastleStreet.lane + 78 - 0.1; frames++) {
-    assert.ok(frames < 700, 'the lane must be reachable after choosing it');
+test('a landmark can be observed in place; a physical object is approached smoothly', () => {
+  for (const reduced of [false,true]) {
+    const {get,canvas,tick,env,pointAt,camera} = play('arrival',reduced);
+    const before = env.pose, initial = camera();
+    canvas.events.click(pointAt(175,48));
     tick();
-    assert.ok(env.pose.x >= x && env.pose.x-x < 4);
-    assert.ok(camera().x >= pan && camera().x-pan < 4);
-    x = env.pose.x;
-    pan = camera().x;
-    places.add(env.pose.place);
-    if (!get('.dialogue').hidden) {
-      assert.equal(get('#subject').textContent, 'The broken cartwheel');
-      get('#choices').firstElementChild.events.click();
-    }
-  }
-  assert.deepEqual([...places], ['road', 'lane']);
-  const sign = pointAt(env.CastleStreet.lane+33,170);
-  canvas.events.pointermove(sign);
-  assert.equal(canvas.title, 'Back to the bend');
-  canvas.events.click(sign);
-  for (let i=0; i<240; i++) {
+    assert.equal(get('#subject').textContent,'The gallows');
+    assert.deepEqual(env.pose,before);
+    assert.deepEqual(camera(),initial);
+    get('#close-scene').onclick();
+    canvas.events.click(pointAt(166,14));
     tick();
-    assert.ok(env.pose.x <= x && x-env.pose.x < 4);
-    x = env.pose.x;
-  }
-  assert.equal(env.pose.node, 'turned');
-  assert.equal(get('.scene-art').dataset.street, 'true');
-});
-
-test('the camera reveals the inn window as K. crosses the night bridge', () => {
-  const {canvas, tick, env, camera} = play('arrival');
-  const windowX = env.CastleBridgeApproach + 533;
-  assert.ok(windowX > camera().x + 640);
-  canvas.events.keydown({key:'ArrowRight', preventDefault() {}});
-  for (let i=0; i<160; i++) tick();
-  assert.equal(env.pose.node, 'arrival');
-  assert.ok(windowX < camera().x + 640);
-});
-
-test('the three landmarks connect the farewell to the cottage door at the reader’s pace', () => {
-  const {env, get, canvas, tick, camera, pointAt} = play('school');
-  const copy = env.castleLocales.en;
-  function until(condition) {
-    for (let i = 0; i < 700 && !condition(); i++) tick();
-    assert.ok(condition());
-  }
-  function choice(action) {
-    const button = get('#choices').children.find(b => b.children[1] === copy.actions[action]);
-    assert.ok(button, action);
-    button.events.click();
-  }
-  function reading(id) {
-    return !get('.dialogue').hidden && get('#subject').textContent === copy.subjects[id];
-  }
-  function visible(id) {
-    return get('#objects').children.find(b => b.dataset.object === id && !b.hidden);
-  }
-  function walkUntilVisible(id) {
-    canvas.events.keydown({key:'ArrowRight', preventDefault() {}});
-    until(() => visible(id));
-    get('#room').events.blur();
-  }
-  visible('teacher').onclick();
-  until(() => reading('teacher'));
-  for (const action of ['greet','count','visit','farewell']) choice(action);
-  get('#close-scene').onclick();
-  const x = env.pose.x;
-  canvas.events.click(pointAt(camera().x + 156, 42));
-  assert.ok(reading('towerWindow'));
-  for (let i = 0; i < 100; i++) tick();
-  assert.equal(env.pose.x, x);
-  assert.equal(env.pose.node, 'schoolGate');
-  choice('followTower');
-  until(() => env.pose.place === 'road');
-  walkUntilVisible('lane');
-  visible('lane').onclick();
-  until(() => reading('cartwheel'));
-  assert.ok(Math.abs(env.pose.x - env.CastleStreet.road - 1074) < 0.1);
-  get('#close-scene').onclick();
-  visible('cartwheel').onclick();
-  until(() => reading('cartwheel'));
-  choice('tryLane');
-  until(() => env.pose.place === 'lane');
-  walkUntilVisible('window');
-  visible('window').onclick();
-  until(() => reading('window'));
-  assert.ok(!visible('host'));
-  const beforeStep = env.pose.x;
-  choice('anotherStep');
-  until(() => reading('window'));
-  assert.equal(env.pose.node, 'atWall');
-  assert.ok(Math.abs(env.pose.x - beforeStep - 16) < 0.2);
-  for (let i = 0; i < 100; i++) tick();
-  assert.ok(!visible('host'));
-  choice('knock');
-  visible('host').onclick();
-  until(() => reading('host'));
-  choice('requestRest');
-  tick();
-  assert.equal(env.pose.node, 'doorway');
-});
-
-test('looking at the castle stops the current walk and keeps the same view', () => {
-  for (const start of ['arrival', 'morningBridge']) {
-    for (const reducedMotion of [false, true]) {
-      const {canvas, tick, env, camera, pointAt, get} = play(start, reducedMotion);
-      const key = start === 'arrival' ? 'ArrowRight' : 'ArrowLeft';
-      canvas.events.keydown({key, preventDefault() {}});
-      for (let i=0; i<90; i++) tick();
-      const before = env.pose;
-      const view = camera();
-      if (start === 'arrival') {
-        canvas.events.click(pointAt(env.CastleBridgeApproach + 240, 52));
-      } else {
-        const hill = get('#objects').children.find(button => button.dataset.object === 'hill');
-        assert.equal(hill.hidden, false);
-        hill.onclick();
-      }
-      assert.equal(get('#subject').textContent, 'The castle hill');
-      for (let i=0; i<30; i++) {
-        tick();
-        assert.deepEqual(env.pose, before);
-        assert.deepEqual(camera(), view);
-      }
-      get('#close-scene').onclick();
+    assert.equal(get('#subject').textContent,'The raven');
+    assert.deepEqual(env.pose,before);
+    get('#close-scene').onclick();
+    canvas.events.click(pointAt(420,143));
+    for (let i=0;i<100;i++) tick();
+    assert.equal(get('#subject').textContent,'The inn sign');
+    assert.ok(Math.abs(env.pose.x-420)<.1);
+    get('#close-scene').onclick();
+    canvas.events.click(pointAt(490,157));
+    let x = env.pose.x;
+    for (let i=0;i<120;i++) {
       tick();
-      assert.deepEqual(env.pose, before);
+      assert.ok(env.pose.x >= x && env.pose.x-x <= 4);
+      x = env.pose.x;
     }
+    assert.equal(get('#subject').textContent,'The inn door');
+    assert.ok(Math.abs(x-491)<.1);
   }
 });
 
-test('the panned inn keeps the portrait aligned and holds its framing while reading', () => {
-  const {get, canvas, tick, camera, pointAt} = play('morningInn');
-  const initial = camera().x;
-  const portrait = pointAt(465,70);
-  canvas.events.pointermove(portrait);
-  assert.equal(canvas.title, 'The dark portrait');
-  canvas.events.click(portrait);
-  for (let i=0; i<160; i++) tick();
-  assert.equal(get('#subject').textContent, 'The dark portrait');
-  assert.ok(camera().x > initial);
-  const reading = camera();
-  for (let i=0; i<80; i++) tick();
-  assert.deepEqual(camera(), reading);
-});
-
-test('long clicks move K. and the camera continuously up to the inn door', () => {
-  for (const reducedMotion of [true, false]) {
-    const {canvas, tick, env, camera, pointAt} = play('arrival', reducedMotion);
-    function takeStep() {
-      const before = env.pose;
-      const view = camera();
+test('the traveller can pause for a thought at his current position in every scene', () => {
+  for (const [start,line] of Object.entries({
+    arrival:'soreFeet', parlour:'thawingHands', dream:'dreamBreath',
+    breakfast:'warmCup', opened:'inkStroke', yard:'morningAir'
+  })) {
+    const {get,tick,env,canvas,pointAt,camera} = play(start);
+    const self = get('#objects').children.find(button => button.dataset.object === 'traveller');
+    const previousLeft = self.style.left;
+    canvas.events.click(pointAt(300,270));
+    for (let i=0;i<20;i++) tick();
+    assert.notEqual(self.style.left,previousLeft);
+    const before = env.pose, view = camera();
+    canvas.events.click(pointAt(before.x,before.y-45));
+    tick();
+    assert.deepEqual(env.pose,before);
+    assert.deepEqual(camera(),view);
+    assert.equal(get('#transcript').children.at(-1).dataset.line,line);
+    for (const count of [3,2]) {
+      const buttons = get('#choices').children;
+      assert.equal(buttons.length,count);
+      buttons[0].events.click();
       tick();
-      assert.ok(Math.hypot(env.pose.x-before.x, env.pose.y-before.y) < 4);
-      assert.ok(Math.abs(camera().x-view.x) < 4);
+      assert.notEqual(get('#transcript').children.at(-1).dataset.line,line);
+      assert.deepEqual(env.pose,before);
+      assert.deepEqual(camera(),view);
     }
-    canvas.events.click(pointAt(560,250));
-    for (let i=0; i<150; i++) takeStep();
-    assert.ok(Math.abs(env.pose.x-560) <= 0.1);
-    assert.ok(camera().x > 0);
-    const doorX = env.CastleBridgeApproach + env.CastleObjects.door.stand[0];
-    canvas.events.click(pointAt(doorX,160));
-    for (let i=0; i<100 && env.pose.x < doorX-0.1; i++) takeStep();
-    assert.ok(Math.abs(env.pose.x-doorX) <= 0.1);
-    assert.equal(env.pose.place, 'bridge');
-    tick();
-    assert.equal(env.pose.place, 'bridge');
-    for (let i = 0; i < 18; i++) tick();
-    assert.equal(env.pose.place, 'inn');
+    assert.equal(get('#choices').children.length,1);
+    get('#choices').firstElementChild.events.click();
+    self.onclick();
+    assert.equal(get('#choices').children.length,3);
   }
 });
 
-test('the two-second doorway fade changes location under full cover in both directions', () => {
-  const {env, get, tick} = play('morningBridge');
-  const layer = get('#scene-fade');
-  for (const [door, from, to] of [['door', 'bridge', 'morningInn'], ['exit', 'morningInn', 'bridge']]) {
-    get('#objects').children.find(button => button.dataset.object === door).onclick();
-    for (let i = 0; i < 30 && layer.hidden; i++) tick();
-    assert.equal(layer.hidden, false);
-    for (let i = 0; i < 10; i++) tick();
-    assert.equal(env.pose.place, from);
-    assert.ok(Number(layer.style.opacity) > 0 && Number(layer.style.opacity) < 1);
-    assert.equal(get('.scene-art').inert, true);
-    for (let i = 0; i < 8; i++) tick();
-    assert.equal(env.pose.place, to);
-    assert.equal(Number(layer.style.opacity), 1);
-    for (let i = 0; i < 4; i++) tick();
-    assert.equal(Number(layer.style.opacity), 1);
-    for (let i = 0; i < 2; i++) tick();
-    assert.ok(Number(layer.style.opacity) > 0.96 && Number(layer.style.opacity) < 1);
-    for (let i = 0; i < 12; i++) tick();
-    assert.ok(Number(layer.style.opacity) > 0.48 && Number(layer.style.opacity) < 0.54);
-    for (let i = 0; i < 13; i++) tick();
-    assert.equal(layer.hidden, false);
-    tick();
-    assert.equal(layer.hidden, true);
-    assert.equal(get('.scene-art').inert, false);
-  }
+test('scene crossings use two seconds of cover and the arrow keys still move diagonally', () => {
+  const {get,canvas,tick,env}=play('parlour');
+  canvas.events.keydown({key:'ArrowRight',preventDefault(){}});
+  canvas.events.keydown({key:'ArrowDown',preventDefault(){}});
+  const start=env.pose;
+  for(let i=0;i<6;i++) tick();
+  assert.ok(env.pose.x>start.x && env.pose.y>start.y);
+  get('#objects').children.find(b=>b.dataset.object==='exit').onclick();
+  for(let i=0;i<30;i++) tick();
+  get('#choices').firstElementChild.events.click();
+  for(let i=0;i<10;i++) tick();
+  assert.equal(env.pose.scene,'evening');
+  assert.ok(Number(get('#scene-fade').style.opacity)>0);
+  for(let i=0;i<8;i++) tick();
+  assert.equal(env.pose.scene,'dusk');
+  assert.equal(Number(get('#scene-fade').style.opacity),1);
+  for(let i=0;i<32;i++) tick();
+  assert.equal(get('#scene-fade').hidden,true);
 });
 
-test('reduced-motion sign travel walks into the adjoining section with matching interactions', () => {
-  const {get, canvas, tick, env, camera, pointAt} = play('morningBridge', true);
-  canvas.events.click(pointAt(595,158));
-  for (let i=0; i<150; i++) {
-    const before = env.pose.x, view = camera().x;
-    tick();
-    assert.ok(Math.abs(env.pose.x-before) < 4);
-    assert.ok(Math.abs(camera().x-view) < 4);
-  }
-  assert.equal(env.pose.node, 'schoolyard');
-  assert.equal(env.pose.x, env.CastleStreet.school + 80);
-  assert.ok(get('#objects').children.some(b => b.dataset.object === 'teacher' && !b.hidden));
-});
+for (const open of [false,true]) {
+  test('the dream bargain can be declined and resumed; return the letter ' + (open ? 'open' : 'sealed'), () => {
+    const {get,tick,env} = play('arrival');
+    const copy = env.lodgingLocales.en;
+    const lastLine = () => get('#transcript').children.at(-1).dataset.line;
+    function inspect(id) {
+      const button = get('#objects').children.find(b => b.dataset.object === id);
+      assert.ok(button, id);
+      button.onclick();
+      for (let i=0; i<200; i++) tick();
+    }
+    function choose(id) {
+      const button = get('#choices').children.find(b => b.children[1] === copy.actions[id]);
+      assert.ok(button, id);
+      button.events.click();
+      for (let i=0; i<54; i++) tick();
+    }
+    inspect('innDoor'); choose('enter');
+    inspect('keeper'); choose('emptyPurse'); choose('askRisk'); choose('decline');
+    inspect('bed'); assert.equal(lastLine(), 'noBed');
+    inspect('exit'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
+    inspect('innDoor'); choose('enter');
+    inspect('keeper'); choose('emptyPurse'); choose('askRisk'); choose('accept');
+    inspect('bed'); choose('sleep'); assert.equal(lastLine(), 'paperSound');
+    inspect('table'); assert.equal(lastLine(), 'emptyPlace');
+    inspect('exit'); choose('turnLatch'); assert.equal(env.pose.scene, 'dream');
+    inspect('hearth'); choose('takeLetter'); assert.equal(lastLine(), 'coldPaper');
+    inspect('bed'); assert.equal(lastLine(), 'bedWithLetter');
+    inspect('hearth'); assert.equal(lastLine(), 'bareCoals');
+    inspect('table');
+    if (open) {
+      choose('breakSeal'); assert.equal(lastLine(), 'insideLetter');
+      inspect('exit'); choose('turnLatch'); inspect('table');
+      assert.equal(lastLine(), 'insideLetter');
+    }
+    choose(open ? 'deliverOpen' : 'deliverSealed');
+    assert.equal(env.pose.scene, 'morning');
+    const morningLine = open ? 'morningQuestion' : 'morningCoffee';
+    assert.equal(lastLine(), morningLine);
+    if (open) choose('answerHand');
+    inspect('exit'); choose('stepOut');
+    inspect('raven'); assert.equal(lastLine(), 'morningRaven');
+    inspect('sign'); assert.equal(lastLine(), 'paintedSign');
+    inspect('innDoor'); choose('enter'); inspect('keeper');
+    assert.equal(env.pose.scene, 'morning');
+    assert.equal(lastLine(), morningLine);
+  });
+}

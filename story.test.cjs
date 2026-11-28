@@ -1,51 +1,47 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-require('./story.js');
-require('./locales/en.js');
+const fs = require('node:fs');
+const vm = require('node:vm');
 
-test('every playable path has English copy and reaches the cottage door', () => {
-  const story = globalThis.CastleStory;
-  const copy = globalThis.castleLocales.en;
-  const visited = new Set();
-  function visit(id, path) {
-    assert.ok(!path.includes(id), 'unexpected loop at ' + id);
-    visited.add(id);
-    const [place, speaker, choices, walkTo] = story[id];
-    assert.ok(copy.subjects[globalThis.CastleEncounters[id]], id);
-    assert.ok(copy.places[place][1] && copy.speakers[speaker] && copy.lines[id]);
-    if (walkTo) visit(walkTo, [...path, id]);
-    if (!walkTo && !Object.keys(choices).length) {
-      assert.equal(id, 'doorway');
-      for (const required of ['threshold', 'loft', 'stove', 'asleep', 'wake', 'survey', 'waiting', 'wait', 'callback', 'confirm', 'morning', 'schoolyard', 'address', 'sighted', 'road', 'bend', 'turned', 'deepSnow', 'atWall', 'opened']) assert.ok(path.includes(required));
-    }
-    for (const [action, next] of Object.entries(choices)) {
-      assert.ok(copy.actions[action]);
-      visit(next, [...path, id]);
-    }
+test('every English label and passage has a Danish translation', () => {
+  const context = vm.createContext({});
+  for (const lang of ['en', 'da']) {
+    vm.runInContext(fs.readFileSync(require.resolve('./locales/' + lang + '.js'), 'utf8'), context);
   }
-  visit('arrival', []);
-  assert.equal(visited.size, Object.keys(story).length);
+  function compare(original, translation, path) {
+    if (typeof original === 'string') {
+      assert.equal(typeof translation, 'string', path);
+      assert.ok(translation.trim(), path);
+      return;
+    }
+    assert.equal(Array.isArray(translation), Array.isArray(original), path);
+    assert.deepEqual(Object.keys(translation).sort(), Object.keys(original).sort(), path);
+    for (const key of Object.keys(original)) compare(original[key], translation[key], path + '.' + key);
+  }
+  compare(context.lodgingLocales.en, context.lodgingLocales.da, 'locale');
 });
 
-test('morning signs link neighbouring places in both directions', () => {
-  const stops = ['bridge', 'school', 'road', 'lane'];
-  const story = globalThis.CastleStory;
-  for (const [index, place] of stops.entries()) {
-    const exits = globalThis.CastlePassages[place];
-    const neighbours = Object.entries(exits).map(([sign, [entry, x]]) => {
-      assert.ok(globalThis.CastleObjects[sign]);
-      assert.ok(globalThis.castleDaylight(entry));
-      const destination = story[entry][0];
-      assert.ok(x > 0 && x < (destination === 'road' ? globalThis.CastleRoadWidth : 640));
-      return destination;
-    });
-    assert.deepEqual(neighbours.sort(), [stops[index-1], stops[index+1]].filter(Boolean).sort());
+test('all checkpoint interactions, story branches and transitions have English text', () => {
+  const context = vm.createContext({});
+  for (const name of ['locales/en.js','story.js']) vm.runInContext(fs.readFileSync(require.resolve('./'+name),'utf8'),context);
+  const {copy,objects,starts,dialogue,passages,subjects,encounter} = vm.runInContext(
+    '({copy:lodgingLocales.en,objects:lodgingObjects,starts:lodgingStarts,dialogue:lodgingDialogue,passages:lodgingPassages,subjects:lodgingSubjects,encounter:lodgingEncounter})',context);
+  for (const [id,[speaker,choices]] of Object.entries(dialogue)) {
+    assert.ok(copy.lines[id] && copy.speakers[speaker],id);
+    for (const [action,effect] of Object.entries(choices)) {
+      assert.ok(copy.actions[action],action);
+      assert.ok(effect.next ? dialogue[effect.next] : passages[effect.to],id);
+    }
   }
-  const farewell = story.address[2].farewell;
-  assert.equal(story[farewell][0], 'school');
-  assert.equal(globalThis.CastleEncounters[farewell], 'towerWindow');
-  assert.equal(story.road[0], story.bend[0]);
-  assert.equal(globalThis.CastleStarts.bend.node, 'bend');
-  assert.equal(story.deepSnow[0], story.opened[0]);
-  assert.equal(globalThis.CastleEncounters[story.atWall[2].knock], 'host');
+  for (const [id,p] of Object.entries(passages)) {
+    assert.ok(copy.places[p.scene],id);
+    if (p.read) assert.ok(objects[p.read[0]] && dialogue[p.read[1]],id);
+  }
+  for (const [id,[scene,,initial]] of Object.entries(starts)) {
+    assert.ok(copy.starts[id] && copy.places[scene],id);
+    const flags=new Set(initial);
+    for (const target of subjects(scene,flags)) {
+      assert.ok(objects[target] && copy.subjects[target] && dialogue[encounter(scene,target,flags)],target);
+    }
+  }
 });

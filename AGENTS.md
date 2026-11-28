@@ -1,17 +1,19 @@
-# The Castle
+# The Borrowed Shadow
 
-This is an experiment in acting out a famous story. K.’s walk and the player’s dialogue choices carry the opening of Kafka’s *The Castle*. The current playable story ends when the old man lays a plank across the snow at the cottage door.
+The current experiment is an original folk tale. At the Gallows Inn the traveller can accept a bed in return for finding a lost letter in his sleep. Delivering the letter wakes him. The state of its seal determines his morning conversation when he wakes and when he returns from the yard. The previous Kafka prototype is in Git at `deadd9f`.
 
 ## Story and interaction
 
-- Keep the story in English in `locales/en.js`. Use stable IDs in `story.js` so another locale can reuse the same scenes and choices. Keep literary source notes in code comments. The opening and credits are planned for later.
-- Let the player decide when the next passage appears, including pauses and telephone calls. Preserve story progress when K. retraces his steps. Returning to the inn in daylight should bring him back to the morning room.
-- Let K. observe distant landmarks from where he stands. For people, doors and nearby objects, walk him to the interaction point before it opens. Keep the camera still while the player reads.
+- English is the game's primary language. Write and edit the story in `locales/en.js` first, then update the Danish translation in `locales/da.js`.
+- In each locale, `lines` holds dialogue and narration, `actions` holds the player's choices, and `places` holds scene names and descriptions. Keep the IDs stable when editing wording so `story.js` can use the same scenes and choices in both languages.
+- Keep literary source notes in code comments. The black title screen offers both languages. Credits are planned for later.
+- Let the player decide when the next passage appears, including pauses and discoveries. Preserve story progress when the traveller retraces his steps. Returning to the inn in daylight should bring him back to the morning room.
+- Let the traveller observe distant landmarks from where he stands. For people, doors and nearby objects, walk him to the interaction point before it opens. Keep the camera still while the player reads.
 
 ## Scene artwork and movement
 
-- Keep the flat, engraved look and the scale of the people and buildings consistent. The exterior SVGs supply the scenery, and `room.js` draws K., the other figures and changing details.
-- The daylight walk is one panorama. Keep snow, wheel tracks and hatching in world coordinates so they stay on the ground as the camera pans. Keep the distant skyline in the fixed background. At joins, carry artwork past the image edge or draw adjoining surfaces together. Check corners and snowbanks while walking past them in both directions.
-- Crossing the inn threshold uses a two-second fade through black. The signs along the village road lead to walking destinations within the same view.
+- Keep the flat, engraved look and the scale of the people and buildings consistent. The exterior SVGs supply the scenery, and `room.js` draws the traveller, the other figures and changing details.
+- Keep snow, wheel tracks and hatching in world coordinates so they stay on the ground as the camera pans. Keep the distant skyline in the fixed background. At joins, carry artwork past the image edge or draw adjoining surfaces together. Check corners and snowbanks while walking past them in both directions.
+- Crossing the inn threshold uses a two-second fade through black.
 
 Open `index.html` directly to play. Use **Test a scene…** to jump to a story beat and `node --test` to check story progression and movement.

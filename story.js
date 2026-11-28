@@ -1,103 +1,100 @@
-// Node and action IDs are independent of the displayed language.
-globalThis.CastleStory = {
-  arrival:   ['bridge', 'narrator', { listen: 'listen', enter: 'threshold' }],
-  listen:    ['bridge', 'narrator', { enter: 'threshold' }],
-  threshold: ['inn', 'landlord', { accept: 'loft' }],
-  loft:      ['inn', 'narrator', { fetch: 'stove' }],
-  stove:     ['inn', 'narrator', { sleep: 'asleep' }],
-  asleep:    ['inn', 'narrator', { drift: 'wake' }],
-  wake:      ['waking', 'schwarzer', { permit: 'leave', name: 'survey' }],
-  leave:     ['waking', 'schwarzer', { name: 'survey' }],
-  survey:    ['call', 'schwarzer', { phone: 'waiting' }],
-  waiting:   ['call', 'narrator', { waitHere: 'wait' }],
-  wait:      ['call', 'narrator', { object: 'protest', quiet: 'silence' }],
-  protest:   ['call', 'narrator', { waitHere: 'callback' }],
-  silence:   ['call', 'narrator', { sleepAgain: 'callback' }],
-  callback:  ['call', 'narrator', { listenOn: 'confirm' }],
-  confirm:   ['call', 'schwarzer', { rest: 'morning' }],
-  morning:   ['bridge', 'narrator', {}, 'schoolyard'],
-  schoolyard: ['school', 'narrator', { greet: 'greeting' }],
-  greeting:   ['school', 'teacher', { stranger: 'stranger', count: 'count' }],
-  stranger:   ['school', 'teacher', { count: 'count' }],
-  count:      ['school', 'teacher', { visit: 'address' }],
-  address:    ['school', 'teacher', { farewell: 'schoolGate' }],
-  schoolGate: ['school', 'narrator', { followTower: 'sighted' }],
-  sighted:    ['school', 'narrator', {}, 'road'],
-  road:       ['road', 'narrator', {}, 'bend'],
-  bend:       ['road', 'narrator', { tryLane: 'turned' }],
-  turned:     ['road', 'narrator', {}, 'deepSnow'],
-  deepSnow:   ['lane', 'narrator', { anotherStep: 'atWall' }],
-  atWall:     ['lane', 'narrator', { knock: 'opened' }],
-  opened:     ['lane', 'narrator', { requestRest: 'doorway' }],
-  doorway:    ['lane', 'narrator', {}]
+// Original folk tale. Scenes and choices use the same IDs in every language.
+const lodgingObjects = {
+  traveller: { bounds:({x,y}) => [Math.round(x)-16, Math.round(y)-80, 32, 80] },
+  innDoor: { bounds:[463,101,66,114], stand:[491,230] },
+  sign: { bounds:[398,121,45,40], stand:[420,228] },
+  raven: { bounds:[144,5,37,27] },
+  gallows: { bounds:[125,24,89,106] },
+  keeper: { bounds:[300,120,44,83], stand:[292,223] },
+  bed: { bounds:[506,179,110,49], stand:[523,234] },
+  exit: { bounds:[5,96,48,109], stand:[41,222] },
+  hearth: { bounds:[182,94,61,103], stand:[221,220] },
+  table: { bounds:[299,148,114,58], stand:[351,222] }
 };
 
-// Hotspots use the same canvas coordinates as the room drawing.
-globalThis.CastleObjects = {
-  bridge: { bounds: [8,191,315,16], stand: [142,242] },
-  // K. looks up at the distant castle from wherever he is standing.
-  hill: { bounds: [192,12,104,79] },
-  exit: { bounds: [8,98,43,104], stand: [41,223] },
-  villageRoad: { bounds: [572,145,56,62], stand: [591,242] },
-  returnSign: { bounds: [10,158,52,57], stand: [42,236] },
-  teacher: { bounds: [356,131,42,82], stand: [337,225] },
-  towerWindow: { bounds: [141,25,26,32] },
-  schoolExit: { bounds: [572,142,58,65], stand: [601,237] },
-  followRoad: { bounds: [572,142,58,65], stand: [730,237] },
-  lane: { bounds: [882,142,56,62], stand: [903,237] },
-  cartwheel: { bounds: [1046,126,56,56], stand: [1074,230] },
-  host: { bounds: [567,108,53,110], stand: [556,232] },
-  window: { bounds: [484,106,70,65], stand: [508,231] },
-  door: { bounds: [440,116,61,117], stand: [470,242] },
-  innkeeper: { bounds: [309,120,35,82], stand: [299,216] },
-  loft: { bounds: [554,30,48,174], stand: [580,219] },
-  portrait: { bounds: [433,22,75,94], stand: [459,225] },
-  heater: { bounds: [188,119,56,79], stand: [219,215] },
-  beer: { bounds: [443,155,33,23], stand: [463,219] },
-  lamp: { bounds: [341,66,37,25], stand: [358,223] },
-  stick: { bounds: [77,224,42,17], stand: [102,245] },
-  sack: { bounds: [118,201,109,35], stand: [169,241] },
-  schwarzer: { bounds: [235,133,35,81], stand: [169,234] },
-  phone: { bounds: [119,51,63,67], stand: [169,234] }
-};
-globalThis.CastleEncounters = {
-  arrival: 'bridge', listen: 'bridge', threshold: 'innkeeper', loft: 'loft', stove: 'sack',
-  asleep: 'sack', wake: 'schwarzer', leave: 'schwarzer', survey: 'phone', waiting: 'phone', callback: 'phone', wait: 'phone',
-  morning: 'villageRoad', schoolyard: 'teacher', greeting: 'teacher', stranger: 'teacher',
-  count: 'teacher', address: 'teacher', schoolGate: 'towerWindow', sighted: 'schoolExit',
-  road: 'followRoad', bend: 'cartwheel', turned: 'lane', opened: 'host', deepSnow: 'window', atWall: 'window', doorway: 'host',
-  protest: 'phone', silence: 'phone', confirm: 'phone'
+const lodgingStarts = {
+  arrival: ['dusk', [338,247], []],
+  parlour: ['evening', [67,228], []],
+  dream: ['dream', [512,231], ['bargain']],
+  breakfast: ['morning', [507,231], ['bargain','letter']],
+  opened: ['morning', [507,231], ['bargain','letter','brokenSeal']],
+  yard: ['yard', [480,232], ['bargain','letter']]
 };
 
-globalThis.castleDaylight = node => node === 'morning' || ['school', 'road', 'lane'].includes(CastleStory[node][0]);
+function lodgingSubjects(scene) {
+  if (scene === 'dusk' || scene === 'yard') return ['traveller','innDoor','sign','raven','gallows'];
+  if (scene === 'dream') return ['traveller','bed','exit','hearth','table'];
+  return ['traveller','keeper','bed','exit'];
+}
 
-// Signs join neighbouring places. Each arrival stands just inside the corresponding exit.
-globalThis.CastleRoadWidth = 1120;
-globalThis.CastlePassages = {
-  bridge: { villageRoad: ['schoolyard', 80] },
-  school: { backToBridge: ['morning', 570], schoolExit: ['road', 80] },
-  road: { backToSchool: ['schoolGate', 567], lane: ['deepSnow', 78] },
-  lane: { returnSign: ['bend', 902] }
+function lodgingEncounter(scene, id, flags) {
+  switch (id) {
+    case 'traveller':
+      if (scene === 'dusk') return 'soreFeet';
+      if (scene === 'evening') return flags.has('bargain') ? 'givenWord' : 'thawingHands';
+      if (scene === 'dream') return flags.has('letter') ? 'coldFingers' : 'dreamBreath';
+      if (scene === 'morning') return flags.has('brokenSeal') ? 'inkStroke' : 'warmCup';
+      return 'morningAir';
+    case 'innDoor': return scene === 'yard' ? 'dayDoor' : 'enterInn';
+    case 'gallows': return 'hill';
+    case 'sign': return 'paintedSign';
+    case 'raven': return scene === 'yard' ? 'morningRaven' : 'perchedRaven';
+    case 'keeper':
+      if (scene === 'evening') return flags.has('bargain') ? 'paidBed' : 'offer';
+      return flags.has('brokenSeal') ? 'morningQuestion' : 'morningCoffee';
+    case 'bed':
+      if (scene === 'evening') return flags.has('bargain') ? 'firstSleep' : 'noBed';
+      if (scene === 'dream') return flags.has('letter') ? 'bedWithLetter' : 'paperSound';
+      return 'emptyBed';
+    case 'exit':
+      if (scene === 'dream') return 'dreamDoor';
+      return scene === 'morning' ? 'openDoor' : 'eveningExit';
+    case 'hearth': return flags.has('letter') ? 'bareCoals' : 'fireLetter';
+    case 'table':
+      if (!flags.has('letter')) return 'emptyPlace';
+      return flags.has('brokenSeal') ? 'insideLetter' : 'herPlace';
+  }
+}
+
+const lodgingDialogue = {
+  soreFeet:['player',{thinkOfSupper:{next:'spoonOnHook'},traceRoad:{next:'lastFerry'}}],
+  thawingHands:['player',{thinkOfSupper:{next:'spoonOnHook'},findAPlace:{next:'benchEnd'}}],
+  givenWord:['player',{weighPromise:{next:'smallVoice'},thinkOfSleep:{next:'doorAtHome'}}],
+  dreamBreath:['player',{listenBelow:{next:'sleepWater'},thinkOfSleep:{next:'doorAtHome'}}],
+  coldFingers:['player',{feelFold:{next:'paperEdge'},listenBelow:{next:'sleepWater'}}],
+  inkStroke:['player',{rememberWriting:{next:'slate'},lookAtCup:{next:'handleTurned'}}],
+  warmCup:['player',{weighSilence:{next:'closedHands'},lookAtCup:{next:'handleTurned'}}],
+  morningAir:['player',{traceRoad:{next:'lastFerry'},thinkOfReturning:{next:'homeLatch'}}],
+  spoonOnHook:['player',{}], lastFerry:['player',{}], benchEnd:['player',{}],
+  smallVoice:['player',{}], doorAtHome:['player',{}], sleepWater:['player',{}],
+  paperEdge:['player',{}], slate:['player',{}], handleTurned:['player',{}],
+  closedHands:['player',{}], homeLatch:['player',{}],
+  enterInn:['narrator',{enter:{to:'inside'}}], dayDoor:['narrator',{enter:{to:'backInside'}}],
+  hill:['narrator',{}], paintedSign:['narrator',{}],
+  perchedRaven:['narrator',{listenAgain:{next:'ravenCallsAgain'}}],
+  morningRaven:['narrator',{listenAgain:{next:'ravenCallsAgain'}}],
+  ravenCallsAgain:['narrator',{}],
+  offer:['keeper',{emptyPurse:{next:'terms'}}],
+  terms:['keeper',{askRisk:{next:'risk'}}],
+  risk:['keeper',{accept:{mark:'bargain',next:'paidBed'},decline:{next:'waitOffer'}}],
+  waitOffer:['keeper',{reconsider:{next:'terms'}}], paidBed:['keeper',{}],
+  noBed:['narrator',{}], firstSleep:['narrator',{sleep:{to:'dream'}}],
+  eveningExit:['narrator',{stepOut:{to:'dusk'}}],
+  paperSound:['narrator',{}], bedWithLetter:['narrator',{}],
+  dreamDoor:['narrator',{turnLatch:{to:'loop'}}], sameRoom:['narrator',{}],
+  fireLetter:['narrator',{takeLetter:{mark:'letter',next:'coldPaper'}}],
+  coldPaper:['narrator',{}], bareCoals:['narrator',{}], emptyPlace:['narrator',{}],
+  herPlace:['narrator',{deliverSealed:{to:'sealedMorning'},breakSeal:{mark:'brokenSeal',next:'insideLetter'}}],
+  insideLetter:['letter',{deliverOpen:{to:'openMorning'}}],
+  morningCoffee:['keeper',{}], morningQuestion:['keeper',{answerHand:{next:'herHand'}}], herHand:['keeper',{}],
+  emptyBed:['narrator',{}], openDoor:['narrator',{stepOut:{to:'yard'}}]
 };
 
-// Local coordinates on the adjoining plates of the morning street.
-globalThis.CastleBridgeApproach = 184;
-globalThis.CastleStreet = { bridge: 0, school: 768, road: 1536, lane: 2720 };
-globalThis.CastleObjects.backToBridge = CastleObjects.returnSign;
-globalThis.CastleObjects.backToSchool = CastleObjects.returnSign;
-
-// The two morning locations share a story beat but have different entrances.
-globalThis.CastleStarts = {
-  arrival:       { node: 'arrival', location: 'bridge', at: [158,242] },
-  inn:           { node: 'threshold', location: 'inn', at: [64,226] },
-  stove:         { node: 'stove', location: 'inn', at: CastleObjects.loft.stand },
-  waking:        { node: 'wake', location: 'inn', at: CastleObjects.sack.stand },
-  phone:         { node: 'survey', location: 'inn', at: CastleObjects.sack.stand },
-  morningInn:    { node: 'morning', location: 'inn', at: CastleObjects.sack.stand },
-  morningBridge: { node: 'morning', location: 'bridge', at: CastleObjects.door.stand },
-  school:        { node: 'schoolyard', location: 'village', at: [95,241] },
-  road:          { node: 'road', location: 'village', at: [95,241] },
-  bend:          { node: 'bend', location: 'village', at: [865,241] },
-  lane:          { node: 'deepSnow', location: 'village', at: [78,241] },
-  cottage:       { node: 'opened', location: 'village', at: CastleObjects.window.stand }
+const lodgingPassages = {
+  inside:{scene:'evening', at:[65,228]}, dusk:{scene:'dusk', at:[483,231]},
+  dream:{scene:'dream', at:[512,231], read:['bed','paperSound']},
+  loop:{scene:'dream', at:[505,230], read:['bed','sameRoom']},
+  sealedMorning:{scene:'morning', at:[507,231], read:['keeper','morningCoffee']},
+  openMorning:{scene:'morning', at:[507,231], read:['keeper','morningQuestion']},
+  yard:{scene:'yard', at:[484,231]}, backInside:{scene:'morning', at:[65,228]}
 };

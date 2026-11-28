@@ -8,6 +8,13 @@
 * { box-sizing:border-box; }
 body { margin:0; background:#181d1e; color:var(--paper); font:17px/1.5 var(--book); }
 main { max-width:992px; margin:auto; padding:clamp(16px,4vw,48px); }
+body:has(#opening:not([hidden])) { background:#000; }
+#opening { min-height:100svh; display:grid; align-content:center; justify-items:center; text-align:center; }
+#game-title { margin:0 0 2rem; font:400 clamp(2.4rem,7vw,4.5rem)/1.1 var(--book); color:var(--paper); }
+#languages { display:flex; gap:1.25rem; font:1rem var(--label); color:var(--muted); }
+#languages label { display:flex; align-items:center; gap:.45rem; padding:.6rem 0; cursor:pointer; }
+#languages input { margin:0; accent-color:var(--gold); }
+#begin { margin-top:1.5rem; padding:.5rem 1.8rem; border:1px solid var(--line); color:var(--gold); }
 footer, .caption { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 h2,p { margin:0; font-weight:normal; }
 #speaker,footer { font:12px/1.5 var(--label); text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
@@ -37,6 +44,8 @@ canvas:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
 .byline { display:block; margin-bottom:2px; color:var(--muted); font:600 12px/1.4 var(--label); letter-spacing:.08em; text-transform:uppercase; }
 .entry.player { color:var(--gold); }
 .entry.player p { font-style:italic; }
+.dialogue[data-subject="traveller"] .entry.player p,
+.scene-art:has(#room[data-scene="dusk"]) #line { color:#fff; font-style:italic; }
 footer { text-transform:none; letter-spacing:normal; }
 @media(min-width:681px) {
   .dialogue { position:absolute; z-index:1; inset:0 0 0 auto; width:38%; max-width:380px; max-height:none; border:0; border-left:1px solid var(--line); }
@@ -50,9 +59,6 @@ footer { text-transform:none; letter-spacing:normal; }
 .scene-art { position:relative; aspect-ratio:640 / 290; overflow:clip; }
 #scene-fade { position:absolute; inset:0; z-index:2; background:#000; pointer-events:none; }
 #world { position:absolute; inset:0 auto auto 0; width:100%; height:100%; }
-#street-print { display:none; position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-.scene-art[data-street="true"] { background:#a5b4aa url("village-winter.svg") center / 100% 100% no-repeat; }
-.scene-art[data-street="true"] #street-print { display:block; }
 #room { position:relative; }
 #objects { position:absolute; inset:0; overflow:clip; pointer-events:none; }
 #objects button { position:absolute; opacity:0; padding:0; }
@@ -67,12 +73,17 @@ footer { text-transform:none; letter-spacing:normal; }
 #sound::before { content:""; display:inline-block; width:7px; height:7px; border:1px solid currentColor; border-radius:50%; margin-right:7px; }
 #sound[aria-pressed="true"]::before { background:var(--gold); }
 
-#wall-portrait { position:absolute; left:68%; top:8.28%; width:11.25%; height:auto; pointer-events:none; filter:brightness(.48); }
-#wall-portrait[data-daylight="true"] { filter:none; }
-.portrait-detail { display:block; width:min(132px,100%); margin:0 auto 12px; }
-
-#room[data-exterior="bridge-night"] { background:#26353c url("bridge-night.svg") center / 100% 100% no-repeat; }
-/* Light behind the engraved surface changes when K. wakes in the morning. */
+#room[data-scene="dusk"], #room[data-scene="yard"] {
+  background:url("gallows-yard.svg") center / 100% 100% no-repeat, linear-gradient(#8a9290,#dbd9bb);
+}
+#room[data-scene="dusk"] {
+  filter:sepia(.18) brightness(.82);
+  background:url("gallows-yard.svg") center / 100% 100% no-repeat, linear-gradient(#465258,#d2ac82 55%,#c0b9a4);
+}
+#room[data-inn-light="dream"] {
+  background:url("plaster-reverse.svg") center / 100% 100% no-repeat, url("inn-interior.svg") center / 100% 100% no-repeat, radial-gradient(ellipse at 35% 55%,#a2aaa0,#667a7c 45%,#344852 90%);
+  filter:saturate(.55);
+}
 #room[data-inn-light="night"], #room[data-inn-light="day"] {
   background: url("inn-interior.svg") center / 100% 100% no-repeat, var(--inn-light);
 }

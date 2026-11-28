@@ -1,7 +1,9 @@
-// Generate the bridge wind, stove and mechanical telephone locally.
-globalThis.CastleAmbience = (() => {
-  let context, windFilter, windLevel, hearthLevel, bell;
-  let room = 'bridge';
+// Generate the hill wind and hearth locally.
+globalThis.InnAmbience = (() => {
+  let context, windFilter, windLevel, hearthLevel, paperLevel;
+  let room = 'dusk';
+  let rustling = false;
+  let raven;
 
   function loop(samples, output) {
     const buffer = context.createBuffer(1, samples.length, context.sampleRate);
@@ -15,13 +17,17 @@ globalThis.CastleAmbience = (() => {
 
   function build() {
     context = new AudioContext();
+    // One call from the NPS Grand Teton field recording, trimmed and filtered.
+    // https://www.nps.gov/subjects/sound/sounds-common-raven.htm
+    raven = new Audio('audio/raven.wav');
     const rate = context.sampleRate;
     windFilter = context.createBiquadFilter();
     windFilter.type = 'lowpass';
     windFilter.Q.value = 0.5;
     windLevel = context.createGain();
     hearthLevel = context.createGain();
-    for (const level of [windLevel, hearthLevel]) {
+    paperLevel = context.createGain();
+    for (const level of [windLevel, hearthLevel, paperLevel]) {
       level.gain.value = 0;
       level.connect(context.destination);
     }
@@ -43,47 +49,46 @@ globalThis.CastleAmbience = (() => {
         hearth[Math.floor(t * rate) + i] += (Math.random() - 0.5) * Math.exp(-130 * i / rate);
       }
     }
-    bell = context.createBuffer(1, rate, rate);
-    const samples = bell.getChannelData(0);
-    for (let strike = 0; strike < 7; strike++) {
-      const start = Math.floor(strike * .085 * rate);
-      const pitch = strike % 2 ? 870 : 1080;
-      for (let i = 0; i < rate * .23; i++) {
-        const t = i / rate;
-        samples[start + i] += Math.exp(-24 * t) *
-          (Math.sin(2 * Math.PI * pitch * t) + .34 * Math.sin(2 * Math.PI * pitch * 2.61 * t));
-      }
-    }
     loop(wind, windFilter);
     loop(hearth, hearthLevel);
-    setRoom(room);
+    // Two dry strokes with a pause between them, as if someone were creasing a page.
+    const paper = new Float32Array(rate * 6);
+    for (const [start, length] of [[0.3, 0.48], [1.45, 0.32]]) {
+      let previous = 0;
+      const count = Math.floor(length * rate);
+      for (let i = 0; i < count; i++) {
+        const noise = Math.random() - 0.5;
+        paper[Math.floor(start * rate) + i] = (noise - previous) * Math.sin(Math.PI * i / count) ** 2;
+        previous = noise;
+      }
+    }
+    loop(paper, paperLevel);
+    setRoom(room, rustling);
   }
 
-  function setRoom(next) {
+  function setRoom(next, hearPaper) {
+    if (next !== room) raven?.pause();
     room = next;
+    rustling = hearPaper;
     if (!context) return;
-    const outdoors = ['bridge','school','road','lane'].includes(room);
+    const outdoors = ['dusk','yard'].includes(room);
     const now = context.currentTime;
     windFilter.frequency.setTargetAtTime(outdoors ? 680 : 240, now, 0.18);
     windLevel.gain.setTargetAtTime(outdoors ? 0.12 : 0.014, now, 0.18);
-    hearthLevel.gain.setTargetAtTime(outdoors ? 0 : room === 'call' ? .035 : .15, now, 0.18);
-  }
-
-  function ring(second) {
-    if (context?.state !== 'running') return;
-    const source = context.createBufferSource();
-    const level = context.createGain();
-    source.buffer = bell;
-    level.gain.value = second ? .095 : .06;
-    source.connect(level);
-    level.connect(context.destination);
-    source.onended = () => { source.disconnect(); level.disconnect(); };
-    source.start();
+    hearthLevel.gain.setTargetAtTime(outdoors ? 0 : room === 'dream' ? .035 : .15, now, 0.18);
+    paperLevel.gain.setTargetAtTime(rustling ? .045 : 0, now, 0.12);
   }
 
   async function play(enabled) {
+    if (!enabled) raven?.pause();
     if (enabled && !context) build();
     if (context) await (enabled ? context.resume() : context.suspend());
   }
-  return { play, setRoom, ring };
+  function callRaven(replay) {
+    if (!raven || (!replay && !raven.paused)) return;
+    raven.currentTime = 0;
+    // The scene interaction still works when the browser blocks media playback.
+    raven.play().catch(() => {});
+  }
+  return { play, setRoom, callRaven };
 })();

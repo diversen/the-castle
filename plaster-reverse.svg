@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <!-- The back of the daub: exposed wattles, carpenter's cuts and light leaking from the waking room. -->
+  <defs>
+    <pattern id="split" width="17" height="8" patternUnits="userSpaceOnUse">
+      <path d="m-3 8 10-7m-2 9 9-8m-1 8 8-7" fill="none" stroke="#162d36" stroke-width="1"/>
+    </pattern>
+    <pattern id="wattle" width="42" height="29" patternUnits="userSpaceOnUse">
+      <rect width="42" height="29" fill="#303f44"/>
+      <path d="m5-3 6-1-2 38-5-2zm23 0 3 1 2 35-5-3z" fill="#172d34"/>
+      <path d="m-3 5 14 2 18-4 18 3v2L30 7l-19 4-14-2zm0 15 10-2 20 1 18-3v4l-18 4-20-2-10 2z" fill="#788982"/>
+      <path d="m7 2 1 6m22 0v8m-23 6v4" stroke="#9da796" stroke-width="1"/>
+    </pattern>
+    <path id="tear" d="M379 0h155l-15 18-22-3-17 16-20 2-12 22-14-1-13 19-10 1-19 26 9-34 18-27-9-9 8-14z"/>
+  </defs>
+  <use href="#tear" fill="url(#wattle)"/>
+  <path d="m526 4-9 17-18-4-18 16-19 2-13 21-15-.5-11 18-12 4-18 23 17-29 10-3 11-20 14 2 13-22 19-2 18-16 20 4z" fill="#acb6a7"/>
+  <path d="m401 60-3 34-15 19-6 23 1-25 11-15zm38-4-7 29 2 14-9 12 5-15-2-11z" fill="#536970"/>
+  <path d="m262 13 9 14-6 11 9 12-12 12 5-12-7-10 5-13z" fill="#c4bfa4"/>
+  <path d="m263 44-18-12-12 2 12-5 17 10zm5-17 17-8 15 5 14-6-13 9-16-5-16 9z" fill="#9aab9e"/>
+  <path d="M0 173l46-10 36 4 29-8-27 14-33-1-51 16zm456-40 41-14 22 1 20-8-15 13-28 2-33 14z" fill="url(#split)"/>
+  <path d="m0 258 108-15 67-18 31-4-31 11-68 16L0 268zm367 32 63-27 81-18 48-1-54 7-70 18-44 21z" fill="#374c5390"/>
+  <path d="m15 255 87-12 45-12-42 17zm428 8 54-14 31-1-44 8z" fill="#99aaa0" opacity=".6"/>
+</svg>
