@@ -23,12 +23,12 @@ const lodgingStarts = {
   arrival: ['dusk', [338,247], []],
   parlour: ['evening', [67,228], []],
   loft: ['loft', [131,226], ['supper','candle']],
-  dream: ['dream', [512,231], ['bargain']],
-  breakfast: ['morning', [507,231], ['bargain','letter']],
-  opened: ['morning', [507,231], ['bargain','letter','brokenSeal']],
-  yard: ['yard', [480,232], ['bargain','letter','bootsOn']],
-  roadHungry: ['marsh', [308,229], ['bargain','letter','bootsOn']],
-  roadFed: ['marsh', [308,229], ['bargain','letter','bootsOn','ate']]
+  dream: ['dream', [512,231], ['bedReady']],
+  breakfast: ['morning', [507,231], ['bedReady']],
+  opened: ['morning', [507,231], ['bedReady','readLetter']],
+  yard: ['yard', [480,232], ['bedReady','bootsOn']],
+  roadHungry: ['marsh', [308,229], ['bedReady','bootsOn']],
+  roadFed: ['marsh', [308,229], ['bedReady','bootsOn','ate']]
 };
 
 function roadEnding(scene) { return scene === 'cold' || scene === 'lost' || scene === 'across'; }
@@ -73,9 +73,9 @@ function lodgingEncounter(scene, id, flags) {
       if (onMarsh(scene)) return 'roadBreath';
       if (scene === 'loft') return flags.has('crust') ? 'loftCrumbs' : 'loftThought';
       if (scene === 'dusk') return 'soreFeet';
-      if (scene === 'evening') return flags.has('bargain') ? 'givenWord' : 'thawingHands';
+      if (scene === 'evening') return flags.has('bedReady') ? 'givenWord' : 'thawingHands';
       if (scene === 'dream') return flags.has('letter') ? 'coldFingers' : 'dreamBreath';
-      if (scene === 'morning') return flags.has('brokenSeal') ? 'inkStroke' : 'warmCup';
+      if (scene === 'morning') return flags.has('readLetter') ? 'ferryBell' : 'warmCup';
       return 'morningAir';
     case 'innDoor': return scene === 'yard' ? 'dayDoor' : 'enterInn';
     case 'gallows': return 'hill';
@@ -87,12 +87,10 @@ function lodgingEncounter(scene, id, flags) {
     case 'keeper':
       if (scene === 'morning') {
         if (flags.has('breakfast')) return 'breakfastCleared';
-        if (flags.has('deniedReading')) return 'quietTable';
-        if (flags.has('admittedReading')) return 'herHand';
-        return flags.has('brokenSeal') ? 'morningQuestion' : 'morningCoffee';
+        if (flags.has('slicedBread')) return flags.has('readLetter') ? 'knifeTip' : 'breadPlate';
+        return 'morningCoffee';
       }
-      if (flags.has('bargain')) return 'paidBed';
-      if (flags.has('considering')) return 'waitOffer';
+      if (flags.has('bedReady')) return 'paidBed';
       if (flags.has('ate')) return 'emptyBowl';
       if (flags.has('served')) return 'soupServed';
       if (flags.has('bedTalk')) return 'bedPrice';
@@ -110,7 +108,7 @@ function lodgingEncounter(scene, id, flags) {
       return flags.has('bread') ? 'bareShelf' : 'wrappedLoaf';
     case 'hatch': return 'belowStairs';
     case 'bed':
-      if (scene === 'evening') return flags.has('bargain') ? 'firstSleep' : 'noBed';
+      if (scene === 'evening') return flags.has('bedReady') ? 'firstSleep' : 'noBed';
       if (scene === 'dream') return flags.has('letter') ? 'bedWithLetter' : 'paperSound';
       return 'emptyBed';
     case 'exit':
@@ -124,10 +122,11 @@ function lodgingEncounter(scene, id, flags) {
     case 'hearth': return flags.has('letter') ? 'bareCoals' : 'fireLetter';
     case 'table':
       if (!flags.has('letter')) return 'emptyPlace';
-      return flags.has('brokenSeal') ? 'insideLetter' : 'herPlace';
+      return flags.has('readLetter') ? 'insideLetter' : 'tableFold';
   }
 }
 
+const wake = {to:'wake'};
 const lodgingDialogue = {
   failingLight:['player',{riskCrossing:{to:'coldDeath'}}],
   eveningStakes:['player',{walkOn:{to:'farBank'}}],
@@ -141,14 +140,14 @@ const lodgingDialogue = {
   givenWord:['player',{weighPromise:{next:'smallVoice'},thinkOfSleep:{next:'doorAtHome'}}],
   dreamBreath:['player',{listenBelow:{next:'sleepWater'},holdStill:{next:'quiltBreath'}}],
   coldFingers:['player',{feelFold:{next:'paperEdge'},listenBelow:{next:'sleepWater'}}],
-  inkStroke:['player',{rememberWriting:{next:'slate'},lookAtCup:{next:'handleTurned'}}],
-  warmCup:['player',{weighSilence:{next:'closedHands'},lookAtCup:{next:'handleTurned'}}],
+  ferryBell:['player',{rememberVoice:{next:'letterVoice'},lookAtCup:{next:'handleTurned'}}],
+  warmCup:['player',{listenToRoom:{next:'morningBoards'},lookAtCup:{next:'handleTurned'}}],
   morningAir:['player',{lookAtTracks:{next:'unevenTracks'},thinkOfReturning:{next:'homeLatch'}}],
   spoonOnHook:['player',{}], lastFerry:['player',{}], benchEnd:['player',{}],
   woodAsh:['player',{}], quiltBreath:['player',{}], unevenTracks:['player',{}],
   smallVoice:['player',{}], doorAtHome:['player',{}], sleepWater:['player',{}],
-  paperEdge:['player',{}], slate:['player',{}], handleTurned:['player',{}],
-  closedHands:['player',{}], homeLatch:['player',{}],
+  paperEdge:['player',{}], letterVoice:['player',{}], handleTurned:['player',{}],
+  morningBoards:['player',{}], homeLatch:['player',{}],
   enterInn:['narrator',{enter:{to:'inside'}}], dayDoor:['narrator',{enter:{to:'backInside'}}],
   hill:['narrator',{}], paintedSign:['narrator',{}],
   perchedRaven:['narrator',{listenAgain:{next:'ravenCallsAgain'}}],
@@ -175,26 +174,24 @@ const lodgingDialogue = {
   soupServed:['narrator',{eat:{mark:'ate',next:'emptyBowl'}}],
   emptyBowl:['narrator',{emptyPurse:{next:'freeBroth'}}],
   freeBroth:['keeper',{askPrice:{next:'terms'}}],
-  terms:['keeper',{askRisk:{next:'risk'}}],
-  risk:['keeper',{accept:{mark:'bargain',next:'paidBed'},decline:{mark:'considering',next:'waitOffer'}}],
-  waitOffer:['keeper',{reconsider:{next:'terms'}}], paidBed:['keeper',{}],
+  terms:['keeper',{accept:{mark:'bedReady',next:'paidBed'}}], paidBed:['keeper',{}],
   noBed:['narrator',{}], firstSleep:['narrator',{sleep:{to:'dream'}}],
   eveningExit:['narrator',{stepOut:{to:'dusk'}}],
-  paperSound:['narrator',{}], bedWithLetter:['narrator',{}],
+  paperSound:['narrator',{followPaper:{approach:'hearth'},wake}], bedWithLetter:['narrator',{wake}],
   dreamDoor:['narrator',{turnLatch:{to:'loop'}}], sameRoom:['narrator',{}],
   fireLetter:['narrator',{takeLetter:{mark:'letter',next:'coldPaper'}}],
-  coldPaper:['narrator',{}], bareCoals:['narrator',{}], emptyPlace:['narrator',{}],
-  herPlace:['narrator',{deliverSealed:{to:'sealedMorning'},breakSeal:{mark:'brokenSeal',next:'insideLetter'}}],
-  insideLetter:['letter',{deliverOpen:{to:'openMorning'}}],
-  morningCoffee:['keeper',{eatBreakfast:{mark:'breakfast',next:'afterBreakfast'}}],
-  morningQuestion:['keeper',{answerHand:{mark:'admittedReading',next:'herHand'},denyReading:{mark:'deniedReading',next:'knifePutAway'}}],
-  herHand:['keeper',{eatBreakfast:{mark:'breakfast',next:'afterBreakfast'}}],
-  knifePutAway:['keeper',{}], afterBreakfast:['narrator',{}],
-  breakfastCleared:['keeper',{}], quietTable:['narrator',{}],
+  coldPaper:['narrator',{carryToTable:{approach:'table'}}], bareCoals:['narrator',{}], emptyPlace:['narrator',{}],
+  tableFold:['narrator',{readLetter:{mark:'readLetter',next:'insideLetter'},wake}],
+  insideLetter:['letter',{readLastLine:{next:'lastLine'}}],
+  lastLine:['letter',{wake}],
+  morningCoffee:['keeper',{cutBread:{mark:'slicedBread'}}],
+  knifeTip:['player',{eatBreakfast:{mark:'breakfast',next:'afterBreakfast'}}],
+  breadPlate:['narrator',{eatBreakfast:{mark:'breakfast',next:'afterBreakfast'}}],
+  afterBreakfast:['narrator',{}], breakfastCleared:['keeper',{}],
   steadyBoots:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
   slowBoots:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
   heavyBoots:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
-  emptyBed:['narrator',{}], openDoor:['narrator',{stepOut:{to:'yard'}}]
+  daybreak:['narrator',{}], emptyBed:['narrator',{}], openDoor:['narrator',{stepOut:{to:'yard'}}]
 };
 
 const lodgingPassages = {
@@ -206,7 +203,6 @@ const lodgingPassages = {
   inside:{scene:'evening', at:[65,228]}, dusk:{scene:'dusk', at:[483,231]},
   dream:{scene:'dream', at:[512,231], read:['bed','paperSound']},
   loop:{scene:'dream', at:[505,230], read:['bed','sameRoom']},
-  sealedMorning:{scene:'morning', at:[507,231], read:['keeper','morningCoffee']},
-  openMorning:{scene:'morning', at:[507,231], read:['keeper','morningQuestion']},
+  wake:{scene:'morning', at:[507,231], read:['bed','daybreak']},
   yard:{scene:'yard', at:[484,231]}, backInside:{scene:'morning', at:[65,228]}
 };

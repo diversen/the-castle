@@ -20,6 +20,7 @@
 
 
   let scene, player, activeObject, pending, hovered, pointer, lastTime;
+  let frameRequest;
   let flags = new Set();
   const histories = new Map();
   let currentLine, remainingActions;
@@ -204,7 +205,9 @@
           if (effect.unmark) flags.delete(effect.unmark);
           refresh();
         }
-        if (effect.to) {
+        if (effect.approach) {
+          approach(effect.approach);
+        } else if (effect.to) {
           beginPassage(lodgingPassages[effect.to]);
         } else if (id === 'traveller') {
           openPanel(id, effect.next, options.filter(([other]) => other !== action));
@@ -280,6 +283,7 @@
     let progress = Math.min(1, fade.elapsed / fadeOutSeconds);
     if (fade.elapsed >= fadeOutSeconds) {
       if (!fade.crossed) {
+        if (scene === 'dream' && fade.destination.scene !== 'dream') flags.delete('letter');
         scene = fade.destination.scene;
         spawn(...fade.destination.at);
         refresh();
@@ -421,7 +425,23 @@
     startScene(lodgingStarts[sceneMenu.value]);
     if (!activeObject) canvas.focus({ preventScroll: true });
   };
-  $('#restart').onclick = () => { startScene(); canvas.focus(); };
+  $('#restart').onclick = () => {
+    cancelAnimationFrame(frameRequest);
+    lastTime = undefined;
+    arrows.clear();
+    player = null;
+    pointer = null;
+    closePanel();
+    $('#info').open = false;
+    audible = false;
+    syncSound();
+    try {
+      sessionStorage.removeItem(saveKey);
+    } catch { /* The title screen is also available when storage is disabled. */ }
+    $('#game').hidden = true;
+    $('#opening').hidden = false;
+    $('#languages input:checked').focus();
+  };
   function frame(time) {
     const dt = lastTime === undefined ? 0 : Math.min((time-lastTime)/1000,.05);
     lastTime = time;
@@ -482,7 +502,7 @@
       ctx.strokeRect(x,y,w,h);
       ctx.setLineDash([]);
     }
-    requestAnimationFrame(frame);
+    frameRequest = requestAnimationFrame(frame);
   }
   function saveSession() {
     if (!player) return;
@@ -506,7 +526,14 @@
       const saved = JSON.parse(sessionStorage.getItem(saveKey));
       if (saved && Object.hasOwn(lodgingLocales.en.places, saved.scene) &&
           Array.isArray(saved.at) && saved.at.length === 2 && saved.at.every(Number.isFinite) &&
-          Array.isArray(saved.flags)) return saved;
+          Array.isArray(saved.flags)) {
+        const restored = new Set(saved.flags);
+        if (restored.delete('bargain')) restored.add('bedReady');
+        if (restored.delete('brokenSeal')) restored.add('readLetter');
+        if (saved.scene !== 'dream') restored.delete('letter');
+        saved.flags = [...restored];
+        return saved;
+      }
     } catch { /* Missing or unreadable progress starts at the title screen. */ }
   }
   const saved = readSession();
@@ -545,7 +572,7 @@
       document.addEventListener('click', syncSound, {once:true});
       document.addEventListener('keydown', syncSound, {once:true});
     }
-    requestAnimationFrame(frame);
+    frameRequest = requestAnimationFrame(frame);
   }
   $('#begin').onclick = () => begin();
   if (saved) begin(saved);

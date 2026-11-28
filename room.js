@@ -362,7 +362,6 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   shape([[511,207],[602,198],[611,192],[611,199],[604,204],[602,217],[598,218],[598,205],[515,214],[513,224],[508,225]],'#544f42');
   shape([[515,194],[524,188],[536,188],[544,195],[534,199],[519,201]],'#d3c9ae');
 
-  // The empty chair marks the place where the innkeeper asked for the letter.
   rect(309,151,3,50,'#574e42'); rect(309,180,29,4,'#70644f'); rect(335,181,3,20,'#574e42');
   if (!dreaming) {
     drawInnkeeper(morning);
@@ -374,11 +373,8 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
       shape([[339,154],[343,151],[354,150],[360,153],[353,156],[343,156]],flags.has('ate') ? '#544b3f' : '#bc9359');
       if (!flags.has('ate')) loaf(329,156);
     }
-    if (morning) {
-      if (!flags.has('deniedReading') && !flags.has('breakfast')) loaf(333,155);
-      if (flags.has('brokenSeal')) drawLetter(350,156,true);
-    }
+    if (morning && !flags.has('breakfast')) loaf(333,155);
   }
   drawPlayer();
-  if (dreaming && flags.has('letter')) drawLetter(player.x+8*player.facing,player.y-32,flags.has('brokenSeal'));
+  if (dreaming && flags.has('letter')) drawLetter(player.x+8*player.facing,player.y-32,flags.has('readLetter'));
 }

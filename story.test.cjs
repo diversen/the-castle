@@ -30,7 +30,10 @@ test('all checkpoint interactions, story branches and transitions have English t
     assert.ok(copy.lines[id] && copy.speakers[speaker],id);
     for (const [action,effect] of Object.entries(choices)) {
       assert.ok(copy.actions[action],action);
-      assert.ok(effect.next ? dialogue[effect.next] : passages[effect.to],id);
+      if (effect.approach) assert.ok(objects[effect.approach],id);
+      else if (effect.to) assert.ok(passages[effect.to],id);
+      else if (effect.next) assert.ok(dialogue[effect.next],id);
+      else assert.ok(effect.mark || effect.unmark,id); // Re-evaluate the encounter after changing state.
     }
   }
   for (const [id,p] of Object.entries(passages)) {

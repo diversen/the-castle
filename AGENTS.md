@@ -1,6 +1,6 @@
 # The Borrowed Shadow
 
-The current experiment is an original folk tale. At the Gallows Inn the traveller can accept a bed in return for finding a lost letter in his sleep. Delivering the letter wakes him. The state of its seal determines his morning conversation when he wakes and when he returns from the yard. The previous Kafka prototype is in Git at `deadd9f`.
+The traveller finds shelter at the Gallows Inn. The letter in the dream is addressed to him. Leave the woman’s identity and her place in his life open. At breakfast, an ordinary request to cut bread can recall what he read. The previous Kafka prototype is in Git at `deadd9f`.
 
 ## Story and interaction
 
