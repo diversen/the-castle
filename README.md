@@ -1,4 +1,4 @@
-# The Borrowed Shadow
+# Gallows Hill
 
 A playable folk tale set over one night and one morning at the Gallows Inn. A tired traveller can earn a bowl of broth by feeding the innkeeper’s two pigs, then sleep under the ladder. In his dream he hears a brass bell in the fire. Even with the poker he cannot lift it. In the morning he can search the ashes and keep the bell.
 

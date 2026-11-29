@@ -3,7 +3,7 @@
 // https://www.preussler.de/klassiker/krabat/
 globalThis.lodgingLocales ??= {};
 lodgingLocales.en = {
-  lang:'en', title:'The Borrowed Shadow', begin:'Begin', language:'Language', sceneInfo:'Scene narration', explore:'People and places',
+  lang:'en', title:'Gallows Hill', begin:'Begin', language:'Language', sceneInfo:'Scene narration', explore:'People and places',
   choices:'Replies and actions', back:'Step back.', restart:'Begin again', sound:'Ambient sound', testScene:'Test a scene…',
   debugMode:'Test mode (jump between scenes)',
   speakers:{
