@@ -261,6 +261,9 @@
   }
   function approach(id, whenReached) {
     if (doorwayFade || !subjects().includes(id)) return;
+    if (scene === 'evening' && id === 'keeper' && !flags.has('metGuest') && !flags.has('quarrelUnsettled')) {
+      return approach('redCap');
+    }
     arrows.clear();
     closePanel();
     $('#info').open = false;
@@ -415,12 +418,16 @@
     if (/^[1-9]$/.test(event.key)) $('#choices').children[Number(event.key)-1]?.click();
   });
   const sceneMenu = $('#test-scene');
+  const debugMode = $('#debug-mode');
+  const canTestScenes = location.hostname === 'localhost' && ['http:', 'https:'].includes(location.protocol);
+  $('.mode-option').hidden = !canTestScenes;
   function setLanguage(lang) {
     copy = Object.hasOwn(lodgingLocales, lang) ? lodgingLocales[lang] : lodgingLocales.en;
     document.documentElement.lang = copy.lang;
     document.title = copy.title;
     $('#game-title').textContent = copy.title;
     $('#begin').textContent = copy.begin;
+    $('#debug-label').textContent = copy.debugMode;
     $('#languages').setAttribute('aria-label', copy.language);
     $('#languages input[value="' + copy.lang + '"]').checked = true;
     $('#info summary').setAttribute('aria-label', copy.sceneInfo);
@@ -458,7 +465,7 @@
     sceneMenu.value = '';
   }
   sceneMenu.onchange = () => {
-    if (!Object.hasOwn(lodgingStarts, sceneMenu.value)) return;
+    if (!canTestScenes || sceneMenu.hidden || !Object.hasOwn(lodgingStarts, sceneMenu.value)) return;
     startScene(lodgingStarts[sceneMenu.value]);
     if (!activeObject) canvas.focus({ preventScroll: true });
   };
@@ -476,6 +483,7 @@
       sessionStorage.removeItem(saveKey);
     } catch { /* The title screen is also available when storage is disabled. */ }
     $('#game').hidden = true;
+    debugMode.checked = false;
     $('#opening').hidden = false;
     $('#languages input:checked').focus();
   };
@@ -551,7 +559,7 @@
         scene: destination?.scene ?? scene, at: destination?.at ?? [player.x, player.y],
         facing: destination ? 1 : player.facing, view: destination ? 'side' : player.view,
         trail: !destination && lodgingObjects[pending]?.trailEnd ? pending : undefined,
-        flags: [...flags], histories: [...histories], panel, lang: copy.lang, audible
+        flags: [...flags], histories: [...histories], panel, lang: copy.lang, audible, debugMode: !sceneMenu.hidden
       }));
     } catch { /* The game can also run with browser storage disabled. */ }
   }
@@ -617,6 +625,8 @@
   setLanguage(saved?.lang ?? new URLSearchParams(location.search).get('lang'));
   $('#languages').onchange = event => setLanguage(event.target.value);
   function begin(resume) {
+    debugMode.checked = canTestScenes && (resume ? resume.debugMode === true : debugMode.checked);
+    sceneMenu.hidden = !debugMode.checked;
     $('#opening').hidden = true;
     $('#game').hidden = false;
     startScene(resume && [resume.scene, resume.at, resume.flags]);

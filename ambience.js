@@ -2,7 +2,7 @@
 globalThis.InnAmbience = (() => {
   let context, windFilter, windLevel;
   let room = 'dusk';
-  let raven, hearth, winterWind, ferryWater, pigs;
+  let raven, hearth, winterWind, ferryWater, pigs, loft;
   let soundEnabled = false;
   let windFade, windTarget;
   let footstepBuffer;
@@ -55,11 +55,15 @@ globalThis.InnAmbience = (() => {
     ferryWater = new Audio('audio/ferry-water.ogg');
     ferryWater.loop = true;
     ferryWater.volume = .38;
-    // Two pigs grunting and sniffing, recorded by bruno.auzet (CC0).
+    // Two pigs recorded by bruno.auzet (CC0), filtered to quiet the birds and insects.
     // https://freesound.org/people/bruno.auzet/sounds/692838/
     pigs = new Audio('audio/pigsty.ogg');
     pigs.loop = true;
     pigs.volume = .42;
+    // The same CC0 winter wind, muffled under the roof, with soft wood and crockery taps.
+    loft = new Audio('audio/loft.ogg');
+    loft.loop = true;
+    loft.volume = .105;
     const rate = context.sampleRate;
     windFilter = context.createBiquadFilter();
     windFilter.type = 'lowpass';
@@ -119,6 +123,7 @@ globalThis.InnAmbience = (() => {
   function syncRoomSounds() {
     syncLoop(ferryWater, room === 'landing');
     syncLoop(pigs, room === 'pigsty' || room === 'pigstyDay');
+    syncLoop(loft, room === 'loft' || room === 'loftDay');
   }
 
   async function play(enabled) {

@@ -63,8 +63,7 @@ function lodgingSubjects(scene, flags) {
   if (scene === 'pigsty') return flags.has('hasPail') || flags.has('pigsFed')
     ? ['traveller','trough','styDoor'] : ['traveller','mashPail','trough','styDoor'];
   if (scene === 'evening') {
-    const people = flags.has('metGuest') || flags.has('quarrelUnsettled') ? ['traveller','redCap','keeper'] : ['traveller','redCap'];
-    return [...people,'candle','ladder','bed','exit'];
+    return ['traveller','redCap','keeper','candle','ladder','bed','exit'];
   }
   return ['traveller','keeper','hearth','candle','ladder','bed','exit'];
 }
@@ -143,7 +142,8 @@ function lodgingEncounter(scene, id, flags) {
       if (carryingCandle(scene,flags)) return 'bareSocket';
       return 'borrowLight';
     case 'ladder':
-      if (scene !== 'morning' || !flags.has('loftPermission')) return 'privateLoft';
+      if (scene !== 'morning') return 'privateLoft';
+      if (!flags.has('loftPermission')) return flags.has('heardClue') ? 'askBeforeClimbing' : 'privateLoft';
       return carryingCandle(scene,flags) ? 'dayRungs' : 'darkRungs';
     case 'foldedLinen': return 'loftLinen';
     case 'styEntrance':
@@ -192,7 +192,7 @@ const lodgingDialogue = {
   birdSpeaks:['bird',{askBird:{mark:'heardClue',next:'birdClue'}}],
   birdClue:['bird',{}], birdThanks:['bird',{}],
   pinLost:['keeper',{askToLook:{mark:'loftPermission',next:'loftWelcome'}}],
-  loftWelcome:['keeper',{}], privateLoft:['player',{}],
+  loftWelcome:['keeper',{}], privateLoft:['narrator',{}], askBeforeClimbing:['player',{}],
   dayRungs:['narrator',{climb:{to:'upstairsDay'}}], belowDay:['narrator',{descend:{to:'downstairsDay'}}],
   dayLoftThought:['player',{}],
   boardDust:['narrator',{lookInGap:{next:'pinGlimmer'}}],

@@ -20,6 +20,7 @@
       <label lang="en"><input type="radio" name="language" value="da"> Danish</label>
       <label lang="en"><input type="radio" name="language" value="en" checked> English</label>
     </div>
+    <label class="mode-option" hidden><input type="checkbox" id="debug-mode"> <span id="debug-label">Test mode (jump between scenes)</span></label>
     <button id="begin">Begin</button>
   </main>
   <main id="game" hidden>
@@ -65,7 +66,7 @@
         <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
           <path d="m7 2 4 1 4-1-2 5c1 3 6 6 6 11 0 3-4 4-8 4s-8-1-8-4c0-5 5-8 6-11z M7 7h8m-2 1 4 3m-8 3-2 4"/>
         </svg><span id="things-label"></span>
-      </button><select id="test-scene"></select><button id="sound" aria-pressed="false" hidden></button><button id="restart"></button></footer>
+      </button><select id="test-scene" hidden></select><button id="sound" aria-pressed="false" hidden></button><button id="restart"></button></footer>
   </main>
 </body>
 </html>

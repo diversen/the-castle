@@ -52,7 +52,7 @@ test('all checkpoint interactions, story branches and transitions have English t
   const [room,,loftFlags] = starts.loft;
   assert.equal(room,'morning');
   const flags = new Set(loftFlags);
-  assert.equal(encounter(room,'ladder',flags),'privateLoft');
+  assert.equal(encounter(room,'ladder',flags),'askBeforeClimbing');
   const keeper = encounter(room,'keeper',flags);
   assert.ok(context.encounterChoices(room,'keeper',keeper,flags).askKeeperPin);
 });

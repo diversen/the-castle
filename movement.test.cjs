@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const vm = require('node:vm');
 
-function play(start, reducedMotion = false, sessionStorage) {
+function play(start, reducedMotion = false, sessionStorage, url = 'http://localhost:8000/index.html') {
   class Element {
     children = [];
     dataset = {};
@@ -32,7 +32,7 @@ function play(start, reducedMotion = false, sessionStorage) {
   });
   let frame, time = 0;
   const env = vm.createContext({
-    document, window: new Element(), location: {search: ''}, URLSearchParams, sessionStorage,
+    document, window: new Element(), location: new URL(url), URLSearchParams, sessionStorage,
     matchMedia: () => ({matches: reducedMotion}), requestAnimationFrame: callback => { frame = callback; return 1; },
     cancelAnimationFrame: () => { frame = undefined; }
   });
@@ -48,6 +48,7 @@ function play(start, reducedMotion = false, sessionStorage) {
   };
   if (start) {
     assert.equal(frame, undefined);
+    get('#debug-mode').checked = true;
     get('#begin').onclick();
     get('#test-scene').value = start;
     get('#test-scene').onchange();
@@ -64,6 +65,57 @@ function play(start, reducedMotion = false, sessionStorage) {
   tick();
   return {env, get, canvas, tick, camera, pointAt, document};
 }
+
+test('scene selection is opt-in for each new game and survives a reload', () => {
+  const data = new Map();
+  const storage = {setItem:(k,v)=>data.set(k,v), getItem:k=>data.get(k) ?? null, removeItem:k=>data.delete(k)};
+  let game = play(undefined, false, storage);
+  assert.equal(game.get('.mode-option').hidden,false);
+  function jumpToDream() {
+    const menu = game.get('#test-scene');
+    menu.value = 'dream';
+    menu.onchange();
+    game.tick();
+  }
+  game.get('#begin').onclick();
+  assert.equal(game.get('#test-scene').hidden,true);
+  jumpToDream();
+  assert.equal(game.env.pose.scene,'dusk');
+  game.get('#restart').onclick();
+  game.get('#debug-mode').checked = true;
+  game.get('#languages').onchange({target:{value:'da'}});
+  assert.equal(game.get('#debug-label').textContent,game.env.lodgingLocales.da.debugMode);
+  game.get('#begin').onclick();
+  assert.equal(game.get('#test-scene').hidden,false);
+  jumpToDream();
+  game.env.window.events.pagehide();
+  game = play(undefined, false, storage);
+  assert.equal(game.env.pose.scene,'dream');
+  assert.equal(game.get('#test-scene').hidden,false);
+  game.get('#restart').onclick();
+  game.get('#begin').onclick();
+  assert.equal(game.get('#test-scene').hidden,true);
+});
+
+test('scene selection is unavailable outside the localhost web server', () => {
+  const saved = {scene:'morning', at:[507,231], flags:[], debugMode:true};
+  for (const url of ['file:///demo/index.html', 'https://localhost.example.org', 'http://127.0.0.1:8000']) {
+    const game = play(undefined,false,{getItem:() => JSON.stringify(saved)},url);
+    const menu = game.get('#test-scene');
+    assert.equal(game.get('.mode-option').hidden,true);
+    assert.equal(menu.hidden,true);
+    assert.equal(game.env.pose.scene,'morning');
+    game.get('#restart').onclick();
+    game.get('#debug-mode').checked = true;
+    game.get('#begin').onclick();
+    assert.equal(menu.hidden,true);
+    menu.hidden = false;
+    menu.value = 'dream';
+    menu.onchange();
+    game.tick();
+    assert.equal(game.env.pose.scene,'dusk');
+  }
+});
 
 test('scene animation runs at startup and when resuming an older paused game', () => {
   const oldSave = {scene:'evening', at:[67,228], flags:[], animationPreference:false};
@@ -282,30 +334,33 @@ for (const [supper, mealFirst] of [['broth',false],['broth',true],['skipWork',fa
     }
     inspect('innDoor'); choose('enter');
     assert.equal(get('#body-thought').hidden,true);
-    const keeperAvailable = () => get('#objects').children.some(b => b.dataset.object === 'keeper');
-    assert.equal(keeperAvailable(),false);
-    inspect('redCap'); assert.equal(lastLine(),'guestByFire');
+    const keeper = get('#objects').children.find(b => b.dataset.object === 'keeper');
+    keeper.onclick();
+    tick();
+    assert.equal(get('.dialogue').hidden,true);
+    for (let i=0; i<160; i++) tick();
+    assert.equal(lastLine(),'guestByFire');
+    assert.equal(get('.dialogue').dataset.subject,'redCap');
+    assert.equal(env.pose.x,232);
     choose('greetGuest'); assert.equal(lastLine(),'guestGreeting');
-    assert.equal(keeperAvailable(),false);
     assert.deepEqual(get('#choices').children.map(button => button.children[1]),
       [copy.actions.hungryTraveller,copy.actions.needRest,copy.actions.keepPrivate,copy.back]);
     get('#close-scene').onclick();
-    assert.equal(keeperAvailable(),false);
-    inspect('redCap'); assert.equal(lastLine(),'guestGreeting');
+    inspect('keeper'); assert.equal(lastLine(),'guestGreeting');
     if (supper !== 'broth') {
       choose('keepPrivate'); assert.equal(lastLine(),'guestRespectsPrivacy');
-      assert.equal(keeperAvailable(),false);
       get('#close-scene').onclick();
-      inspect('redCap'); assert.equal(lastLine(),'guestRespectsPrivacy');
+      inspect('keeper'); assert.equal(lastLine(),'guestRespectsPrivacy');
       choose(supper === 'none' ? 'askOnlyForBed' : 'askOnlyForFood');
       assert.equal(lastLine(),supper === 'none' ? 'guestYieldsPassage' : 'guestGuardsBread');
     } else {
       choose('hungryTraveller'); assert.equal(lastLine(),'guestBroth');
     }
-    assert.equal(keeperAvailable(),true);
     choose('goToKeeper');
     for (let i=0; i<80; i++) tick();
     assert.equal(lastLine(),'offer');
+    assert.equal(get('.dialogue').dataset.subject,'keeper');
+    assert.equal(env.pose.x,388);
     if (!mealFirst) {
       choose('askBed');
       inspect('bed'); assert.equal(lastLine(), 'firstSleep');
@@ -573,6 +628,7 @@ test('the bell gives the raven a voice, the brooch earns one fare, and the bag s
   items();
   assert.equal(line(), 'emptyPocket');
   inspect('hearth'); choose('tryBell'); choose('wake');
+  inspect('ladder'); assert.equal(line(),'privateLoft');
   inspect('hearth'); choose('searchAsh'); inspect('hearth');
   assert.equal(line(),'sweptAsh');
   items(); choose('ringBell'); assert.equal(line(),'ringAlone');
@@ -591,10 +647,10 @@ test('the bell gives the raven a voice, the brooch earns one fare, and the bag s
   assert.equal(line(),'birdClue');
   reload(); assert.equal(line(),'birdClue');
   inspect('innDoor'); choose('enter');
-  inspect('ladder'); assert.equal(line(),'privateLoft');
+  inspect('ladder'); assert.equal(line(),'askBeforeClimbing');
   inspect('keeper'); choose('askKeeperPin'); assert.equal(line(),'pinLost');
   inspect('candle'); choose('takeCandle');
-  inspect('ladder'); assert.equal(line(),'privateLoft');
+  inspect('ladder'); assert.equal(line(),'askBeforeClimbing');
   assert.deepEqual(game.get('#choices').children.map(b => b.children[1]), [copy.back]);
   inspect('candle'); choose('replaceCandle');
   inspect('keeper'); choose('askKeeperPin'); choose('askToLook');
