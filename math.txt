@@ -1,0 +1,1 @@
+Det her er mere enkelt. Tegn en cirkel omkring den retvinklede trekant med midte i den oprindelige hypotenuse. På grund af Thales rammer man alle tre punkter på trekant. Herved er den ukendte r = halvdelen af hypotenuse.  Højden h er ukendt. Men man får to ligninger med to ubekendte og det er til at løse. Man får: h^2 + r^2 = 5^2 og h^2 + 1^2 = r^2.

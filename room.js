@@ -4,7 +4,7 @@ const walkingStepLength = 32;
 function drawLodgingScene(ctx, scene, flags, player, time) {
   const flamePhase = time * .005;
   const lightInHand = carryingCandle(scene, flags);
-  const loafInHand = (scene === 'loft' || scene === 'evening') && flags.has('bread') && !flags.has('served') && !flags.has('bedTalk');
+  const loafInHand = (scene === 'loft' || scene === 'evening') && flags.has('bread') && !flags.has('loafHanded') && !flags.has('served') && !flags.has('bedTalk');
   function rect(x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -24,7 +24,7 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   }
   function drawInnkeeper(daylight) {
     ctx.save();
-    ctx.translate(326,199);
+    ctx.translate(417,185);
     const linen = daylight ? '#b1b3a1' : '#ab9e83';
     const skin = daylight ? '#beaa92' : '#c4a486';
     shadow(0,0,15);
@@ -68,6 +68,76 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     shape([[7,-65],[11,-66],[14,-61],[10,-62],[12,-54],[9,-56],[7,-62]],linen);
     ctx.restore();
   }
+  function drawCounter() {
+    // The guests sit along the worn front edge. The keeper serves from the far end.
+    shape([[244,173],[415,154],[433,160],[433,193],[255,210],[244,205]],'#4b4135');
+    shape([[255,174],[433,158],[433,193],[255,210]],'#635442');
+    for (const [x,y] of [[261,177],[304,173],[347,169],[390,165]]) {
+      shape([[x,y],[x+35,y-3],[x+35,y+19],[x,y+22]],'#493f35');
+      shape([[x+2,y+2],[x+33,y-1],[x+33,y+16],[x+2,y+19]],'#625543');
+      shape([[x+4,y+14],[x+20,y+8],[x+28,y+7],[x+15,y+11]],'#76654f');
+    }
+    shape([[253,203],[433,186],[433,193],[255,211]],'#393632');
+    shape([[242,167],[417,148],[435,152],[432,159],[253,177],[242,174]],'#423a32');
+    shape([[242,167],[417,148],[435,152],[255,172]],'#a58c69');
+    shape([[253,172],[435,152],[432,155],[254,175]],'#b29a77');
+    shape([[258,168],[323,160],[339,160],[283,166]],'#75644e');
+    shape([[358,157],[398,152],[406,152],[378,155]],'#766953');
+  }
+
+  function drawDrinker(x, y, clothing, headwear, elbowAngle) {
+    ctx.save();
+    ctx.translate(x,y);
+    const [wool,fold,edge] = clothing;
+    shadow(0,0,20);
+    // A three-legged stool, with the bent knees and boot toes visible beyond it.
+    shape([[-12,-27],[5,-28],[7,-24],[-12,-22],[-16,-23]],'#948063');
+    shape([[-13,-23],[-10,-23],[-14,-1],[-17,0]],'#504538');
+    shape([[2,-25],[6,-25],[8,-2],[5,-1]],'#463e35');
+    shape([[-5,-24],[-1,-24],[0,-6],[-3,-5]],'#655443');
+    shape([[-6,-34],[7,-35],[19,-28],[16,-12],[12,-8],[9,-10],[11,-24],[-4,-25]],'#393c37');
+    shape([[10,-12],[16,-12],[16,-8],[22,-6],[22,-4],[10,-4]],'#393530');
+    shape([[-9,-33],[4,-33],[14,-25],[9,-11],[6,-4],[1,-5],[5,-23],[-7,-25]],'#62594b');
+    shape([[2,-10],[9,-9],[9,-4],[17,-2],[17,0],[0,0]],'#403a33');
+    shape([[0,-2],[8,-2],[17,-1],[16,0],[1,1]],'#89765a');
+    // The left shoulder and nape are towards the door; a sliver of right cheek
+    // and the turned nose keep the direction readable at the game's native scale.
+    shape([[-5,-52],[2,-54],[10,-49],[11,-40],[7,-34],[11,-28],[-1,-26],[-14,-29],[-10,-37],[-11,-45]],wool);
+    shape([[-9,-47],[-5,-50],[-5,-41],[-9,-30],[-14,-29]],fold);
+    shape([[-9,-48],[-6,-51],[0,-53],[4,-51],[-4,-48]],edge);
+    shape([[-2,-51],[4,-54],[8,-51],[6,-48],[1,-47]],'#93856c');
+    shape([[0,-64],[8,-64],[10,-59],[13,-56],[10,-55],[9,-51],[5,-50],[1,-53],[-2,-58]],'#c2a185');
+    shape([[3,-57],[6,-54],[10,-55],[8,-51],[4,-52]],'#977e69');
+    rect(7,-59,2,1,'#453e36');
+    if (headwear === 'cap') {
+      shape([[-6,-62],[-6,-67],[-2,-71],[5,-71],[9,-66],[11,-64],[3,-60],[-4,-58]],'#875f4e');
+      shape([[-6,-63],[8,-66],[11,-64],[4,-62],[-5,-59]],'#b1886a');
+      shape([[-5,-60],[2,-62],[1,-55],[-3,-54]],'#564a3c');
+    } else if (headwear === 'kerchief') {
+      shape([[-7,-62],[-4,-67],[2,-69],[7,-67],[10,-62],[5,-64],[1,-58],[-3,-54],[-7,-55]],'#b8ab87');
+      shape([[-4,-64],[1,-66],[-2,-61],[-6,-57]],'#d0c29f');
+      shape([[-6,-57],[-2,-57],[-4,-51],[-10,-46],[-8,-53],[-11,-53]],'#9e916f');
+      shape([[-11,-47],[-4,-51],[3,-50],[9,-45],[4,-42],[-3,-45],[-12,-43]],edge);
+    } else {
+      shape([[-7,-61],[-5,-66],[1,-68],[7,-67],[9,-63],[3,-63],[2,-59],[-1,-60],[-1,-54],[-6,-53]],'#93958a');
+      shape([[-6,-64],[0,-67],[5,-66],[-2,-64]],'#bdb9a3');
+      shape([[5,-55],[10,-56],[10,-52],[7,-49],[4,-51]],'#a8a391');
+    }
+    // Rotate the forearm, hand and tankard together around the resting elbow.
+    shape([[1,-48],[6,-48],[10,-41],[8,-35],[3,-35],[-1,-42]],wool);
+    shape([[1,-44],[4,-38],[8,-38],[8,-35],[2,-35]],fold);
+    ctx.translate(7,-36);
+    ctx.rotate(elbowAngle);
+    shape([[-3,0],[0,-4],[9,-8],[11,-5],[5,0],[0,2]],edge);
+    shape([[8,-8],[12,-10],[15,-9],[16,-6],[11,-4],[8,-5]],'#b89776');
+    shape([[11,-13],[14,-13],[15,-11],[11,-11],[11,-8],[14,-8],[15,-6],[10,-6],[9,-8],[9,-11]],'#998f77');
+    shape([[12,-14],[22,-15],[21,-5],[14,-4]],'#707366');
+    shape([[11,-13],[14,-13],[15,-11],[11,-11],[11,-8],[14,-8],[15,-6],[10,-6],[9,-8],[9,-11]],'#998f77');
+    shape([[12,-14],[22,-15],[22,-13],[13,-12]],'#c0b89c');
+    shape([[15,-11],[16,-11],[17,-6],[15,-6]],'#a3a28b');
+    ctx.restore();
+  }
+
   function drawPlayerProfile(eyesClosed) {
     shape([[-4,-3],[-1,-9],[7,-8],[10,-3],[9,0],[13,4],[10,5],
            [9,9],[5,12],[0,11],[-3,5]],'#c8ac91');
@@ -107,6 +177,46 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     }
     ctx.restore();
   }
+  function swine(x, y, scale, facing, pale, fed) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(facing * scale, scale);
+    shadow(0,0,27);
+    const hide = pale ? '#ae9680' : '#756e60';
+    const shade = pale ? '#857363' : '#54544b';
+    shape([[-24,-16],[-17,-18],[-17,-7],[-19,-1],[-24,0],[-22,-7]],shade);
+    shape([[9,-17],[16,-17],[16,-5],[13,-1],[9,-1]],shade);
+    shape([[-34,-19],[-35,-27],[-29,-38],[-18,-43],[2,-45],[15,-41],[26,-34],
+           [28,-24],[21,-16],[15,-13],[-5,-12],[-23,-15]],hide);
+    shape([[-32,-29],[-23,-39],[-8,-43],[6,-42],[-12,-38],[-22,-34]],pale ? '#c8b49a' : '#918a74');
+    shape([[-31,-24],[-17,-16],[5,-15],[17,-19],[13,-13],[2,-12],[-7,-14],[-17,-13],[-28,-17]],shade);
+    shape([[-28,-22],[-18,-19],[-21,-10],[-25,-4],[-24,-1],[-30,-1],[-28,-8]],hide);
+    shape([[12,-21],[20,-20],[19,-12],[15,-6],[16,-2],[10,-1],[11,-9]],hide);
+    shape([[-30,-3],[-24,-4],[-24,-1],[-31,0]],'#47463f');
+    shape([[10,-3],[16,-4],[16,-1],[10,0]],'#47463f');
+    shape([[-32,-30],[-39,-32],[-40,-37],[-37,-40],[-33,-39],[-33,-36],[-36,-36],[-36,-38],[-38,-36],[-37,-34],[-32,-34]],shade);
+    ctx.translate(21,-31);
+    ctx.rotate((fed ? .44 : .02) + Math.sin(time * (fed ? .0034 : .0016) + x) * (fed ? .09 : .06));
+    shape([[-6,-4],[0,-10],[10,-8],[16,-1],[26,5],[27,11],[19,13],[9,12],[0,7],[-5,4]],hide);
+    shape([[0,-8],[1,-17],[8,-14],[9,-6],[5,-2]],shade);
+    shape([[3,-13],[6,-11],[5,-6]],pale ? '#bc9884' : '#928273');
+    shape([[21,5],[27,4],[29,7],[28,11],[23,12]],pale ? '#ac8978' : '#918071');
+    rect(26,7,1.5,2,'#493f39'); rect(12,-3,2,1.5,'#322f2b');
+    ctx.restore();
+  }
+
+  function feedPail(x,y,full) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.beginPath(); ctx.arc(0,-11,8,Math.PI,2*Math.PI);
+    ctx.strokeStyle = '#47483f'; ctx.lineWidth = 1.8; ctx.stroke();
+    shape([[-10,-12],[10,-13],[8,1],[-7,2]],'#756653');
+    shape([[-10,-12],[-6,-15],[6,-15],[10,-13],[6,-10],[-6,-10]],full ? '#b99f72' : '#48483e');
+    shape([[-8,-6],[9,-7],[9,-5],[-8,-4]],'#40463f');
+    rect(-5,-9,1,9,'#a49071');
+    ctx.restore();
+  }
+
   function drawPlayer() {
     const onRoad = outdoorScene(scene);
     function walkingStick(handX, handY, tipX) {
@@ -292,6 +402,22 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     ctx.restore();
     return;
   }
+  if (isEnding(scene)) return;
+  if (scene === 'pigsty') {
+    const fed = flags.has('pigsFed');
+    swine(358,188,.93,1,true,fed);
+    swine(501,184,.81,-1,false,fed);
+    shape([[387,178],[473,174],[487,179],[389,185],[377,182]],'#a09473');
+    shape([[388,179],[472,176],[479,179],[391,182],[383,182]],fed ? '#baa076' : '#514b3b');
+    shape([[377,182],[389,185],[487,179],[482,191],[391,198],[381,194]],'#70624d');
+    shape([[389,185],[392,197],[396,197],[394,185]],'#554e3e');
+    shape([[402,189],[447,185],[464,185],[419,190]],'#938467');
+    if (fed) feedPail(376,203,false);
+    else if (!flags.has('hasPail')) feedPail(165,202,true);
+    drawPlayer();
+    if (!fed && flags.has('hasPail')) feedPail(player.x+12*player.facing,player.y-14,true);
+    return;
+  }
   if (scene === 'loft') {
     if (!flags.has('bread')) {
       loaf(442,165);
@@ -301,7 +427,6 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     return;
   }
   if (outdoorScene(scene)) {
-    if (roadEnding(scene)) return;
     if (onMarsh(scene)) {
       // The toe points away from the inn, with the heel a little deeper in the snow.
       for (let i=0; i<11; i++) {
@@ -349,9 +474,6 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   if (scene === 'evening') {
     shape([[191,167],[203,166],[207,169],[205,175],[201,178],[195,178],[191,174]],'#333c39');
     shape([[191,167],[195,165],[202,165],[206,167],[203,169],[195,169]],'#9c8665');
-    shape([[247,189],[274,188],[277,191],[276,194],[272,195],[273,206],[269,206],[268,195],
-           [253,196],[251,207],[247,207],[249,196],[245,195]],'#514d40');
-    shape([[245,191],[252,187],[274,187],[277,190],[269,193],[246,194]],'#958a6f');
   }
 
   // A low cord bed with a straw pillow and a woven cover.
@@ -362,18 +484,24 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   shape([[511,207],[602,198],[611,192],[611,199],[604,204],[602,217],[598,218],[598,205],[515,214],[513,224],[508,225]],'#544f42');
   shape([[515,194],[524,188],[536,188],[544,195],[534,199],[519,201]],'#d3c9ae');
 
-  rect(309,151,3,50,'#574e42'); rect(309,180,29,4,'#70644f'); rect(335,181,3,20,'#574e42');
+  if (!dreaming) drawInnkeeper(morning);
+  drawCounter();
   if (!dreaming) {
-    drawInnkeeper(morning);
-    shape([[298,158],[317,152],[332,155],[314,162]],'#a5997b');
-    shape([[382,158],[386,156],[385,152],[392,152],[391,156],[395,157],[395,159],[382,160]],'#9c8968');
+    shape([[382,157],[386,155],[385,152],[392,151],[391,155],[395,156],[395,158],[382,159]],'#9c8968');
     if (!lightInHand) candle(388,154);
-    if (scene === 'evening' && flags.has('served')) {
-      shape([[339,154],[359,153],[356,159],[351,161],[343,160]],'#745744');
-      shape([[339,154],[343,151],[354,150],[360,153],[353,156],[343,156]],flags.has('ate') ? '#544b3f' : '#bc9359');
-      if (!flags.has('ate')) loaf(329,156);
+    if (scene === 'evening') {
+      // A quiet sip every few seconds among otherwise settled silhouettes.
+      const sip = flags.has('accusedGuest') ? 0 : Math.max(0, Math.cos(time * .00067)) ** 4;
+      drawDrinker(349,201,['#626b62','#444c47','#939686'],'grey',-.20);
+      drawDrinker(305,205,['#70604f','#50493d','#9e8968'],'kerchief',-.48);
+      drawDrinker(261,209,['#675953','#484746','#847268'],'cap',-.08 - .76*sip);
     }
-    if (morning && !flags.has('breakfast')) loaf(333,155);
+    if (scene === 'evening' && flags.has('served')) {
+      shape([[448,156],[468,155],[465,161],[460,163],[452,162]],'#745744');
+      shape([[448,156],[452,153],[463,152],[469,155],[462,158],[452,158]],flags.has('ate') ? '#544b3f' : '#bc9359');
+      if (!flags.has('ate')) loaf(479,155);
+    }
+    if (morning && !flags.has('breakfast')) loaf(450,156);
   }
   drawPlayer();
   if (dreaming && flags.has('letter')) drawLetter(player.x+8*player.facing,player.y-32,flags.has('readLetter'));

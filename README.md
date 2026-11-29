@@ -1,6 +1,6 @@
 # The Borrowed Shadow
 
-A playable folk tale set over one night and one morning at the Gallows Inn. A tired traveller can fetch bread for his supper and sleep under the ladder. In his dream, a folded letter lies in the fire with his name on it.
+A playable folk tale set over one night and one morning at the Gallows Inn. A tired traveller can earn a bowl of broth by bringing down the rye loaf and feeding the innkeeper’s two pigs, then sleep under the ladder. In his dream, a folded letter lies in the fire with his name on it.
 
 Open `index.html` directly in a browser, choose Danish or English on the title screen and select **Begynd** or **Begin**. The wind starts as you enter the first scene. Click the floor or use the arrow keys to walk. Click a person or object to approach, or reach them with Tab and Enter. Choose a line with the mouse or its number key. Escape or **Step back** closes the conversation. The ⓘ opens the scene narration. Click the traveller himself to read his thoughts wherever he stands. **Ambient sound** toggles the wind and hearth. Clouds, hearth flames and candlelight animate automatically.
 

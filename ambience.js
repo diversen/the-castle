@@ -103,14 +103,15 @@ globalThis.InnAmbience = (() => {
     rustling = hearPaper;
     if (!context) return;
     const outdoors = outdoorScene(room);
+    const silent = deathEnding(room);
     const now = context.currentTime;
     windFilter.frequency.setTargetAtTime(outdoors ? 680 : 240, now, 0.18);
     const recorded = !winterWind.paused && !winterWind.error && winterWind.readyState >= 2;
-    fadeRecordedWind(outdoors && room !== 'lost' ? .23 : 0);
+    fadeRecordedWind(outdoors && !silent ? .23 : 0);
     // Retain the muffled indoor wind and cover browsers that cannot play the recording.
-    const windVolume = room === 'lost' ? 0 : outdoors ? (recorded ? 0 : .12) : .014;
-    windLevel.gain.setTargetAtTime(windVolume, now, room === 'lost' ? 0.35 : 0.18);
-    hearth.muted = outdoors;
+    const windVolume = silent ? 0 : outdoors ? (recorded ? 0 : .12) : .014;
+    windLevel.gain.setTargetAtTime(windVolume, now, silent ? 0.35 : 0.18);
+    hearth.muted = outdoors || silent || room === 'pigsty';
     hearth.volume = room === 'dream' || room === 'loft' ? .12 : .55;
     paperLevel.gain.setTargetAtTime(rustling ? .045 : 0, now, 0.12);
   }

@@ -104,7 +104,7 @@ test('an old broken-seal save keeps the morning and meal, with bread still avail
     panel:['keeper','quietTable'], histories:[['morning/keeper',[{line:'knifePutAway'}]]]};
   const {get,tick,env} = play(undefined, false, {getItem:() => JSON.stringify(saved)});
   get('#objects').children.find(b => b.dataset.object === 'keeper').onclick();
-  tick();
+  for (let i=0; i<90; i++) tick();
   assert.equal(env.pose.scene,'morning');
   assert.ok(env.pose.flags.includes('ate') && env.pose.flags.includes('readLetter'));
   assert.ok(!env.pose.flags.includes('letter'));
@@ -260,7 +260,30 @@ for (const [supper, letter] of [['broth','unread'],['crust','read'],['none','unf
     inspect('traveller'); assert.equal(get('#body-thought').textContent, copy.condition.emptySinceTheRoad);
     inspect('innDoor'); choose('enter');
     assert.equal(get('#body-thought').hidden,true);
-    inspect('keeper'); choose('askBed');
+    const keeperAvailable = () => get('#objects').children.some(b => b.dataset.object === 'keeper');
+    assert.equal(keeperAvailable(),false);
+    inspect('redCap'); assert.equal(lastLine(),'guestByFire');
+    choose('greetGuest'); assert.equal(lastLine(),'guestGreeting');
+    assert.equal(keeperAvailable(),false);
+    assert.deepEqual(get('#choices').children.map(button => button.children[1]),
+      [copy.actions.hungryTraveller,copy.actions.needRest,copy.actions.keepPrivate,copy.back]);
+    get('#close-scene').onclick();
+    assert.equal(keeperAvailable(),false);
+    inspect('redCap'); assert.equal(lastLine(),'guestGreeting');
+    if (supper !== 'broth') {
+      choose('keepPrivate'); assert.equal(lastLine(),'guestRespectsPrivacy');
+      assert.equal(keeperAvailable(),false);
+      get('#close-scene').onclick();
+      inspect('redCap'); assert.equal(lastLine(),'guestRespectsPrivacy');
+      choose(supper === 'none' ? 'askOnlyForBed' : 'askOnlyForFood');
+      assert.equal(lastLine(),supper === 'none' ? 'guestYieldsPassage' : 'guestGuardsBread');
+    } else {
+      choose('hungryTraveller'); assert.equal(lastLine(),'guestBroth');
+    }
+    assert.equal(keeperAvailable(),true);
+    choose('goToKeeper');
+    for (let i=0; i<80; i++) tick();
+    assert.equal(lastLine(),'offer'); choose('askBed');
     if (supper === 'none') {
       choose('justSleep');
     } else {
@@ -282,8 +305,22 @@ for (const [supper, letter] of [['broth','unread'],['crust','read'],['none','unf
       }
       inspect('hatch'); choose('descend');
       inspect('keeper'); choose('giveBread');
-      if (supper === 'broth') { inspect('keeper'); choose('eat'); }
-      else assert.equal(lastLine(), 'noBroth');
+      if (supper === 'broth') {
+        assert.equal(lastLine(),'styDirections');
+        inspect('exit'); choose('enterSty');
+        inspect('trough'); assert.equal(lastLine(),'emptyTrough');
+        inspect('mashPail'); choose('liftPail');
+        inspect('styDoor'); choose('returnToParlour');
+        inspect('keeper'); assert.equal(lastLine(),'styDirections');
+        assert.ok(!env.pose.flags.includes('served'));
+        inspect('exit'); choose('enterSty');
+        inspect('mashPail'); choose('liftPail');
+        inspect('trough'); choose('pourMash');
+        inspect('trough'); assert.equal(lastLine(),'feedingPigs');
+        inspect('styDoor'); choose('returnToParlour');
+        inspect('keeper'); assert.equal(lastLine(),'workDone');
+        choose('takeSupper'); inspect('keeper'); choose('eat');
+      } else assert.equal(lastLine(), 'noBroth');
     }
     inspect('traveller');
     assert.equal(get('#body-thought').textContent, {none:copy.condition.emptySinceTheRoad,crust:copy.condition.ryeStillOnTeeth,broth:copy.condition.warmWithBroth}[supper]);
@@ -293,6 +330,7 @@ for (const [supper, letter] of [['broth','unread'],['crust','read'],['none','unf
     choose('accept');
     inspect('exit'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
     inspect('innDoor'); choose('enter');
+    inspect('redCap'); assert.equal(lastLine(), supper === 'broth' ? 'guestNods' : 'guestKeepsWatch');
     inspect('keeper'); assert.equal(lastLine(), 'paidBed');
     inspect('bed'); choose('sleep'); assert.equal(lastLine(), 'paperSound');
     inspect('table'); assert.equal(lastLine(), 'emptyPlace');
@@ -346,6 +384,42 @@ for (const [supper, letter] of [['broth','unread'],['crust','read'],['none','unf
     assert.equal(get('#objects').children.length, 0);
   });
 }
+
+test('the inn quarrel can be withdrawn or end the game after a warning', () => {
+  const data = new Map();
+  const storage = {setItem:(k,v)=>data.set(k,v), getItem:k=>data.get(k) ?? null, removeItem:k=>data.delete(k)};
+  let game = play('parlour', false, storage);
+  const copy = game.env.lodgingLocales.en;
+  const line = () => game.get('#transcript').children.at(-1).dataset.line;
+  function choose(id) {
+    const button = game.get('#choices').children.find(b => b.children[1] === copy.actions[id]);
+    assert.ok(button,id);
+    button.events.click();
+  }
+  game.get('#objects').children.find(b => b.dataset.object === 'redCap').onclick();
+  for (let i=0; i<110; i++) game.tick();
+  choose('greetGuest'); choose('keepPrivate'); choose('accuseGuest');
+  assert.equal(line(),'guestWarning');
+  game.env.window.events.pagehide();
+  choose('takeItBack'); assert.equal(line(),'guestRelents');
+  choose('goToKeeper');
+  for (let i=0; i<110; i++) game.tick();
+  assert.equal(line(),'offer');
+
+  game = play(undefined,false,storage);
+  assert.equal(line(),'guestWarning');
+  choose('faceGuest');
+  for (let i=0; i<60; i++) game.tick();
+  game.env.window.events.pagehide();
+  game = play(undefined,false,storage);
+  assert.equal(game.env.pose.scene,'innDeath');
+  assert.equal(game.get('#ending').hidden,false);
+  assert.equal(game.get('#ending-text').textContent,copy.places.innDeath[1]);
+  assert.equal(game.get('#objects').children.length,0);
+  game.get('#restart').onclick();
+  assert.equal(game.get('#opening').hidden,false);
+  assert.equal(data.size,0);
+});
 
 test('walking out along the tracks crosses the edge before the fade in either direction', () => {
   const {get, tick, env, canvas, pointAt} = play('arrival');

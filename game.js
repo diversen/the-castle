@@ -33,7 +33,7 @@
   const directions = { ArrowRight:[1,0], ArrowLeft:[-1,0], ArrowDown:[0,1], ArrowUp:[0,-1] };
   const keyboardSpeed = 72, clickSpeed = 98;
   function outdoors() { return outdoorScene(scene); }
-  function subjects() { return lodgingSubjects(scene); }
+  function subjects() { return lodgingSubjects(scene, flags); }
   function boundsOf(id) {
     const { bounds } = lodgingObjects[id];
     return typeof bounds === 'function' ? bounds(player) : bounds;
@@ -80,7 +80,7 @@
     }
   };
   function focusScene() {
-    const target = scene === 'cold' ? endingAction : roadEnding(scene) ? $('#ending') : canvas;
+    const target = scene === 'cold' ? endingAction : isEnding(scene) ? $('#ending') : canvas;
     target.focus({preventScroll:true});
   }
 
@@ -93,7 +93,7 @@
     canvas.dataset.carriedLight = String(carryingCandle(scene, flags));
     $('#place').textContent = copy.places[scene][0];
     const note = copy.places[scene][1];
-    const ended = roadEnding(scene);
+    const ended = isEnding(scene);
     world.inert = ended;
     $('#info').hidden = ended;
     $('.caption').hidden = ended;
@@ -129,7 +129,7 @@
   function updateCamera(force = false, travellerMoved = false) {
     const area = outdoors() ? scene : 'inn';
     const reframe = area !== cameraRoom;
-    zoom = roadEnding(scene) ? 1 : 1.14;
+    zoom = isEnding(scene) ? 1 : 1.14;
     const width = viewWidth / zoom, height = viewHeight / zoom;
     // The traveller can turn and take a few steps before either edge of the camera follows.
     const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -262,7 +262,7 @@
       return beginPassage(lodgingPassages[object.routes[scene]]);
     }
     if (id === 'gallows' || id === 'raven' || id === 'hearth') player.view = 'back';
-    if (id === 'keeper') {
+    if (id === 'keeper' || id === 'redCap') {
       player.view = 'side';
       player.facing = 1;
     }
@@ -272,7 +272,7 @@
     if (doorwayFade) return;
     closePanel();
     doorwayFade = {destination, elapsed:0, crossed:false};
-    if (destination.scene === 'lost') InnAmbience.setRoom('lost', false);
+    if (deathEnding(destination.scene)) InnAmbience.setRoom(destination.scene, false);
     viewport.inert = true;
     fadeLayer.hidden = false;
     fadeLayer.style.opacity = '0';
@@ -331,7 +331,7 @@
   });
   canvas.addEventListener('pointerleave', () => { pointer = null; updateHover(); });
   canvas.addEventListener('click', event => {
-    if (doorwayFade || roadEnding(scene)) return;
+    if (doorwayFade || isEnding(scene)) return;
     stopKeyboard();
     $('#info').open = false;
     const p = worldPoint(position(event));
@@ -353,7 +353,7 @@
   canvas.addEventListener('keydown', event => {
     if (!Object.hasOwn(directions, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
-    if (doorwayFade || roadEnding(scene) || event.repeat || arrows.has(event.key)) return;
+    if (doorwayFade || isEnding(scene) || event.repeat || arrows.has(event.key)) return;
     closePanel();
     arrows.add(event.key);
     // Give a tap shorter than one animation frame a small, immediate destination.
@@ -553,10 +553,19 @@
         const [key, entries] = history;
         histories.set(key, entries.filter(e => e && (e.action ? Object.hasOwn(copy.actions, e.action) : Object.hasOwn(lodgingDialogue, e.line))));
       }
+      // A visit saved before the guest was introduced may already include the welcome.
+      if (!flags.has('metGuest') && (flags.has('supper') || flags.has('bedTalk') || flags.has('bedReady') ||
+          histories.get('evening/keeper')?.some(entry => entry.line === 'offer'))) {
+        flags.add('metGuest');
+        refresh();
+      }
       const [id, savedLine, actions] = Array.isArray(resume.panel) ? resume.panel : [];
+      // Earlier versions opened directly on the guest's question.
+      if (id === 'redCap' && ['guestGreeting','nameOnTongue'].includes(savedLine)) flags.add('greetedGuest');
       // Older sessions could be open on the former strength question.
-      const line = id === 'traveller' && Object.hasOwn(copy.condition, savedLine)
+      let line = id === 'traveller' && Object.hasOwn(copy.condition, savedLine)
         ? historyFor(id).at(-1)?.line ?? lodgingEncounter(scene, id, flags) : savedLine;
+      if (id === 'redCap' && savedLine === 'nameOnTongue') line = 'guestGreeting';
       if (subjects().includes(id) && Object.hasOwn(lodgingDialogue, line)) {
         const remaining = Array.isArray(actions) ? Object.entries(lodgingDialogue[lodgingEncounter(scene, id, flags)][1]).filter(([key]) => actions.includes(key)) : undefined;
         openPanel(id, line, remaining);

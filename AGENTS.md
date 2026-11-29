@@ -6,6 +6,7 @@ The traveller finds shelter at the Gallows Inn. The letter in the dream is addre
 
 - Draw on the atmosphere of Otfried Preußler’s *Krabat*. Ground the traveller’s unease in ordinary work, hunger, winter light and unfamiliar customs. Let the uncanny emerge through his own experiences and dreams, with original characters, dialogue and plot.
 - English is the game's primary language. Write and edit the story in `locales/en.js` first, then update the Danish translation in `locales/da.js`.
+- Use Danish by default in all sessions when discussing the story with the user, including story proposals, scene descriptions and dialogue drafts.
 - In each locale, `lines` holds dialogue and narration, `actions` holds the player's choices, and `places` holds scene names and descriptions. Keep the IDs stable when editing wording so `story.js` can use the same scenes and choices in both languages.
 - Use the `player` speaker in `lodgingDialogue` for the traveller’s inner thoughts. Thoughts appear in white italics, player choices in gold, and scene descriptions in the narrator’s regular type throughout the game.
 - Keep literary source notes in code comments. The black title screen offers both languages. Credits are planned for later.

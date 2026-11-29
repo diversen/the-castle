@@ -74,13 +74,25 @@
   <path d="m178 196 68-4 8 5-76 7-7-3z" fill="#8e9280"/>
   <path d="m125 69 7 14 1 36 5 7 1-11-3-25-1-16zm18-2 1 19 8 11-4-14 1-18z" fill="#687462"/>
   <path d="m122 68 31-4m-16 2 5 41" fill="none" stroke="#303e3e" stroke-width="2"/>
-  <!-- Crockery shelf and trestle table. -->
+  <!-- Pewter, jugs and a row of pegs behind the serving counter. -->
+  <g transform="translate(55 -4)">
   <path d="m281 90 94-2 3 5-96 3z" fill="#273237"/>
   <path d="m281 90 93-2-2 2-90 3z" fill="#a1967b"/>
   <path d="m290 95 12-1-11 10zm69-2 10-.5-9 9z" fill="#37413e"/>
   <use href="#cup" x="291" y="80"/><use href="#cup" x="305" y="80"/>
   <path d="m322 89 2-6 2-2-1-7 5-.5-1 7 3 3 1 5z" fill="#344641" stroke="#8b9381"/>
   <use href="#cup" x="346" y="79"/>
+  <path d="m317 81 2-3 4 1 2 5-1 4-7 .2-1-3z" fill="#ab8764"/>
+  <path d="m331 97 13-.5m-11 0v5m8-5v3" fill="none" stroke="#362f29" stroke-width="2"/>
+  </g>
+
+  <!-- A small table by the ladder gives the sleeper a place to read. -->
+  <g fill="#514b3f" stroke="#363b36" stroke-width="1">
+    <path d="m487 154 3-.4 1 47-3 .5zm15-1 3-.4 1 46-3 .5z"/>
+    <path d="m488 155 16-2v7l-16 2zm-8 27 10-6 14-1-9 8-15 1z"/>
+    <path d="m481 184 3-1-1 20-3 .5zm12-2 3-1 1 20-3 .5z"/>
+  </g>
+  <g transform="translate(241 0) scale(.64 1)">
   <path d="m310 164 8-1-2 43-7 1zm85 0 7-1 4 41-7 1z" fill="#263134"/>
   <path d="m315 181 86-2-1 5-86 2z" fill="#404945"/>
   <path d="m300 161 9-5 95-1 9 4-1 8-111 3z" fill="#343b39"/>
@@ -88,6 +100,8 @@
   <path d="m302 163 109-3m-102 6 28-.8m27-2 21-.7" stroke="#7a7665" fill="none"/>
   <use href="#cup" x="371" y="149"/>
   <path d="m350 157 14-1-1 2-12 1z" fill="#c1b297"/>
+
+  </g>
 
   <!-- Narrow loft opening; the two uneven rails are cut from different timbers. -->
   <path d="m549 14 58-2-6 24-52 3z" fill="#19262b"/>
