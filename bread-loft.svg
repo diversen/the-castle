@@ -36,7 +36,7 @@
   <path d="m52 203 29-24 71-3-5 7-60 2-20 19z" fill="#8e795b"/>
   <path d="m62 201 24-23 5-1-22 26zm36 1 22-26 5-1-21 27z" fill="#b3a180"/>
   <path d="m76 189 35-1-3 4-36 1z" fill="#8e7e64"/>
-  <!-- The bread shelf and its folded linen. The loaf is drawn in room.js. -->
+  <!-- Folded linen on the shelf. -->
   <path d="m377 164 132-2 7 4-5 6-133 2z" fill="#82745b" stroke="#303530" stroke-width="2"/>
   <path d="m381 171 15-1-15 15zm102-2 15-1-14 15z" fill="#574f40"/>
   <path d="m408 165 13-5 48-1 11 5-8 2-3 9-10-3-5 3-8-9-35 2z" fill="#9c9783"/>

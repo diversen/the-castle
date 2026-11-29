@@ -49,4 +49,10 @@ test('all checkpoint interactions, story branches and transitions have English t
       assert.ok(route ? passages[route] : dialogue[encounter(scene,target,flags)],target);
     }
   }
+  const [room,,loftFlags] = starts.loft;
+  assert.equal(room,'morning');
+  const flags = new Set(loftFlags);
+  assert.equal(encounter(room,'ladder',flags),'privateLoft');
+  const keeper = encounter(room,'keeper',flags);
+  assert.ok(context.encounterChoices(room,'keeper',keeper,flags).askKeeperPin);
 });

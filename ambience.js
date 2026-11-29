@@ -1,9 +1,9 @@
 // Mix the indoor and outdoor ambience locally.
 globalThis.InnAmbience = (() => {
-  let context, windFilter, windLevel, paperLevel;
+  let context, windFilter, windLevel;
   let room = 'dusk';
-  let rustling = false;
-  let raven, hearth, winterWind;
+  let raven, hearth, winterWind, ferryWater, pigs;
+  let soundEnabled = false;
   let windFade, windTarget;
   let footstepBuffer;
   const footstepVolume = 0.5;
@@ -49,17 +49,24 @@ globalThis.InnAmbience = (() => {
     winterWind = new Audio('audio/winter-wind.ogg');
     winterWind.loop = true;
     winterWind.volume = 0;
-    winterWind.onplaying = winterWind.onerror = () => setRoom(room, rustling);
+    winterWind.onplaying = winterWind.onerror = () => setRoom(room);
+    // Gentle river waves, recorded by TRP (CC0), levelled and crossfaded for looping.
+    // https://freesound.org/people/TRP/sounds/577323/
+    ferryWater = new Audio('audio/ferry-water.ogg');
+    ferryWater.loop = true;
+    ferryWater.volume = .38;
+    // Two pigs grunting and sniffing, recorded by bruno.auzet (CC0).
+    // https://freesound.org/people/bruno.auzet/sounds/692838/
+    pigs = new Audio('audio/pigsty.ogg');
+    pigs.loop = true;
+    pigs.volume = .42;
     const rate = context.sampleRate;
     windFilter = context.createBiquadFilter();
     windFilter.type = 'lowpass';
     windFilter.Q.value = 0.5;
     windLevel = context.createGain();
-    paperLevel = context.createGain();
-    for (const level of [windLevel, paperLevel]) {
-      level.gain.value = 0;
-      level.connect(context.destination);
-    }
+    windLevel.gain.value = 0;
+    windLevel.connect(context.destination);
     windFilter.connect(windLevel);
 
     const wind = new Float32Array(rate * 6);
@@ -68,19 +75,7 @@ globalThis.InnAmbience = (() => {
       wind[i] = (Math.random() * 2 - 1) * swell;
     }
     loop(wind, windFilter);
-    // Two dry strokes with a pause between them, as if someone were creasing a page.
-    const paper = new Float32Array(rate * 6);
-    for (const [start, length] of [[0.3, 0.48], [1.45, 0.32]]) {
-      let previous = 0;
-      const count = Math.floor(length * rate);
-      for (let i = 0; i < count; i++) {
-        const noise = Math.random() - 0.5;
-        paper[Math.floor(start * rate) + i] = (noise - previous) * Math.sin(Math.PI * i / count) ** 2;
-        previous = noise;
-      }
-    }
-    loop(paper, paperLevel);
-    setRoom(room, rustling);
+    setRoom(room);
   }
 
   function fadeRecordedWind(target) {
@@ -97,10 +92,9 @@ globalThis.InnAmbience = (() => {
     windFade = requestAnimationFrame(fade);
   }
 
-  function setRoom(next, hearPaper) {
+  function setRoom(next) {
     if (next !== room) raven?.pause();
     room = next;
-    rustling = hearPaper;
     if (!context) return;
     const outdoors = outdoorScene(room);
     const silent = deathEnding(room);
@@ -111,18 +105,31 @@ globalThis.InnAmbience = (() => {
     // Retain the muffled indoor wind and cover browsers that cannot play the recording.
     const windVolume = silent ? 0 : outdoors ? (recorded ? 0 : .12) : .014;
     windLevel.gain.setTargetAtTime(windVolume, now, silent ? 0.35 : 0.18);
-    hearth.muted = outdoors || silent || room === 'pigsty';
+    hearth.muted = outdoors || silent || room === 'pigsty' || room === 'pigstyDay' || room === 'loftDay';
     hearth.volume = room === 'dream' || room === 'loft' ? .12 : .55;
-    paperLevel.gain.setTargetAtTime(rustling ? .045 : 0, now, 0.12);
+    syncRoomSounds();
+  }
+
+  function syncLoop(track, inRoom) {
+    if (soundEnabled && inRoom) {
+      if (track.paused) track.play().catch(() => {});
+    } else if (!track.paused) track.pause();
+  }
+
+  function syncRoomSounds() {
+    syncLoop(ferryWater, room === 'landing');
+    syncLoop(pigs, room === 'pigsty' || room === 'pigstyDay');
   }
 
   async function play(enabled) {
     if (enabled && !context) build();
     if (!context) return;
+    soundEnabled = enabled;
+    syncRoomSounds();
     if (enabled) {
       // Use a media element so the recording also plays when index.html opens from disk.
       hearth.play().catch(() => {});
-      winterWind.play().catch(() => setRoom(room, rustling));
+      winterWind.play().catch(() => setRoom(room));
       await context.resume();
     } else {
       raven.pause();
@@ -147,5 +154,23 @@ globalThis.InnAmbience = (() => {
     source.start();
   }
 
-  return { play, setRoom, callRaven, playFootstep };
+  function ringBell() {
+    if (context?.state !== 'running') return;
+    const now = context.currentTime;
+    for (const [frequency, volume, seconds] of [[984,.12,1.5],[2465,.035,.8],[4010,.012,.35]]) {
+      const tone = context.createOscillator();
+      const level = context.createGain();
+      tone.frequency.value = frequency;
+      level.gain.setValueAtTime(.0001, now);
+      level.gain.exponentialRampToValueAtTime(volume, now + .008);
+      level.gain.exponentialRampToValueAtTime(.0001, now + seconds);
+      tone.connect(level);
+      level.connect(context.destination);
+      tone.onended = () => { tone.disconnect(); level.disconnect(); };
+      tone.start(now);
+      tone.stop(now + seconds);
+    }
+  }
+
+  return { play, setRoom, callRaven, playFootstep, ringBell };
 })();

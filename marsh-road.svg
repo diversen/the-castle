@@ -2,14 +2,32 @@
   <defs>
     <pattern id="marks" width="93" height="28" patternUnits="userSpaceOnUse"><path d="m4 8 21-3m8 15 16-2m13-9 25-4" stroke="#a2afa5" fill="none" stroke-width=".9"/></pattern>
     <g id="reed" fill="none" stroke="#68756c" stroke-width="1.6"><path d="m0 0-4-17-7-13m11 30 2-17 6-20M1-4l6-10 8-6"/><path d="m8-36 4-6m-22 13-4-5" stroke-width="3"/></g>
+    <path id="boot" d="m-5 2 3-4 5-1 2 1-2 4-5 2zm-2 3 3-1 2 2-4 2z" fill="#899a91"/>
     <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
   </defs>
   <path d="m0 124 77-12 94 7 72-9 69 2 58-10 129-3 71-12 70 3v200H0z" fill="#bac4b7"/>
   <path d="m0 164 93-17 119-5 110-18 120-11-95 18-123 21-131 3zm302 16 81-21 128-14 129-22v9l-142 25-96 7z" fill="#9caca3"/>
+  <!-- Open water and the prow are glimpsed through the reeds at the fork. -->
+  <path d="m296 167 44-14 38-4 40-9 49-4-71 16-52 6z" fill="#798e89"/>
+  <path d="m348 155 21-8 24-3-6 7-23 4z" fill="#47554e"/>
+  <path d="m360 151 28-6-5 3-20 5z" fill="#ad9e7e"/>
   <g><use href="#reed" x="61" y="176"/><use href="#reed" transform="translate(80 171) scale(.72)"/><use href="#reed" x="355" y="170"/><use href="#reed" transform="translate(368 170) scale(.57)"/><use href="#reed" x="501" y="162"/></g>
   <path d="M0 215 112 192l109-4 104-14 113 2 98-16 104-11v141H0z" fill="#d2d5c3"/>
   <path d="m0 252 109-20 144-13 110-3 116-14 161-8-132 13-140 16-117 1-132 15zm161 15 118-20 151-11 124-3-115 9-152 11z" fill="#b1beb4"/>
   <path d="M0 211 640 158v132H0z" fill="url(#marks)"/>
+  <path d="M253 229q31-17 63-31t53-32l-13 3q-20 15-49 25t-69 35z" fill="#bec9bd"/>
+  <g>
+    <use href="#boot" transform="translate(264 220) scale(1.2)"/>
+    <use href="#boot" transform="translate(280 217)"/>
+    <use href="#boot" transform="translate(291 207)"/>
+    <use href="#boot" transform="translate(306 204) scale(.9)"/>
+    <use href="#boot" transform="translate(316 196) scale(.85)"/>
+    <use href="#boot" transform="translate(329 191) scale(.75)"/>
+    <use href="#boot" transform="translate(337 183) scale(.65)"/>
+    <use href="#boot" transform="translate(347 180) scale(.56)"/>
+    <use href="#boot" transform="translate(354 173) scale(.48)"/>
+    <use href="#boot" transform="translate(361 170) scale(.40)"/>
+  </g>
   <!-- Turf-roofed shelter for the reed cutters, open on the leeward side. -->
   <path d="m139 194 5-47 40-30 68 13-7 64-40 6z" fill="#44514c"/>
   <path d="m148 148 45-15-2 58-43 2z" fill="#283536"/>

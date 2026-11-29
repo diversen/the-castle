@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+  <defs>
+    <pattern id="ice" patternUnits="userSpaceOnUse" width="81" height="17"><path d="m2 5 18-1m12 9 24-2m10-8 12-1" fill="none" stroke="#c0c9ba" stroke-width="1"/></pattern>
+    <pattern id="snow" patternUnits="userSpaceOnUse" width="62" height="23"><path d="m3 15 14-3m14 9 22-4m-11-13 11-2" fill="none" stroke="#abb7ab" stroke-width=".8"/></pattern>
+    <pattern id="cuts" patternUnits="userSpaceOnUse" width="12" height="8"><path d="m-2 8 13-7m-2 9 8-5" stroke="#384a48" fill="none" stroke-width=".8"/></pattern>
+  </defs>
+  <!-- The open channel curves round a low bank on the far side. -->
+  <path d="M0 121q138-18 241-12t235-13l164 4v190H0z" fill="#bac6b7"/>
+  <path d="m0 145 131-18 118 1 149-14 184-5 58-7v28l-183 42L0 216z" fill="#667e7e"/>
+  <path d="m0 150 129-18 118 1 149-14 184-5 60-7v23l-183 42L0 216z" fill="url(#ice)"/>
+  <path d="m0 151 125-16 52 1-71 8-67 11zm270-17 99-13 73-3-54 6-71 9z" fill="#c0cdc0"/>
+  <!-- The near shore, wheel ruts and piles all move with the camera. -->
+  <path d="m0 205 89-17 64 2 90-18 85-5 99-23 115-12 98-24v182H0z" fill="#8e9f96"/>
+  <path d="m0 215 80-19 75 1 82-17 95-5 96-24 116-12 96-25v176H0z" fill="#d4d8c8"/>
+  <path d="m0 215 80-19 75 1 82-17 95-5 96-24 116-12 96-25v176H0z" fill="url(#snow)"/>
+  <path d="m640 269-135-21-99-22-75-11 78 8 105 21 126 18zm0-21-133-18-81-18-97-9 99 6 81 17 131 17z" fill="#a5b2a8"/>
+  <path d="m126 156 8-2 3 39-7 3zm114-18 7-2 2 44-8 2z" fill="#56635c"/>
+  <path d="m125 155 10-2v3l-9 2zm114-18 10-2v3l-10 2z" fill="#dde0cf"/>
+  <path d="m89 176 80-10 69-9 41-13-11 18-39 10-115 15z" fill="#534f42" stroke="#364643" stroke-width="2"/>
+  <path d="m90 175 26 2 118-15 43-17-39 11-74 8z" fill="#a59879"/>
+  <path d="m110 177 132-18 26-10-33 14-118 17z" fill="#414741"/>
+  <path d="m119 182 96-13m-74 12 106-17" stroke="#928c74" fill="none"/>
+  <!-- Two stout planks make a landing above the shelf of ice. -->
+  <path d="m183 171 18-5 158 28-13 11-160-29z" fill="#5e5848" stroke="#424b43" stroke-width="2"/>
+  <path d="m183 169 17-5 158 28-13 7z" fill="#aa9d7c"/>
+  <path d="m193 168 156 28m-70-16 28 5" fill="none" stroke="#706b56"/>
+  <path d="m281 178 8-1 2 17-8 2zm56 11 8 1-1 18-8 2z" fill="#505a50"/>
+  <g stroke="#686e58" stroke-width="2" fill="none"><path d="m42 205-4-30m5 27 6-17m-17 22-5-20m416-32-1-27m3 26 6-18m137-7-3-21m6 20 4-15"/></g>
+  <path d="m37 183-2-11m406-36-1-9m146-14-2-7" fill="none" stroke="#6e614d" stroke-width="3"/>
+</svg>

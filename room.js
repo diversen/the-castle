@@ -4,7 +4,6 @@ const walkingStepLength = 32;
 function drawLodgingScene(ctx, scene, flags, player, time) {
   const flamePhase = time * .005;
   const lightInHand = carryingCandle(scene, flags);
-  const loafInHand = (scene === 'loft' || scene === 'evening') && flags.has('bread') && !flags.has('loafHanded') && !flags.has('served') && !flags.has('bedTalk');
   function rect(x, y, w, h, color) {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, w, h);
@@ -172,9 +171,6 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     shape([[-11,0],[-10,-5],[-6,-9],[2,-10],[9,-7],[12,-2],[10,2],[-5,3]],'#976e47');
     shape([[-8,-5],[-4,-8],[4,-8],[8,-5],[2,-6],[-1,-4],[-4,-5]],'#c4a67c');
     shape([[-11,0],[0,1],[11,-2],[10,2],[-5,3]],'#634e3b');
-    if (loafInHand && flags.has('crust')) {
-      shape([[5,-7],[9,-6],[11,-2],[9,1],[5,2],[6,0],[4,-2],[6,-3]],'#c3ac85');
-    }
     ctx.restore();
   }
   function swine(x, y, scale, facing, pale, fed) {
@@ -273,7 +269,6 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
         const cuff = -33 - Math.round(side*stride*4);
         rect(side*12-3,-50,6,cuff+50,'#59605c');
         if (lightInHand && side === (front ? 1 : -1)) candle(side*14,cuff+4);
-        if (loafInHand && side === (front ? -1 : 1)) loaf(side*12,cuff+1);
         rect(side*12-2,cuff,5,5,'#bb997a');
       }
       shape([[-8,-71],[-3,-77],[6,-74],[8,-65],[5,-59],[1,-55],[-5,-58],[-8,-64]],
@@ -324,7 +319,6 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     shape([[1,-53],[6,-53],[8-elbow,-43],[10-arm,-35],[6-arm,-33],[2-elbow,-42]],'#394446');
     if (onRoad) walkingStick(9-arm,-32,12-arm);
     rect(6-arm,-35,5,5,'#a78a70');
-    if (loafInHand) loaf(9-arm,-32);
     const hem = Math.round(sway * 2);
     shape([[-8,-55],[5,-57],[10,-51],[10,-38],[14,-23],[0,-22],[-3,-25],[-7,-23],[-9,-25],[-13,-21],[-15+hem,-23],[-11,-42]],'#424a49');
     shape([[-8,-54],[-3,-56],[-4,-39],[-10+hem,-25],[-15+hem,-23]],'#303b3c');
@@ -358,21 +352,6 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     ctx.restore();
   }
 
-  function drawLetter(x, y, opened = false) {
-    ctx.save();
-    ctx.translate(x, y);
-    shape([[-9,-3],[7,-6],[10,2],[-7,5]],'#66655d');
-    shape([[-10,-4],[7,-7],[9,1],[-8,4]],'#e2ddbe');
-    shape([[-10,-4],[7,-7],[0,-1]],'#b2ac95');
-    if (opened) {
-      shape([[-10,-4],[7,-7],[5,-14],[-12,-11]],'#d4ceb3');
-      rect(-7,-9,8,1,'#706d60'); rect(-5,-7,6,1,'#706d60');
-    } else {
-      shape([[-2,-2],[1,-3],[3,-1],[2,1],[-1,1]],'#9c4e3b');
-    }
-    ctx.restore();
-  }
-
   ctx.clearRect(0,0,640,290);
   if (scene === 'cold') {
     const fallen = flags.has('triedToStand');
@@ -402,13 +381,17 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     ctx.restore();
     return;
   }
+  if (scene === 'ferried') {
+    drawPlayer();
+    return;
+  }
   if (isEnding(scene)) return;
-  if (scene === 'pigsty') {
-    const fed = flags.has('pigsFed');
+  if (scene === 'pigsty' || scene === 'pigstyDay') {
+    const fed = scene === 'pigstyDay' || flags.has('pigsFed');
     swine(358,188,.93,1,true,fed);
     swine(501,184,.81,-1,false,fed);
     shape([[387,178],[473,174],[487,179],[389,185],[377,182]],'#a09473');
-    shape([[388,179],[472,176],[479,179],[391,182],[383,182]],fed ? '#baa076' : '#514b3b');
+    shape([[388,179],[472,176],[479,179],[391,182],[383,182]],fed && scene !== 'pigstyDay' ? '#baa076' : '#514b3b');
     shape([[377,182],[389,185],[487,179],[482,191],[391,198],[381,194]],'#70624d');
     shape([[389,185],[392,197],[396,197],[394,185]],'#554e3e');
     shape([[402,189],[447,185],[464,185],[419,190]],'#938467');
@@ -418,15 +401,31 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     if (!fed && flags.has('hasPail')) feedPail(player.x+12*player.facing,player.y-14,true);
     return;
   }
-  if (scene === 'loft') {
-    if (!flags.has('bread')) {
-      loaf(442,165);
-      shape([[430,160],[438,155],[448,156],[444,162],[439,164],[436,170],[425,169]],'#ada58e');
+  if (scene === 'loft' || scene === 'loftDay') {
+    if (scene === 'loftDay' && !flags.has('brooch') && !flags.has('returnedBrooch')) {
+      shape([[466,204],[482,201],[487,201],[477,204]],'#9aa8a0');
+      shape([[479,201],[476,199],[470,200],[476,198],[481,200]],'#89999f');
     }
     drawPlayer();
     return;
   }
   if (outdoorScene(scene)) {
+    if (scene === 'landing') {
+      ctx.save();
+      ctx.translate(318,206);
+      shadow(12,0,17);
+      // His coat rests on the plank, with the mitten spread over his raised knee.
+      shape([[-9,-25],[0,-26],[11,-21],[10,-5],[15,-3],[15,0],[5,0],[4,-16],[-8,-19]],'#424b48');
+      shape([[-4,-26],[3,-28],[20,-27],[24,-23],[20,-7],[26,-5],[27,-2],[15,-2],[15,-19],[2,-17],[-7,-20]],'#38423f');
+      shape([[-10,-58],[4,-60],[10,-51],[8,-36],[13,-20],[-14,-18],[-9,-39]],'#616c62');
+      shape([[-7,-54],[-4,-51],[-10,-23],[-13,-20]],'#8d9281');
+      shape([[-2,-72],[7,-72],[7,-66],[10,-63],[7,-62],[6,-57],[0,-56],[-4,-62]],'#b9a389');
+      shape([[-8,-70],[-5,-77],[4,-79],[8,-74],[8,-71],[13,-70],[11,-68],[-8,-67]],'#50544b');
+      shape([[10,-26],[10,-32],[13,-32],[14,-30],[15,-35],[19,-36],[22,-32],[21,-26],[17,-24]],'#986d57');
+      shape([[-5,-51],[1,-50],[4,-40],[14,-34],[12,-31],[-1,-35],[-4,-40]],'#7d8676');
+      rect(12,-35,5,4,'#b9a389');
+      ctx.restore();
+    }
     if (onMarsh(scene)) {
       // The toe points away from the inn, with the heel a little deeper in the snow.
       for (let i=0; i<11; i++) {
@@ -469,8 +468,29 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     rect(217 + 4*Math.sin(rise*5), 162 - 20*rise, 1.6, 2.4, dreaming ? '#d6ece7' : '#ffd391');
     ctx.restore();
   }
+  if (morning) {
+    // The bank of ash lies on the front lip of the stone, clear of the new fire.
+    shape([[184,185],[190,182],[196,183],[201,180],[206,182],[213,185],[205,188],[188,188]],'#aaa998');
+    if (flags.has('bell')) {
+      shape([[201,183],[198,186],[189,188],[196,185]],'#7f8074');
+    } else {
+      rect(196,178,2,6,'#ac915c');
+      rect(198,177,4,2,'#d8bd80');
+      rect(201,179,2,4,'#ac915c');
+    }
+  }
 
-  if (dreaming && !flags.has('letter')) drawLetter(215,174);
+  if (dreaming) {
+    shape([[211,168],[213,164],[218,164],[219,170],[223,176],[207,176]],'#bfab78');
+    rect(212,158,2,7,'#dbca92');
+    rect(214,157,4,2,'#dbca92');
+    rect(217,159,2,6,'#ab9568');
+    rect(213,177,4,2,'#a08b67');
+  }
+  if (dreaming || morning) {
+    // The hooked poker rests against the jamb.
+    shape([[236,179],[237,179],[240,150],[243,149],[242,147],[238,148]],'#858a83');
+  }
   if (scene === 'evening') {
     shape([[191,167],[203,166],[207,169],[205,175],[201,178],[195,178],[191,174]],'#333c39');
     shape([[191,167],[195,165],[202,165],[206,167],[203,169],[195,169]],'#9c8665');
@@ -498,11 +518,13 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     }
     if (scene === 'evening' && flags.has('served')) {
       shape([[448,156],[468,155],[465,161],[460,163],[452,162]],'#745744');
-      shape([[448,156],[452,153],[463,152],[469,155],[462,158],[452,158]],flags.has('ate') ? '#544b3f' : '#bc9359');
-      if (!flags.has('ate')) loaf(479,155);
+      shape([[448,156],[452,153],[463,152],[469,155],[462,158],[452,158]],'#544b3f');
+      if (!flags.has('ate')) {
+        shape([[452,156],[459,154],[465,155],[461,157],[454,157]],'#aa915e');
+        shape([[464,157],[467,149],[470,148],[471,150],[467,158]],'#a2865e');
+      }
     }
     if (morning && !flags.has('breakfast')) loaf(450,156);
   }
   drawPlayer();
-  if (dreaming && flags.has('letter')) drawLetter(player.x+8*player.facing,player.y-32,flags.has('readLetter'));
 }

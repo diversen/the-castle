@@ -30,7 +30,11 @@ button { font:inherit; color:inherit; text-align:left; cursor:pointer; backgroun
 #choices button span { display:inline-block; font:600 13px var(--label); margin-right:12px; color:var(--muted); }
 button:hover { background:var(--washed-ink); }
 button:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
-footer { justify-content:end; }
+footer { justify-content:end; flex-wrap:wrap; gap:6px 14px; }
+#things { display:inline-flex; align-items:center; gap:7px; padding:8px 10px; min-height:44px; color:var(--gold); font:600 16px var(--book); }
+#things[aria-expanded="true"] { background:var(--ink); }
+#item-list { margin:0 0 10px; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px; list-style:none; color:var(--gold); }
+
 footer select { margin-right:auto; max-width:49%; padding:6px; color:var(--muted); background:#202625; border:1px solid var(--line); font:inherit; }
 footer button { padding:12px 4px; color:var(--muted); }
 [hidden] { display:none !important; }
@@ -77,8 +81,8 @@ footer { text-transform:none; letter-spacing:normal; }
 #sky { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; background:linear-gradient(165deg,#667b80,#bfc5b8 75%,#d5d3bf); }
 #sky :is(#yard-skyline, #marsh-skyline, #distant-inn) { display:none; }
 #sky:is([data-scene="dusk"], [data-scene="yard"]) #yard-skyline,
-#sky:is([data-scene="marshDusk"], [data-scene="marsh"], [data-scene="across"]) #marsh-skyline,
-#sky[data-scene="marshDusk"] #distant-inn { display:inline; }
+#sky:is([data-scene="marshDusk"], [data-scene="marsh"], [data-scene="across"], [data-scene="landing"], [data-scene="ferried"]) #marsh-skyline,
+#sky:is([data-scene="marshDusk"], [data-scene="ferried"]) #distant-inn { display:inline; }
 #sky[data-scene="yard"] { background:linear-gradient(#8a9290,#dbd9bb); }
 #sky[data-scene="dusk"] { background:linear-gradient(#465258,#d2ac82 55%,#c0b9a4); }
 #room:is([data-scene="dusk"], [data-scene="yard"]) { background:url("gallows-yard.svg") center / 100% 100% no-repeat; }
@@ -87,6 +91,8 @@ footer { text-transform:none; letter-spacing:normal; }
   background:url("marsh-road.svg") center / 100% 100% no-repeat;
 }
 #sky[data-scene="marshDusk"], #room[data-scene="marshDusk"] { filter:sepia(.18) brightness(.72); }
+#room:is([data-scene="landing"], [data-scene="ferried"]) { background:url("ferry-landing.svg") center / 100% 100% no-repeat; }
+#room[data-scene="ferried"] { transform:scaleX(-1); }
 #room[data-scene="cold"] { background:#9aa6a0 url("marsh-road.svg") right bottom / 200% auto no-repeat; filter:brightness(.76); }
 #ending {
   position:absolute; inset:0; display:grid; align-content:end; justify-items:start;
@@ -97,7 +103,7 @@ footer { text-transform:none; letter-spacing:normal; }
 #ending[data-scene="cold"] { overflow:auto; align-content:safe end; background:linear-gradient(80deg,#182023f5 10%,#182023cf 49%,transparent 78%); }
 #ending[data-scene="cold"] p { max-width:min(47%,36ch); }
 #ending-action { margin-top:.5em; min-height:44px; padding:4px 0; border-top:1px solid var(--line); }
-#ending:is([data-scene="lost"], [data-scene="innDeath"]) { overflow:auto; align-content:center; justify-items:center; text-align:center; background:#000; }
+#ending[data-scene="lost"] { overflow:auto; align-content:center; justify-items:center; text-align:center; background:#000; }
 @media(max-width:680px) {
   #ending[data-scene="cold"] { padding:10px; }
   #ending[data-scene="cold"] p { max-width:69%; font-size:15px; }
@@ -117,8 +123,8 @@ footer { text-transform:none; letter-spacing:normal; }
 #room[data-inn-light="day"] {
   --inn-light: radial-gradient(ellipse at 15% 34%, #c4c8b6, #9fa99b 44%, #6b7977);
 }
-#room[data-scene="pigsty"] { background:#49463d url("pigsty.svg") center / 100% 100% no-repeat; }
-#room[data-scene="loft"] {
+#room:is([data-scene="pigsty"], [data-scene="pigstyDay"]) { background:#49463d url("pigsty.svg") center / 100% 100% no-repeat; }
+#room:is([data-scene="loft"], [data-scene="loftDay"]) {
   background: url("bread-loft.svg") center / 100% 100% no-repeat, #373936;
 }
 #room[data-carried-light="true"][data-inn-light="night"] {
@@ -154,7 +160,7 @@ footer { text-transform:none; letter-spacing:normal; }
   mask-image: radial-gradient(ellipse 34% 66% at 33.6% 59%, transparent 25%, black),
     radial-gradient(ellipse 17% 32% at var(--hand-x) var(--hand-y), transparent 20%, black);
 }
-#world:has(#room[data-scene="loft"])::after {
+#world:has(#room:is([data-scene="loft"], [data-scene="loftDay"]))::after {
   content: "";
   position: absolute;
   inset: 0;

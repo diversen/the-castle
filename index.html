@@ -56,11 +56,16 @@
       <section class="dialogue" hidden aria-labelledby="subject">
         <div class="subject-head"><h2 id="subject"></h2><button id="close-scene">×</button></div>
         <p id="body-thought" class="thought" hidden></p>
-        <div class="reading"><div id="transcript" role="log"></div><div id="choices" role="group"></div></div>
+        <div class="reading"><ul id="item-list" hidden></ul><div id="transcript" role="log"></div><div id="choices" role="group"></div></div>
       </section>
       <div id="scene-fade" aria-hidden="true" hidden></div>
     </section>
-    <footer><select id="test-scene"></select><button id="sound" aria-pressed="false" hidden></button><button id="restart"></button></footer>
+    <footer>
+      <button id="things" aria-controls="item-list" aria-expanded="false">
+        <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+          <path d="m7 2 4 1 4-1-2 5c1 3 6 6 6 11 0 3-4 4-8 4s-8-1-8-4c0-5 5-8 6-11z M7 7h8m-2 1 4 3m-8 3-2 4"/>
+        </svg><span id="things-label"></span>
+      </button><select id="test-scene"></select><button id="sound" aria-pressed="false" hidden></button><button id="restart"></button></footer>
   </main>
 </body>
 </html>
