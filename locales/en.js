@@ -29,8 +29,8 @@ lodgingLocales.en = {
     pigstyDay:['The pigsty','Daylight falls in narrow stripes across the straw. A pig has pulled a tuft of it over one ear.'],
     pigsty:['The pigsty','Under the lean-to the straw is warm where the pigs have lain. A crack between the boards lets in a blade of winter light.'],
     loft:['The loft','A little warmth comes off the chimney. The wind lifts a shingle and lets it fall again.'],
-    dusk:['The Gallows Inn','The road followed a stream through the marsh. Snow lay in the wheel ruts. Down by the water the dry reeds scraped against one another whenever the wind stirred. At the foot of the hill one window still showed a little light.'],
-    evening:['The Gallows Inn','Alderwood burns slowly on the hearth. A clean sheet hangs over the edge of the little bed under the ladder. In this part of the kingdom it is the custom to make up one bed before dark, even on nights when nobody is expected.'],
+    dusk:['The Crooked Willow','The road followed a stream through the marsh. Snow lay in the wheel ruts. Down by the water the dry reeds scraped against one another whenever the wind stirred. At the foot of the hill one window still showed a little light.'],
+    evening:['The Crooked Willow','Alderwood burns slowly on the hearth. A clean sheet hangs over the edge of the little bed under the ladder. In this part of the kingdom it is the custom to make up one bed before dark, even on nights when nobody is expected.'],
     dream:['The inn in sleep','A patch of plaster has fallen away above the table. In the blue firelight every willow rod in the wall can be counted. The room smells of freshly cut willow, though those rods were woven in when the inn was built.'],
     morning:['The breakfast room','Daylight reaches the foot of the ladder. A little ash slips from a log, and the room smells of coffee. At the table the innkeeper rubs a spot on the rim of a cup with the corner of her apron.'],
     yard:['The gallows yard','The night’s frost has edged the reeds with white. A single trail of bootprints comes down the hill to the inn. The raven sits on the crossbeam with its breast to the wind. The inn sign creaks on its hook.']

@@ -1,6 +1,6 @@
 # Gallows Hill
 
-The traveller finds shelter at the Gallows Inn. In the dream, a small brass bell stands fast in the fire when the traveller tries to lift it with the poker. In the morning he can draw it out of the ash beside the burning fire with the same poker. The previous Kafka prototype is in Git at `deadd9f`.
+The traveller finds shelter at The Crooked Willow. In the dream, a small brass bell stands fast in the fire when the traveller tries to lift it with the poker. In the morning he can draw it out of the ash beside the burning fire with the same poker. The previous Kafka prototype is in Git at `deadd9f`.
 
 ## Story and interaction
 
