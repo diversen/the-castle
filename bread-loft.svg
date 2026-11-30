@@ -22,12 +22,15 @@
   <path d="M0 99 208 0h13L0 105zM404 0h15l221 94v5z" fill="url(#adze)"/>
   <path d="m0 114 217-104 183-4 240 100M3 75l143-68" fill="none" stroke="#877e67" stroke-width="1"/>
   <path d="m82 76 14-7-2 120-13 6zm470-7 14 6 2 109-14-3z" fill="#343932"/>
-  <!-- A chimney breast at the gable and a narrow ventilation slit. -->
+  <!-- A chimney breast at the gable and the open shutter above the gap. -->
   <path d="m282 0 52 0 5 187-62 3z" fill="#625b4e"/>
   <path d="m282 0 52 0 5 187-62 3z" fill="url(#brick)"/>
   <path d="m278 0 8 0-5 188-9 2z" fill="#373b35"/>
-  <path d="m473 70 15-1v38l-15 1z" fill="#212a2b"/>
-  <path d="m476 74 3-1v29l-3 1zm6-1h2v29h-2z" fill="#858e85"/>
+  <path d="m456 68 45-2v50l-45 2z" fill="#abb6a7" stroke="#383f39" stroke-width="4"/>
+  <path d="m458 107 18-12 24 8v11l-42 2z" fill="#76877e"/>
+  <path d="m458 110 18-15 21 7-21-3z" fill="#d0d3bd"/>
+  <path d="m503 66 18-5v51l-18 6z" fill="#656455" stroke="#363e36" stroke-width="2"/>
+  <path d="m507 70 9-3m-9 36 9-3m-9-2 9-26" stroke="#454d43" fill="none"/>
   <!-- Worn floorboards, an open hatch with a ladder, and light from downstairs. -->
   <path d="m0 191 640-8v107H0z" fill="#4d4b40"/>
   <path d="m0 191 640-8v107H0z" fill="url(#grain)"/>

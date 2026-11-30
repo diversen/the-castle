@@ -23,7 +23,9 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   }
   function drawInnkeeper(daylight) {
     ctx.save();
-    ctx.translate(417,185);
+    const atFire = keeperAtFire(scene, flags);
+    ctx.translate(atFire ? 242 : 417, atFire ? 191 : 185);
+    if (atFire) ctx.rotate(-.20);
     const linen = daylight ? '#b1b3a1' : '#ab9e83';
     const skin = daylight ? '#beaa92' : '#c4a486';
     shadow(0,0,15);
@@ -65,6 +67,13 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
            [7,-63],[4,-66],[3,-72],[-2,-75],[-6,-74]],linen);
     shape([[4,-76],[9,-74],[10,-70],[7,-65],[6,-68],[8,-71]],'#898777');
     shape([[7,-65],[11,-66],[14,-61],[10,-62],[12,-54],[9,-56],[7,-62]],linen);
+    if (atFire) {
+      // The back of her coif and the tied apron face the traveller.
+      shape([[-10,-72],[-6,-78],[3,-79],[10,-74],[9,-63],[5,-58],[-4,-60],[-9,-65]],linen);
+      shape([[-9,-54],[1,-57],[10,-53],[12,-39],[-12,-37]],'#515952');
+      shape([[-12,-38],[11,-40],[12,-37],[0,-35],[-3,-26],[-5,-34],[-12,-35]],linen);
+    }
+    if (flags.has('returnedBrooch')) rect(1,-36,3,1.5,'#dbc078');
     ctx.restore();
   }
   function drawCounter() {
@@ -402,9 +411,9 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     return;
   }
   if (scene === 'loft' || scene === 'loftDay') {
-    if (scene === 'loftDay' && !flags.has('brooch') && !flags.has('returnedBrooch')) {
-      shape([[466,204],[482,201],[487,201],[477,204]],'#9aa8a0');
-      shape([[479,201],[476,199],[470,200],[476,198],[481,200]],'#89999f');
+    if (scene === 'loftDay' && !flags.has('brooch') && !flags.has('returnedBrooch') && !flags.has('paidByRing')) {
+      shape([[466,204],[482,201],[487,201],[477,204]],'#cfaa5d');
+      shape([[479,201],[476,199],[470,200],[476,198],[481,200]],'#ecd48a');
     }
     drawPlayer();
     return;
@@ -474,18 +483,16 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     if (flags.has('bell')) {
       shape([[201,183],[198,186],[189,188],[196,185]],'#7f8074');
     } else {
-      rect(196,178,2,6,'#ac915c');
-      rect(198,177,4,2,'#d8bd80');
-      rect(201,179,2,4,'#ac915c');
+      shape([[193,184],[198,179],[204,178],[203,181],[198,184]],'#b9a16e');
+      rect(199,180,3,1,'#4f5045');
     }
   }
 
   if (dreaming) {
-    shape([[211,168],[213,164],[218,164],[219,170],[223,176],[207,176]],'#bfab78');
-    rect(212,158,2,7,'#dbca92');
-    rect(214,157,4,2,'#dbca92');
-    rect(217,159,2,6,'#ab9568');
-    rect(213,177,4,2,'#a08b67');
+    shape([[203,175],[222,164],[228,163],[225,168],[206,180],[202,179]],'#b59a60');
+    shape([[204,175],[222,165],[225,165],[206,176]],'#e0cf92');
+    rect(214,171,2,2,'#544f43');
+    rect(219,168,2,2,'#544f43');
   }
   if (dreaming || morning) {
     // The hooked poker rests against the jamb.
@@ -496,13 +503,15 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     shape([[191,167],[195,165],[202,165],[206,167],[203,169],[195,169]],'#9c8665');
   }
 
-  // A low cord bed with a straw pillow and a woven cover.
-  shape([[503,203],[513,186],[591,180],[614,193],[605,207],[510,214]],'#514d42');
-  shape([[506,201],[518,187],[591,183],[607,192],[599,199],[512,208]],'#c1b499');
-  shape([[526,189],[582,185],[602,191],[595,204],[534,209]],dreaming ? '#798e91' : '#717d72');
-  shape([[536,189],[540,188],[551,207],[547,208]],'#a8ae99');
-  shape([[511,207],[602,198],[611,192],[611,199],[604,204],[602,217],[598,218],[598,205],[515,214],[513,224],[508,225]],'#544f42');
-  shape([[515,194],[524,188],[536,188],[544,195],[534,199],[519,201]],'#d3c9ae');
+  // The same oak bench serves for sitting by day and sleeping under the ladder.
+  shape([[504,197],[586,186],[613,192],[523,205]],'#a08b6a');
+  shape([[504,197],[523,205],[613,192],[613,198],[525,212],[503,204]],'#625440');
+  shape([[508,204],[515,206],[513,222],[507,224]],'#514d42');
+  shape([[598,199],[605,197],[606,214],[600,216]],'#514d42');
+  if (hasBed(flags) || dreaming || morning) {
+    shape([[507,197],[586,187],[609,192],[526,205],[524,210],[515,205]],'#c8c2aa');
+    shape([[541,194],[580,189],[602,194],[558,202],[557,207],[543,203]],'#858973');
+  }
 
   if (!dreaming) drawInnkeeper(morning);
   drawCounter();
@@ -511,7 +520,7 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     if (!lightInHand) candle(388,154);
     if (scene === 'evening') {
       // A quiet sip every few seconds among otherwise settled silhouettes.
-      const sip = flags.has('accusedGuest') ? 0 : Math.max(0, Math.cos(time * .00067)) ** 4;
+      const sip = Math.max(0, Math.cos(time * .00067)) ** 4;
       drawDrinker(349,201,['#626b62','#444c47','#939686'],'grey',-.20);
       drawDrinker(305,205,['#70604f','#50493d','#9e8968'],'kerchief',-.48);
       drawDrinker(261,209,['#675953','#484746','#847268'],'cap',-.08 - .76*sip);

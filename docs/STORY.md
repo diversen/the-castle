@@ -8,19 +8,15 @@
 
 Det er blevet mørkt, mens du gik. Nu står du i et hjulspor med sne op over støvlerne. Månen hænger lavt over mosen. I dens lys kan du se isen langs åbredden og længere fremme en lille by ved foden af bakken. Du tæller fire tage. Måske fem. Ved det nærmeste hus står et træ med en skæv stamme. Der er lys i gavlvinduet.
 
-*Høsten slog fejl i år. Bonden havde knap nok mad til sin familie. Jeg skulle ellers have tærsket for ham hele vinteren. I morges sagde han, at han ikke havde råd til at beholde mig. Så måtte jeg gå.*
-
-*I morgen vil jeg tage færgen. På den anden side af åen går vejen til en by, der er noget større end den her. Måske mangler de en karl i en af staldene. Jeg vil hellere muge ud for min mad end gå fra dør til dør og bede om den.*
-
-*Ved lågen lagde bonden en hånd på min skulder. »Pilekroen er det første hus, når du kommer fra mosen. De siger, hun er god ved folk, hende der holder kroen. Prøv at banke på.« Jeg var kommet et par skridt hen ad vejen, da han råbte efter mig. »Og husk nu at tage huen af, når du kommer ind!«*
+*Sne og visne siv, så langt jeg kan se.*
 
 ## 2. scene · Ravnen i den gamle pil
 
 *Gården foran Pilekroen, samme aften.*
 
-Du er nået helt ind i lyset fra gavlvinduet. Du kan se sneen på dine støvler. Nu kan du se, at træet ved vejen er en gammel, kroget pil. De yderste kviste kan du se mod månen. En ravn kalder. Først da du har lyttet lidt, får du øje på den, lavt på en gren, helt inde ved stammen. Du kan blive stående og høre, om der kommer svar nede fra åen.
+Du er nået helt ind i lyset fra gavlvinduet. Du kan se sneen på dine støvler. Nu kan du se, at træet ved vejen er en gammel, kroget pil. De yderste kviste kan du se mod månen. En ravn kalder. Først da du har lyttet lidt, får du øje på den, lavt på en gren, helt inde ved stammen. Du kan blive stående og høre, om der kommer svar nede fra åen. Så kalder ravnen igen. Det er, som om den vil sige dig noget.
 
-*Nu spiser de nok hos bonden. I går sad jeg der også.*
+*Jeg kan høre en ske skrabe mod en skål. Bare der er mere i gryden.*
 
 Din ene strømpe har været våd siden middag. Ved krodøren kan du lugte aftensmaden helt ud gennem nøglehullet.
 
@@ -30,33 +26,25 @@ Din ene strømpe har været våd siden middag. Ved krodøren kan du lugte aftens
 
 *Krostuen, aften.*
 
-Manden i den røde hue sidder med støvlerne langt ude i gangen. Han ser op fra sit krus. »Godaften. Hvad bringer dig herud i den kulde?«
-
-- **»Godaften. Jeg skal med færgen i morgen. Tror du, jeg kan sove her?«** Manden trækker støvlerne til sig. »Spørg hende med øsen. Hun ved, hvor mange vi er i nat.«
-- **»Bonden, jeg tjente hos, sagde, jeg skulle tage huen af herinde.«** Manden tager sig til sin egen røde hue. »Det råd kunne jeg også have brugt.« Han nikker hen mod bordet. »Gå du bare hen til hende.«
-- **»Det er vel min sag.«** Støvlerne bliver, hvor de er. »Jeg spurgte bare. Her er mange om brødet for tiden.«
-
-Efter det sidste svar kan du sige **»Jeg ville bare spørge, om jeg kan sove her. Må jeg komme forbi?«** Så trækker han fødderne til sig. Eller du kan svare **»I gemmer vel et brød til jeres egne.«**
-
-»Et halvt,« siger han. »Hvad skulle vi ellers spise i morgen?« Kroværtinden lægger øsen fra sig.
-
-Holder du fast ved det, du sagde, bliver skålen og tæppet på hylden. Du kan gå tilbage til manden og sige **»Det var grimt sagt. Jeg ved jo selv, hvordan det er, når brødet skal række.«** Så trækker han støvlerne til sig. »Gå du hen til hende.«
-
 ### Ved kroværtindens bord
 
-- **»Jeg kom fra min plads i morges. Bonden sagde, jeg kunne spørge her.«** Hun tørrer hænderne i forklædet. »Kunne han undvære dig midt i tærskningen?« »Vi var færdige. Hele høsten var på én vogn. Jeg kørte den selv.« Hun løfter låget af gryden. »Én vogn? Ja, så forstår jeg det godt.«
-- **»Har du lidt varmt til mig?«** Hun løfter låget. Nu kan du lugte kålsuppen.
-- **»Har du et sted, jeg kan sove?«** Hun nikker mod døren ved bordet. »Der sover allerede folk i kammeret. Men bænken under stigen er lang nok. Der lå min bror, hver gang han kom på besøg, og han var et hoved højere end dig.« Hun breder et lagen ud på bænken. »Har du fået noget at spise?« Du kan lægge dig eller spørge, hvad der er i gryden.
+Du kan spørge **»Har du lidt varmt til mig?«** eller **»Har du et sted, jeg kan sove?«** »Har du penge med?« spørger hun.
 
-Beder du om suppe, siger hun: »Fodrer du mine to svin, skal jeg nok holde en skål varm til dig.« Du kan svare **»Det skal jeg nok«** eller **»Jeg vil helst bare sove, hvis jeg må.«**
+**»Nej, ikke en skilling. Er der noget, jeg kan gøre for dig i stedet?«**
+
+Har du bedt om mad, siger hun: »Fodr mine to svin, så holder jeg en skål kålsuppe varm til dig.« Du kan spørge **»Må jeg også sove her i nat?«** nu eller når du kommer tilbage for at spise. Hun tilbyder dig bænken under stigen.
+
+Har du først spurgt om en seng, siger hun: »Fodrer du mine to svin, så reder jeg op til dig på bænken under stigen. Jeg skal nok holde en skål suppe varm til dig.«
+
+**»Dem skal jeg nok fodre.«** Hun peger på det lave tag ovre i gården og fortæller, hvor spanden står.
 
 ## 4. scene · De to svin
 
-*Svinestien ved siden af kroen, hvis han tager arbejdet.*
+*Svinestien ved siden af kroen, aften.*
 
 Hanken er glat der, hvor en hånd tager fat om den hver aften. Øverst i spanden flyder skrællerne rundt. Kliden ligger nedenunder. Begge svin vil have den samme plads ved truget. Først da du hælder foderet ud, bliver der ro. Du kan stadig mærke spandens vægt i fingrene, da du slipper den.
 
-»Nu har de fået,« siger kroværtinden, da du kommer ind. Det kunne hun høre helt herind. Hun øser suppe op og lægger en tynd skive rugbrød på kanten af skålen. Du kan sætte dig og spise. Når du ligger på bænken under stigen, kan du lige skimte den hvide kant på hendes kop. Det er det sidste, du ser.
+»Nu er der ro derude. Så er det din tur.« Hun fylder din skål og lægger en tynd skive rugbrød på kanten. Du kan sætte dig og spise. Fra bænken under stigen kan du lige skimte den hvide kant på hendes kop. Det er det sidste, du ser.
 
 ## 5. scene · Fløjten i ilden
 
@@ -116,7 +104,7 @@ Under lugen ser du en smal kant af guld mellem brædderne. Du får fat med to fi
 
 Da du kommer ned med ringen, står hun bøjet over ilden med ryggen til dig.
 
-- **Ræk hende ringen.** »Er den din?« Hun lægger øsen fra sig. »Der var du jo.« Hun sætter ringen på fingeren og drejer den, til de små blade vender opad. Så tager hun fat i øsen igen.
+- **Ræk hende ringen.** »Se, hvad jeg fandt!« Du åbner hånden. »Åh, min ring!« Hun lægger øsen fra sig og sætter ringen på fingeren. Hun drejer den, til de små blade vender opad. »Sådan skal den sidde.«
 
   Da du er henne ved døren, kalder hun på dig. »Vent lidt!« Hun finder en kobbermønt i forklædelommen og lægger den i din hånd. »Tak skal du have. Den kan du komme over åen for.« Spiller du for ravnen senere, har den allerede set guldet skinne på hendes hånd.
 

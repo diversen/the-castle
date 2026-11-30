@@ -23,7 +23,7 @@
   let frameRequest, onArrival;
   let flags = new Set();
   const histories = new Map();
-  let currentLine, remainingActions;
+  let currentLine;
   const saveKey = 'borrowed-shadow.v1:' + location.pathname;
   const viewport = $('.scene-art'), world = $('#world'), fadeLayer = $('#scene-fade');
   const viewWidth = 640, viewHeight = 290;
@@ -35,6 +35,7 @@
   function outdoors() { return outdoorScene(scene); }
   function subjects() { return lodgingSubjects(scene, flags); }
   function boundsOf(id) {
+    if (id === 'keeper' && keeperAtFire(scene,flags)) return [218,105,38,86];
     const { bounds } = lodgingObjects[id];
     return typeof bounds === 'function' ? bounds(player) : bounds;
   }
@@ -92,7 +93,13 @@
     sky.style.display = outdoors() && scene !== 'cold' && scene !== 'lost' ? '' : 'none';
     canvas.dataset.innLight = outdoors() ? '' : scene === 'evening' ? 'night' : scene === 'morning' ? 'day' : scene;
     canvas.dataset.carriedLight = String(carryingCandle(scene, flags));
+    const firstWalk = scene === 'walk' && !flags.has('knowsRoad');
     $('#place').textContent = copy.places[scene][0];
+    $('#winter-title').hidden = !firstWalk;
+    $('#winter-title').textContent = copy.winterTitle;
+    const shortcut = $('#inn-shortcut');
+    shortcut.hidden = scene !== 'walk' || !flags.has('knowsRoad');
+    shortcut.textContent = copy.actions.goToWindow;
     const note = copy.places[scene][1];
     const ended = isEnding(scene);
     world.inert = ended;
@@ -172,6 +179,8 @@
     updateHover();
   }
 
+  $('#inn-shortcut').onclick = () => approach('yardTrail');
+
   $('#things').onclick = () => {
     if (doorwayFade || isEnding(scene)) return;
     if (activeObject === 'things' && ['emptyPocket','inBag'].includes(currentLine)) return leaveScene();
@@ -184,10 +193,13 @@
     openPanel('things', heldItems(flags).length ? 'inBag' : 'emptyPocket');
   };
 
-  function openPanel(id, line = lodgingEncounter(scene, id, flags), remainingThoughts) {
+  function openPanel(id, line) {
+    const history = historyFor(id);
+    const initialThought = id === 'traveller' ? lodgingEncounter(scene, id, flags) : null;
+    line ??= initialThought ?? lodgingEncounter(scene, id, flags);
     $('#info').open = false;
     activeObject = id;
-    if (line === 'hearthChime' && audible && !document.hidden) InnAmbience.ringBell();
+    if (line === 'hearthChime' && audible && !document.hidden) InnAmbience.playWhistle();
     if (id === 'raven' && audible && !document.hidden) InnAmbience.callRaven(line === 'ravenCallsAgain');
     $('.dialogue').dataset.subject = id;
     const inventory = id === 'things';
@@ -209,11 +221,10 @@
     const bodyThought = $('#body-thought');
     bodyThought.hidden = id !== 'traveller';
     bodyThought.textContent = bodyThought.hidden ? '' : copy.condition[hungerThought(scene, flags)];
-    const history = historyFor(id);
-    if (history.at(-1)?.line !== line) history.push({line});
+    const alreadyShown = initialThought ? history.some(entry => entry.line === line) : history.at(-1)?.line === line;
+    if (!alreadyShown) history.push({line});
     $('#transcript').replaceChildren(...history.map(renderEntry));
     currentLine = line;
-    remainingActions = remainingThoughts?.map(([action]) => action);
     const group = $('#choices');
     group.replaceChildren();
     function add(label, callback) {
@@ -223,11 +234,12 @@
       button.addEventListener('click', callback);
       group.append(button);
     }
-    const options = remainingThoughts ?? Object.entries(encounterChoices(scene, id, line, flags));
-    for (const [action, effect] of options) {
+    const choices = encounterChoices(scene, id, initialThought ?? line, flags);
+    for (const [action, effect] of Object.entries(choices)) {
+      if (initialThought && effect.next && history.some(entry => entry.line === effect.next)) continue;
       function perform(subject) {
         historyFor(subject).push({action});
-        if ((action === 'ringBell' || action === 'tryBell') && audible && !document.hidden) InnAmbience.ringBell();
+        if ((action === 'ringBell' || action === 'tryBell') && audible && !document.hidden) InnAmbience.playWhistle();
         if (effect.mark || effect.unmark) {
           if (effect.mark) flags.add(effect.mark);
           if (effect.unmark) flags.delete(effect.unmark);
@@ -237,8 +249,6 @@
           approach(effect.approach);
         } else if (effect.to) {
           beginPassage(lodgingPassages[effect.to]);
-        } else if (id === 'traveller') {
-          openPanel(id, effect.next, options.filter(([other]) => other !== action));
         } else openPanel(subject, effect.next);
       }
       add(copy.actions[action], () => {
@@ -261,15 +271,13 @@
   }
   function approach(id, whenReached) {
     if (doorwayFade || !subjects().includes(id)) return;
-    if (scene === 'evening' && id === 'keeper' && !flags.has('metGuest') && !flags.has('quarrelUnsettled')) {
-      return approach('redCap');
-    }
     arrows.clear();
     closePanel();
     $('#info').open = false;
     pending = id;
     onArrival = whenReached;
-    const object = lodgingObjects[id], stand = object.stand;
+    const object = lodgingObjects[id];
+    const stand = id === 'keeper' && keeperAtFire(scene, flags) ? [256,224] : object.stand;
     if (stand) {
       [player.targetX, player.targetY] = stand;
       if (object.trailEnd) {
@@ -295,10 +303,11 @@
     }
     pending = null;
     if (object.trailEnd) {
-      return beginPassage(lodgingPassages[object.routes[scene]]);
+      const route = id === 'yardTrail' && flags.has('knowsRoad') ? 'straightToDoor' : object.routes[scene];
+      return beginPassage(lodgingPassages[route]);
     }
     if (id === 'gallows' || id === 'raven' || id === 'hearth') player.view = 'back';
-    if (id === 'keeper' || id === 'redCap') {
+    if (id === 'keeper') {
       player.view = 'side';
       player.facing = 1;
     }
@@ -311,6 +320,7 @@
   function beginPassage(destination) {
     if (doorwayFade) return;
     closePanel();
+    if (destination.mark) flags.add(destination.mark);
     doorwayFade = {destination, elapsed:0, crossed:false};
     if (deathEnding(destination.scene)) InnAmbience.setRoom(destination.scene);
     viewport.inert = true;
@@ -336,7 +346,8 @@
       doorwayFade = null;
       fadeLayer.hidden = true;
       viewport.inert = false;
-      if (fade.destination.read) openPanel(...fade.destination.read);
+      if (fade.destination.approach) approach(fade.destination.approach);
+      else if (fade.destination.read) openPanel(...fade.destination.read);
       else focusScene();
     }
   }
@@ -450,7 +461,7 @@
     sceneMenu.value = '';
   }
 
-  function startScene([location, at, initialFlags] = lodgingStarts.arrival) {
+  function startScene([location, at, initialFlags] = lodgingStarts.walk) {
     doorwayFade = null;
     fadeLayer.hidden = true;
     viewport.inert = false;
@@ -483,7 +494,6 @@
       sessionStorage.removeItem(saveKey);
     } catch { /* The title screen is also available when storage is disabled. */ }
     $('#game').hidden = true;
-    debugMode.checked = false;
     $('#opening').hidden = false;
     $('#languages input:checked').focus();
   };
@@ -553,7 +563,7 @@
     if (!player) return;
     // A chosen crossing is committed even if the page reloads during its fade.
     const destination = doorwayFade?.destination;
-    const panel = destination ? destination.read : activeObject && [activeObject, currentLine, remainingActions];
+    const panel = destination ? destination.read : activeObject && [activeObject, currentLine];
     try {
       sessionStorage.setItem(saveKey, JSON.stringify({
         scene: destination?.scene ?? scene, at: destination?.at ?? [player.x, player.y],
@@ -569,15 +579,18 @@
   function readSession() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(saveKey));
-      // Let a traveller saved at the retired inn ending answer the guest again.
+      // Resume the retired inn ending in the parlour.
       if (saved?.scene === 'innDeath') {
         saved.scene = 'evening';
-        saved.panel = ['redCap','guestWarning'];
+        delete saved.panel;
       }
       if (saved && Object.hasOwn(lodgingLocales.en.places, saved.scene) &&
           Array.isArray(saved.at) && saved.at.length === 2 && saved.at.every(Number.isFinite) &&
           Array.isArray(saved.flags)) {
         const restored = new Set(saved.flags);
+        if (saved.scene === 'walk' && saved.panel?.[0] === 'traveller') {
+          saved.panel = ['traveller', lodgingEncounter('walk', 'traveller', restored)];
+        }
         if (['cold','lost','across'].includes(saved.scene)) {
           saved.scene = restored.has('bootsOn') || restored.has('breakfast') ? 'marsh' : 'marshDusk';
           saved.at = lodgingObjects.windbreak.stand;
@@ -591,7 +604,7 @@
         if (saved.scene === 'loftDay' || restored.has('brooch') || restored.has('returnedBrooch')) {
           restored.add('loftPermission');
         }
-        if (saved.panel?.[0] === 'ladder') {
+        if (saved.panel?.[0] === 'ladder' && saved.panel[1] !== 'ringDown') {
           saved.panel = ['ladder', lodgingEncounter(saved.scene, 'ladder', restored)];
         }
         // Bringing back the loaf used to be the first part of the feeding job.
@@ -605,6 +618,10 @@
           ? saved.histories.find(entry => entry?.[0] === 'evening/keeper')?.[1] : [];
         const offeredBed = line => saved.panel?.[1] === line ||
           (Array.isArray(keeperHistory) && keeperHistory.some(entry => entry?.line === line));
+        if ((restored.has('askedAboutPayment') || restored.has('offeredBoard')) &&
+            Array.isArray(keeperHistory) && keeperHistory.some(entry => entry?.action === 'askBed')) {
+          restored.add('askedToStay');
+        }
         if (offeredBed('bedAndSupper')) restored.add('bedTalk');
         if (offeredBed('bedPrice') || offeredBed('freeBroth') || offeredBed('terms')) restored.add('bedReady');
         if (restored.delete('bargain')) restored.add('bedReady');
@@ -640,24 +657,17 @@
         const [key, entries] = history;
         histories.set(key, entries.filter(e => e && (e.action ? Object.hasOwn(copy.actions, e.action) : Object.hasOwn(lodgingDialogue, e.line))));
       }
-      // A visit saved before the guest was introduced may already include the welcome.
-      if (!flags.has('metGuest') && (flags.has('supper') || flags.has('bedTalk') || flags.has('bedReady') ||
-          histories.get('evening/keeper')?.some(entry => entry.line === 'offer'))) {
-        flags.add('metGuest');
-        refresh();
-      }
-      const [id, savedLine, actions] = Array.isArray(resume.panel) ? resume.panel : [];
-      // Earlier versions opened directly on the guest's question.
-      if (id === 'redCap' && ['guestGreeting','nameOnTongue'].includes(savedLine)) flags.add('greetedGuest');
+      const [id, savedLine] = Array.isArray(resume.panel) ? resume.panel : [];
       // Older sessions could be open on the former strength question.
       let line = id === 'traveller' && Object.hasOwn(copy.condition, savedLine)
         ? historyFor(id).at(-1)?.line ?? lodgingEncounter(scene, id, flags) : savedLine;
-      if (id === 'redCap' && savedLine === 'nameOnTongue') line = 'guestGreeting';
-      if (id === 'keeper' && savedLine === 'recognisePin') line = lodgingEncounter(scene,id,flags);
-      if (id === 'keeper' && savedLine === 'emptyBowl' && hasBed(flags)) line = 'supperFinished';
+      if (id === 'keeper' && ['threshing','harvestPot','recognisePin','pinReward','farePocket'].includes(savedLine)) line = lodgingEncounter(scene,id,flags);
+      if (scene === 'evening' && ((id === 'bed') ||
+          (id === 'keeper' && ['emptyBowl','supperFinished','workForBoard'].includes(savedLine)))) {
+        line = lodgingEncounter(scene,id,flags);
+      }
       if (((id === 'things' && !isEnding(scene)) || subjects().includes(id)) && Object.hasOwn(lodgingDialogue, line)) {
-        const remaining = Array.isArray(actions) ? Object.entries(lodgingDialogue[lodgingEncounter(scene, id, flags)][1]).filter(([key]) => actions.includes(key)) : undefined;
-        openPanel(id, line, remaining);
+        openPanel(id, line);
       }
       if (subjects().includes(resume.trail) && lodgingObjects[resume.trail].trailEnd) {
         approach(resume.trail);

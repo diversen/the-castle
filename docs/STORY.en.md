@@ -8,19 +8,15 @@
 
 It has grown dark while you’ve been walking. Now you stand in a wheel rut with snow over the tops of your boots. The moon hangs low over the marsh. In its light you can see ice along the riverbank and, farther on, a village at the foot of the hill. You count four roofs. Maybe five. Beside the nearest house stands a tree with a crooked trunk. There’s a light in the gable window.
 
-*The harvest failed this year. The farmer barely had enough to feed his family. I was supposed to thresh for him all winter. This morning he told me he couldn’t afford to keep me on. So I had to go.*
-
-*Tomorrow I’ll take the ferry. Across the river the road leads to a town quite a bit bigger than this place. Maybe one of the stables could use a hand. I’d sooner muck out for my supper than go from door to door asking for it.*
-
-*At the gate the farmer put a hand on my shoulder. “The Crooked Willow is the first house you come to from the marsh. They say the woman who keeps the inn is kind to folk. Try knocking.” I’d gone a few steps down the road when he called after me. “And mind you take your cap off when you go in!”*
+*Snow and dead reeds as far as I can see.*
 
 ## Scene 2 · The Raven in the Old Willow
 
 *The yard outside The Crooked Willow, that same evening.*
 
-You’ve reached the patch of light from the gable window. You can see the snow on your boots. Now you can make out the tree by the road. It’s an old, crooked willow. Its outermost twigs show up against the moon. A raven calls. It takes a little while, listening, before you spot it low on a branch, close to the trunk. You can stand and listen for an answer from down by the river.
+You’ve reached the patch of light from the gable window. You can see the snow on your boots. Now you can make out the tree by the road. It’s an old, crooked willow. Its outermost twigs show up against the moon. A raven calls. It takes a little while, listening, before you spot it low on a branch, close to the trunk. You can stand and listen for an answer from down by the river. Then the raven calls again. It sounds as though it wants to tell you something.
 
-*They’ll be eating at the farm by now. Yesterday I sat at that table too.*
+*I can hear a spoon scraping a bowl. I hope there’s some left.*
 
 One of your stockings has been wet since noon. At the inn door the smell of supper comes right through the keyhole.
 
@@ -30,25 +26,17 @@ One of your stockings has been wet since noon. At the inn door the smell of supp
 
 *The inn parlour, evening.*
 
-The man in the red cap sits with his boots stretched out across the passage. He looks up from his mug. “Good evening. What brings you out here in this cold?”
-
-- **“Good evening. I’m taking the ferry tomorrow. Do you think I could sleep here?”** The man draws his boots in. “Ask the woman with the ladle. She knows how many of us are staying tonight.”
-- **“The farmer I worked for told me to take my cap off in here.”** The man puts a hand to his own red cap. “I could’ve done with that advice myself.” He nods towards the table. “Go on over to her.”
-- **“That’s my business, I should think.”** His boots stay where they are. “I only asked. There’s a lot of us to share the bread these days.”
-
-After that last reply you can say **“I only wanted to ask if I could sleep here. May I get past?”** Then he draws his feet in. Or you can say **“I suppose you keep a loaf for your own folk.”**
-
-“Half a loaf,” he says. “What else would we eat tomorrow?” The innkeeper puts down her ladle.
-
-If you stand by what you said, the bowl and the blanket stay on the shelf. You can go back to the man and say **“That was a mean thing to say. I know what it’s like when the bread has to last.”** Then he draws his boots in. “Go on over to her.”
-
 ### At the innkeeper’s table
 
-- **“I left the farm where I worked this morning. The farmer said I could ask here.”** She wipes her hands on her apron. “Could he spare you with the threshing still to do?” “We’d finished. The whole harvest fitted on one cart. I drove it myself.” She lifts the lid off the pot. “One cart? Ah. I see.”
-- **“Have you got anything warm I could eat?”** She lifts the lid. Now you can smell the cabbage soup.
-- **“Have you got somewhere I could sleep?”** She nods towards the door by the table. “There’s folk asleep in that room already. But the bench under the ladder is long enough. My brother slept there whenever he came to visit, and he was a head taller than you.” She spreads a sheet over the bench. “Have you had anything to eat?” You can lie down or ask what’s in the pot.
+You can ask **“Could I have something hot?”** or **“Have you got somewhere I could sleep?”** “Have you any money?” she asks.
 
-If you ask for soup, she says, “Feed my two pigs and I’ll keep a bowl warm for you.” You can answer **“I will”** or **“I’d sooner just sleep, if I may.”**
+**“No, not a penny. Is there some work I could do for you instead?”**
+
+If you asked for food, she says, “Feed my two pigs and I’ll keep a bowl of cabbage soup warm for you.” You can ask **“Could I stay the night here too?”** now or when you come back for your soup. She offers you the bench under the ladder for the night.
+
+If you asked about a bed first, she says, “Feed my two pigs and I’ll make you a bed on the bench under the ladder. I’ll keep a bowl of soup warm for you, too.”
+
+**“I’ll see to them.”** She points out the low roof across the yard and tells you where to find the pail.
 
 ## Scene 4 · The Two Pigs
 
@@ -56,7 +44,7 @@ If you ask for soup, she says, “Feed my two pigs and I’ll keep a bowl warm f
 
 The pail handle is smooth where a hand takes hold of it every evening. Peelings float on top. The bran lies underneath. Both pigs want the same spot at the trough. Only when you tip out the feed do they settle down. You can still feel the weight of the pail in your fingers when you let go.
 
-“They’ve had their supper, then,” says the innkeeper when you come in. She could hear them all the way in here. She ladles out some soup and lays a thin slice of rye bread on the rim of the bowl. You can sit down and eat. When you lie on the bench under the ladder, you can just make out the white rim of her cup. It’s the last thing you see.
+“Quiet out there now. Your turn.” She fills your bowl and lays a thin slice of rye on the rim. You can sit down and eat. From the bench under the ladder you can just see the white rim of her cup. It’s the last thing you see.
 
 ## Scene 5 · The Whistle in the Fire
 
@@ -116,7 +104,7 @@ Under the shutter you see a thin edge of gold between the boards. You get two fi
 
 When you come down with the ring, she’s bending over the fire with her back to you.
 
-- **Hand her the ring.** “Is it yours?” She puts down her ladle. “There you are.” She slips the ring onto her finger and turns it until the little leaves face up. Then she takes up the ladle again.
+- **Hand her the ring.** “Look what I found!” You open your hand. “Oh, my ring!” She puts down the ladle and slips the ring onto her finger. She turns it until the little leaves face up. “That’s the way it goes.”
 
   Just as you reach the door, she calls after you. “Wait a moment!” She finds a copper coin in her apron pocket and puts it in your hand. “Thank you. That’ll get you across the river.” If you play for the raven later, it has already seen the gold gleam on her hand.
 

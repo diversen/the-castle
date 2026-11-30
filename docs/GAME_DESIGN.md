@@ -1,14 +1,14 @@
 # Galgebakken · Fortælling og spil
 
-Scenerne i [fortællingen](STORY.md) følger den rejsende fra aften til næste dag. Åbningen på vejen og samtalen om høsten i krostuen er forslag til spillet. Det spilbare forløb begynder i scene 2. Spillerens valg i dialogen står med **fed**, og den rejsendes tanker står i *kursiv*.
+Scenerne i [fortællingen](STORY.md) følger den rejsende fra aften til næste dag. Det spilbare forløb begynder på mosevejen i scene 1. Spillerens valg i dialogen står med **fed**, og den rejsendes tanker står i *kursiv*.
 
 ## Fortællestemme
 
-Astrid Lindgren er en inspiration til fortællingens enkle, mundtlige sprog. Galgebakken er for spillere fra 10 til 100 år. En tiårig skal kunne følge, hvorfor den rejsende måtte gå fra gården. Hvad det kostede bonden at sende ham væk, må spilleren selv tænke over.
+Astrid Lindgren er en inspiration til fortællingens enkle, mundtlige sprog. Galgebakken er for spillere fra 10 til 100 år. På mosevejen møder spilleren en ung mand, som standser ved synet af et oplyst vindue. Hvor han kommer fra, og hvor han skal hen, står åbent.
 
-Fortæl roligt og tæt på den rejsende. Han kender til arbejde på en gård og er fremmed på denne egn. Det præger, hvad han lægger mærke til. Han ved, hvor tung en foderspand er, allerede da han ser, hvordan hanken er slidt. Hvem der må sætte sig nærmest ilden, må han lære ved at se, hvor de andre sætter sig.
+Fortæl roligt og tæt på den rejsende. Han er fremmed på denne egn. Det præger, hvad han lægger mærke til. Han ved, hvor tung en foderspand er, allerede da han ser, hvordan hanken er slidt. Hvem der må sætte sig nærmest ilden, må han lære ved at se, hvor de andre sætter sig.
 
-I spillets fortællertekst er han *du*, og det, der sker omkring ham, står i nutid. Hans egne tanker står i kursiv og i første person. Skriv enkelt og ligefremt. Når den rejsende tænker på høsten, tænker han på, om familien har mad nok. Brug de ord, han selv ville bruge, og lad sætningerne følge hans opmærksomhed. Giv en lille lyd eller bevægelse en sætning for sig, når den får ham til at standse. Det gælder også i drømmen. Beskriv lige så nøgternt, hvordan fløjten spiller i ilden, som hvordan en øse skraber mod bunden af en gryde. Giv spilleren tid til selv at undre sig.
+I spillets fortællertekst er han *du*, og det, der sker omkring ham, står i nutid. Hans egne tanker står i kursiv og i første person. Skriv enkelt og ligefremt. Brug de ord, han selv ville bruge, og lad sætningerne følge hans opmærksomhed. Giv en lille lyd eller bevægelse en sætning for sig, når den får ham til at standse. Det gælder også i drømmen. Beskriv lige så nøgternt, hvordan fløjten spiller i ilden, som hvordan en øse skraber mod bunden af en gryde. Giv spilleren tid til selv at undre sig.
 
 Lad hver replik udspringe af det, personen har for hænder eller gerne vil have svar på. Kroværtinden ved, hvem der skal spise af brødet. Den rejsende vil gerne vide, hvor tyk en skive han tør skære. Begge kan tale om det samme brød og mene noget forskelligt. Læs replikkerne højt. De skal kunne siges, mens arbejdet går videre.
 
@@ -50,7 +50,7 @@ Skriv først den korte samtale, som alle kan føre. Ved en mulig afgrening noter
 
 ## Åbning og gensyn
 
-Ordene *En kold vinter for mange år siden* står et øjeblik over landskabet. Med **Mine tanker** læser spilleren én tanke ad gangen, mens den rejsende står stille. Efter den sidste tanke kan spilleren vælge **Gå hen til kroen**. Kommer den rejsende denne vej igen, kan han gå lige til døren. Vender han tilbage til kroen om dagen, træder han ind i morgenstuen. Den nuværende fortælling ender på den anden bred.
+Ordene *En kold vinter for mange år siden* står et øjeblik over landskabet. Spilleren kan gå hen til kroen med det samme eller klikke på den rejsende og læse hans ene tanke om mosen. Kommer den rejsende denne vej igen, kan han gå lige til døren. Vender han tilbage til kroen om dagen, træder han ind i morgenstuen. Den nuværende fortælling ender på den anden bred.
 
 ## Scenernes indretning
 

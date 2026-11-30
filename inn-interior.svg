@@ -86,6 +86,11 @@
   <path d="m331 97 13-.5m-11 0v5m8-5v3" fill="none" stroke="#362f29" stroke-width="2"/>
   </g>
 
+  <!-- The one guest chamber opens beside the table. -->
+  <path d="m448 84 42-3 1 101-44 2z" fill="#37423e" stroke="#4d5144" stroke-width="4"/>
+  <path d="m452 87 34-2 1 93-35 2z" fill="#676554"/>
+  <path d="m461 88 .5 89m13-90 1 89m-23-76 34-2m-34 66 35-2" fill="none" stroke="#484e43" stroke-width="2"/>
+  <path d="m455 135 6-1v2l-6 1z" fill="#bab094"/>
   <!-- A small table by the ladder gives the sleeper a place to read. -->
   <g fill="#514b3f" stroke="#363b36" stroke-width="1">
     <path d="m487 154 3-.4 1 47-3 .5zm15-1 3-.4 1 46-3 .5z"/>

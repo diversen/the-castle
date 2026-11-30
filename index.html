@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallows Hill</title>
-  <link rel="stylesheet" href="fonts/typefaces.css">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="locales/en.js"></script>
-  <script defer src="locales/da.js"></script>
-  <script defer src="story.js"></script>
-  <script defer src="room.js"></script>
-  <script defer src="ambience.js"></script>
-  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="fonts/typefaces.css?v=0.1.5">
+  <link rel="stylesheet" href="style.css?v=0.1.5">
+  <script defer src="locales/en.js?v=0.1.5"></script>
+  <script defer src="locales/da.js?v=0.1.5"></script>
+  <script defer src="story.js?v=0.1.5"></script>
+  <script defer src="room.js?v=0.1.5"></script>
+  <script defer src="ambience.js?v=0.1.5"></script>
+  <script defer src="game.js?v=0.1.5"></script>
 </head>
 <body>
   <main id="opening" aria-labelledby="game-title">
@@ -36,15 +36,18 @@
           </defs>
           <g id="high-clouds" opacity=".43"><use href="#cloud-wisps" x="-640"/><use href="#cloud-wisps"/></g>
           <g id="low-clouds" opacity=".73"><use href="#cloud-bank" x="-640"/><use href="#cloud-bank"/></g>
-          <image id="yard-skyline" href="yard-skyline.svg" width="640" height="290"/>
-          <image id="marsh-skyline" href="marsh-skyline.svg" width="640" height="290"/>
+          <g id="winter-moon"><circle cx="192" cy="50" r="14" fill="#e3dabb"/><path d="m186 43 6-3 4 1-7 2zm9 14 6-6-2 5z" fill="#c6c5ae"/></g>
+          <image id="yard-skyline" href="yard-skyline.svg?v=0.1.5" width="640" height="290"/>
+          <image id="marsh-skyline" href="marsh-skyline.svg?v=0.1.5" width="640" height="290"/>
           <g id="distant-inn"><path d="m528 90 6-5h13l6 5-2 4-21 1z" fill="#596663"/><path d="M540 90h3v3h-3z" fill="#f2ce92"/></g>
         </svg>
         <div id="world">
           <canvas id="room" tabindex="0" width="640" height="290" role="img"></canvas>
           <div id="objects" role="group"></div>
         </div>
+        <p id="winter-title" hidden></p>
         <div class="caption"><span class="rule"></span><h2 id="place"></h2></div>
+        <button id="inn-shortcut" hidden></button>
         <details id="info">
           <summary><span aria-hidden="true">i</span></summary>
           <div class="passage"><h2 id="speaker"></h2><p id="line"></p></div>

@@ -66,7 +66,7 @@ function play(start, reducedMotion = false, sessionStorage, url = 'http://localh
   return {env, get, canvas, tick, camera, pointAt, document};
 }
 
-test('scene selection is opt-in for each new game and survives a reload', () => {
+test('the title screen remembers the selected test mode when starting again', () => {
   const data = new Map();
   const storage = {setItem:(k,v)=>data.set(k,v), getItem:k=>data.get(k) ?? null, removeItem:k=>data.delete(k)};
   let game = play(undefined, false, storage);
@@ -80,7 +80,7 @@ test('scene selection is opt-in for each new game and survives a reload', () => 
   game.get('#begin').onclick();
   assert.equal(game.get('#test-scene').hidden,true);
   jumpToDream();
-  assert.equal(game.env.pose.scene,'dusk');
+  assert.equal(game.env.pose.scene,'walk');
   game.get('#restart').onclick();
   game.get('#debug-mode').checked = true;
   game.get('#languages').onchange({target:{value:'da'}});
@@ -93,8 +93,15 @@ test('scene selection is opt-in for each new game and survives a reload', () => 
   assert.equal(game.env.pose.scene,'dream');
   assert.equal(game.get('#test-scene').hidden,false);
   game.get('#restart').onclick();
+  assert.equal(game.get('#debug-mode').checked,true);
+  game.get('#begin').onclick();
+  assert.equal(game.get('#test-scene').hidden,false);
+  game.get('#restart').onclick();
+  game.get('#debug-mode').checked = false;
   game.get('#begin').onclick();
   assert.equal(game.get('#test-scene').hidden,true);
+  game.get('#restart').onclick();
+  assert.equal(game.get('#debug-mode').checked,false);
 });
 
 test('scene selection is unavailable outside the localhost web server', () => {
@@ -113,7 +120,7 @@ test('scene selection is unavailable outside the localhost web server', () => {
     menu.value = 'dream';
     menu.onchange();
     game.tick();
-    assert.equal(game.env.pose.scene,'dusk');
+    assert.equal(game.env.pose.scene,'walk');
   }
 });
 
@@ -129,7 +136,7 @@ test('scene animation runs at startup and when resuming an older paused game', (
   }
 });
 
-test('reloading the tab restores the failed attempt to lift the dream bell', () => {
+test('reloading the tab restores the failed attempt to lift the dream whistle', () => {
   const data = new Map();
   const storage = {setItem: (key, value) => data.set(key, value), getItem: key => data.get(key) ?? null};
   const game = play('dream', false, storage);
@@ -152,7 +159,7 @@ test('reloading the tab restores the failed attempt to lift the dream bell', () 
   assert.equal(resumed.get('#transcript').children.at(-1).dataset.line, 'daybreak');
 });
 
-test('a traveller reading the old dream at the table can wake and find the bell', () => {
+test('a traveller reading the old dream at the table can wake and find the whistle', () => {
   const saved = {scene:'dream', at:[462,223], flags:['bedReady','letter','readLetter'],
     panel:['table','insideLetter'], histories:[['dream/table',[{line:'insideLetter'}]]]};
   const game = play(undefined, false, {getItem:() => JSON.stringify(saved)});
@@ -203,11 +210,11 @@ test('a landmark can be observed in place; a physical object is approached smoot
     const before = env.pose, initial = camera();
     canvas.events.click(pointAt(175,48));
     tick();
-    assert.equal(get('#subject').textContent,'The gallows');
+    assert.equal(get('#subject').textContent,'The old willow');
     assert.deepEqual(env.pose,before);
     assert.deepEqual(camera(),initial);
     get('#close-scene').onclick();
-    canvas.events.click(pointAt(166,14));
+    canvas.events.click(pointAt(166,58));
     tick();
     assert.equal(get('#subject').textContent,'The raven');
     assert.deepEqual(env.pose,before);
@@ -279,11 +286,15 @@ test('the traveller can pause for a thought at his current position in every sce
       assert.equal(get('#body-thought').textContent,condition);
       assert.deepEqual(env.pose,before);
       assert.deepEqual(camera(),view);
+      const transcript = get('#transcript').children.map(entry => entry.children[1].textContent);
+      const choices = get('#choices').children.map(button => button.children[1]);
+      get('#close-scene').onclick();
+      self.onclick();
+      assert.deepEqual(get('#transcript').children.map(entry => entry.children[1].textContent),transcript);
+      assert.deepEqual(get('#choices').children.map(button => button.children[1]),choices);
     }
     assert.equal(get('#choices').children.length,1);
     get('#choices').firstElementChild.events.click();
-    self.onclick();
-    assert.equal(get('#choices').children.length,3);
   }
 });
 
@@ -307,8 +318,8 @@ test('scene crossings use two seconds of cover and the arrow keys still move dia
   assert.equal(get('#scene-fade').hidden,true);
 });
 
-for (const [supper, mealFirst] of [['broth',false],['broth',true],['skipWork',false],['none',false]]) {
-  test('the inn remembers the meal and the dream: ' + supper + (mealFirst ? ' before asking for a bed' : ' after asking for a bed'), () => {
+for (const [supper, foodFirst] of [['broth',false],['broth',true],['breakfastOnly',false],['none',false]]) {
+  test('the inn remembers the meal and the dream: ' + supper + (foodFirst ? ' after asking for food' : ' after asking for a bed'), () => {
     const {get,tick,env} = play('arrival');
     const copy = env.lodgingLocales.en;
     const lastLine = () => get('#transcript').children.at(-1).dataset.line;
@@ -339,77 +350,64 @@ for (const [supper, mealFirst] of [['broth',false],['broth',true],['skipWork',fa
     tick();
     assert.equal(get('.dialogue').hidden,true);
     for (let i=0; i<160; i++) tick();
-    assert.equal(lastLine(),'guestByFire');
-    assert.equal(get('.dialogue').dataset.subject,'redCap');
-    assert.equal(env.pose.x,232);
-    choose('greetGuest'); assert.equal(lastLine(),'guestGreeting');
-    assert.deepEqual(get('#choices').children.map(button => button.children[1]),
-      [copy.actions.hungryTraveller,copy.actions.needRest,copy.actions.keepPrivate,copy.back]);
-    get('#close-scene').onclick();
-    inspect('keeper'); assert.equal(lastLine(),'guestGreeting');
-    if (supper !== 'broth') {
-      choose('keepPrivate'); assert.equal(lastLine(),'guestRespectsPrivacy');
-      get('#close-scene').onclick();
-      inspect('keeper'); assert.equal(lastLine(),'guestRespectsPrivacy');
-      choose(supper === 'none' ? 'askOnlyForBed' : 'askOnlyForFood');
-      assert.equal(lastLine(),supper === 'none' ? 'guestYieldsPassage' : 'guestGuardsBread');
-    } else {
-      choose('hungryTraveller'); assert.equal(lastLine(),'guestBroth');
-    }
-    choose('goToKeeper');
-    for (let i=0; i<80; i++) tick();
     assert.equal(lastLine(),'offer');
+    assert.deepEqual(get('#choices').children.map(button => button.children[1]), [copy.actions.askFood,copy.actions.askBed,copy.back]);
     assert.equal(get('.dialogue').dataset.subject,'keeper');
     assert.equal(env.pose.x,388);
-    if (!mealFirst) {
-      choose('askBed');
-      inspect('bed'); assert.equal(lastLine(), 'firstSleep');
-      inspect('keeper'); assert.equal(lastLine(), 'potOnHearth');
+    choose(foodFirst ? 'askFood' : 'askBed');
+    assert.equal(lastLine(),'paymentQuestion');
+    assert.deepEqual(get('#choices').children.map(button => button.children[1]), [copy.actions.noMoney,copy.back]);
+    inspect('bed'); assert.equal(lastLine(),'noBed');
+    inspect('keeper'); assert.equal(lastLine(),'paymentQuestion');
+    choose('noMoney'); assert.equal(lastLine(),foodFirst ? 'broth' : 'workForBoard');
+    inspect('bed'); assert.equal(lastLine(),foodFirst ? 'noBed' : 'benchBeforeWork');
+    inspect('keeper'); assert.equal(lastLine(),foodFirst ? 'broth' : 'workForBoard');
+    choose('agreeToFeedPigs'); assert.equal(lastLine(),'styDirections');
+    assert.deepEqual(get('#choices').children.map(button => button.children[1]), foodFirst ? [copy.actions.goToYardDoor,copy.actions.askToStay,copy.back] : [copy.actions.goToYardDoor,copy.back]);
+    if (supper === 'breakfastOnly') {
+      inspect('ladder'); assert.equal(lastLine(), 'privateLoft');
+      inspect('candle'); choose('takeCandle');
+      inspect('exit'); assert.equal(lastLine(), 'draught');
+      inspect('ladder'); assert.equal(lastLine(), 'privateLoft');
+      assert.deepEqual(get('#choices').children.map(b => b.children[1]), [copy.back]);
+      inspect('candle'); choose('replaceCandle');
     }
-    if (supper !== 'none') {
-      choose('askFood'); choose('agreeToFeedPigs');
-      if (supper === 'skipWork') {
-        inspect('ladder'); assert.equal(lastLine(), 'privateLoft');
-        inspect('candle'); choose('takeCandle');
-        inspect('exit'); assert.equal(lastLine(), 'draught');
-        inspect('ladder'); assert.equal(lastLine(), 'privateLoft');
-        assert.deepEqual(get('#choices').children.map(b => b.children[1]), [copy.back]);
-        inspect('candle'); choose('replaceCandle');
-        inspect('keeper'); assert.equal(lastLine(), 'styDirections');
-        choose('justSleep');
-      } else {
-        assert.equal(lastLine(),'styDirections');
-        inspect('exit'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
-        inspect('styEntrance'); choose('enterSty');
-        inspect('trough'); assert.equal(lastLine(),'emptyTrough');
-        inspect('mashPail'); choose('liftPail');
-        inspect('styDoor'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
-        inspect('innDoor'); choose('enter');
-        inspect('keeper'); assert.equal(lastLine(),'styDirections');
-        assert.ok(!env.pose.flags.includes('served'));
-        inspect('exit'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
-        inspect('styEntrance'); choose('enterSty');
-        inspect('mashPail'); choose('liftPail');
-        inspect('trough'); choose('pourMash');
-        inspect('trough'); assert.equal(lastLine(),'feedingPigs');
-        inspect('styDoor'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
-        inspect('innDoor'); choose('enter');
-        inspect('keeper'); assert.equal(lastLine(),'workDone');
-        choose('takeSupper'); inspect('keeper'); choose('eat');
+    inspect('exit'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
+    inspect('styEntrance'); choose('enterSty');
+    inspect('trough'); assert.equal(lastLine(),'emptyTrough');
+    inspect('mashPail'); choose('liftPail');
+    inspect('styDoor'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
+    inspect('innDoor'); choose('enter');
+    inspect('keeper'); assert.equal(lastLine(),'styDirections');
+    assert.ok(!env.pose.flags.includes('served'));
+    inspect('exit'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
+    inspect('styEntrance'); choose('enterSty');
+    inspect('mashPail'); choose('liftPail');
+    inspect('trough'); choose('pourMash');
+    inspect('trough'); assert.equal(lastLine(),'feedingPigs');
+    inspect('styDoor'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
+    inspect('innDoor'); choose('enter');
+    if (foodFirst) {
+      inspect('bed'); assert.equal(lastLine(),'noBed');
+    }
+    inspect('keeper'); assert.equal(lastLine(),'workDone');
+    if (supper === 'broth') {
+      choose('takeSupper'); inspect('keeper'); choose('eat');
+      if (foodFirst) {
+        inspect('bed'); assert.equal(lastLine(),'noBed');
+        inspect('keeper'); assert.equal(lastLine(),'emptyBowl');
+        choose('askToStay'); assert.equal(lastLine(),'benchGranted');
       }
+      inspect('keeper'); assert.equal(lastLine(),'supperFinished');
+    } else {
+      choose('goToBed'); assert.equal(lastLine(),'firstSleep');
     }
     inspect('traveller');
-    assert.equal(get('#body-thought').textContent, {none:copy.condition.emptySinceTheRoad,skipWork:copy.condition.emptySinceTheRoad,broth:copy.condition.warmWithBroth}[supper]);
-    if (supper === 'broth') {
-      inspect('keeper'); assert.equal(lastLine(), mealFirst ? 'emptyBowl' : 'supperFinished');
-      if (mealFirst) {
-        choose('emptyPurse'); assert.equal(lastLine(), 'bedPrice');
-      }
-    }
+    assert.equal(get('#body-thought').textContent, {none:copy.condition.emptySinceTheRoad,breakfastOnly:copy.condition.emptySinceTheRoad,broth:copy.condition.warmWithBroth}[supper]);
     inspect('bed'); assert.equal(lastLine(), 'firstSleep');
     inspect('exit'); choose('stepOut'); assert.equal(env.pose.scene, 'dusk');
     inspect('innDoor'); choose('enter');
-    inspect('redCap'); assert.equal(lastLine(), supper === 'broth' ? 'guestNods' : 'guestKeepsWatch');
+    assert.ok(!get('#objects').children.some(button => button.dataset.object === 'redCap'));
     inspect('bed'); choose('sleep'); assert.equal(lastLine(), 'hearthChime');
     inspect('table'); assert.equal(lastLine(), 'emptyPlace');
     inspect('exit'); choose('turnLatch'); assert.equal(env.pose.scene, 'dream');
@@ -431,7 +429,7 @@ for (const [supper, mealFirst] of [['broth',false],['broth',true],['skipWork',fa
     assert.equal(lastLine(), 'daybreak');
     assert.ok(!env.pose.flags.includes('bell'));
     inspect('exit');
-    assert.equal(lastLine(), {none:'heavyBoots',skipWork:'heavyBoots',broth:'steadyBoots'}[supper]);
+    assert.equal(lastLine(), {none:'heavyBoots',breakfastOnly:'heavyBoots',broth:'steadyBoots'}[supper]);
     inspect('keeper'); assert.equal(lastLine(), 'morningCoffee');
     if (supper !== 'none') {
       choose('cutBread');
@@ -439,7 +437,7 @@ for (const [supper, mealFirst] of [['broth',false],['broth',true],['skipWork',fa
       inspect('keeper'); choose('eatBreakfast');
     }
     inspect('traveller');
-    assert.equal(get('#body-thought').textContent, {none:copy.condition.nightWithoutFood,skipWork:copy.condition.morningBread,broth:copy.condition.twoMeals}[supper]);
+    assert.equal(get('#body-thought').textContent, {none:copy.condition.nightWithoutFood,breakfastOnly:copy.condition.morningBread,broth:copy.condition.twoMeals}[supper]);
     inspect('exit'); choose('stepOut');
     inspect('styEntrance'); choose('enterSty'); assert.equal(env.pose.scene, 'pigstyDay');
     inspect('trough'); assert.equal(lastLine(), 'morningTrough');
@@ -469,57 +467,45 @@ for (const [supper, mealFirst] of [['broth',false],['broth',true],['skipWork',fa
   });
 }
 
-test('the innkeeper ignores requests during a quarrel and serves the traveller after he makes amends', () => {
-  const data = new Map();
-  const storage = {setItem:(k,v)=>data.set(k,v), getItem:k=>data.get(k) ?? null, removeItem:k=>data.delete(k)};
-  let game = play('parlour', false, storage);
-  const copy = game.env.lodgingLocales.en;
-  const line = () => game.get('#transcript').children.at(-1).dataset.line;
-  function choose(id) {
-    const button = game.get('#choices').children.find(b => b.children[1] === copy.actions[id]);
-    assert.ok(button,id);
-    button.events.click();
-  }
-  game.get('#objects').children.find(b => b.dataset.object === 'redCap').onclick();
-  for (let i=0; i<110; i++) game.tick();
-  choose('greetGuest'); choose('keepPrivate'); choose('accuseGuest');
-  assert.equal(line(),'guestWarning');
-  game.env.window.events.pagehide();
-  choose('takeItBack'); assert.equal(line(),'guestRelents');
-  choose('goToKeeper');
-  for (let i=0; i<110; i++) game.tick();
-  assert.equal(line(),'offer');
-
-  game = play(undefined,false,storage);
-  assert.equal(line(),'guestWarning');
-  function visit(id) {
+test('lodging permission survives a reload and still requires the agreed work', () => {
+  const records = new Map();
+  const storage = {getItem:key => records.get(key),setItem:(key,value) => records.set(key,value)};
+  let game = play('parlour',false,storage);
+  const choose = id => game.get('#choices').children.find(b => b.children[1] === game.env.lodgingLocales.en.actions[id]).events.click();
+  const visit = id => {
     game.get('#objects').children.find(b => b.dataset.object === id).onclick();
-    for (let i=0; i<160; i++) game.tick();
-  }
-  choose('standByWords'); assert.equal(line(),'guestTurnsAway');
-  visit('keeper'); assert.equal(line(),'keeperSilence');
-  choose('askFood'); assert.equal(line(),'unansweredSupper');
-  choose('askBed'); assert.equal(line(),'unansweredBed');
+    for (let i=0; i<150; i++) game.tick();
+  };
+  const line = () => game.get('#transcript').children.at(-1).dataset.line;
+  visit('keeper'); choose('askFood'); choose('noMoney'); choose('askToStay');
+  assert.equal(line(),'benchPromised');
   game.env.window.events.pagehide();
   game = play(undefined,false,storage);
-  assert.equal(line(),'unansweredBed');
-  visit('bed'); assert.equal(line(),'unofferedBed');
-  visit('exit'); choose('stepOut');
-  for (let i=0; i<60; i++) game.tick();
-  visit('innDoor'); choose('enter');
-  for (let i=0; i<60; i++) game.tick();
-  visit('keeper'); assert.equal(line(),'keeperSilence');
-  visit('redCap'); choose('takeItBack');
-  visit('keeper'); choose('askFood'); assert.equal(line(),'broth');
-  assert.ok(!game.env.pose.flags.includes('quarrelUnsettled'));
+  assert.equal(line(),'benchPromised');
+  choose('agreeToFeedPigs'); assert.equal(line(),'styDirections');
+  visit('bed'); assert.equal(line(),'benchBeforeWork');
 });
 
-test('a saved fatal inn quarrel returns to the last spoken choice', () => {
-  const saved = {scene:'innDeath',at:[232,225],flags:['greetedGuest','keptNamePrivate','accusedGuest']};
-  const {get,env} = play(undefined,false,{getItem:() => JSON.stringify(saved)});
-  assert.equal(env.pose.scene,'evening');
-  assert.equal(get('#ending').hidden,true);
-  assert.equal(get('#transcript').children.at(-1).dataset.line,'guestWarning');
+test('older saves at the bench remember whether the traveller asked to stay', () => {
+  for (const request of ['askFood','askBed']) {
+    const saved = {scene:'evening',at:[523,234],flags:['offeredBoard','agreedToFeedPigs','pigsFed'],
+      panel:['bed','firstSleep'],histories:[['evening/keeper',[{action:request}]]]};
+    const game = play(undefined,false,{getItem:() => JSON.stringify(saved)});
+    assert.equal(game.get('#transcript').children.at(-1).dataset.line,request === 'askBed' ? 'firstSleep' : 'noBed');
+  }
+});
+
+test('the keeper welcomes travellers resuming the retired guest encounter', () => {
+  for (const [scene,panel] of [['innDeath'],['evening',['redCap','guestWarning']],['evening',['keeper','keeperSilence']]]) {
+    const saved = {scene,at:[232,225],flags:['accusedGuest','quarrelUnsettled'],panel};
+    const {get,env,tick} = play(undefined,false,{getItem:() => JSON.stringify(saved)});
+    assert.equal(env.pose.scene,'evening');
+    assert.equal(get('.dialogue').hidden,true);
+    get('#objects').children.find(button => button.dataset.object === 'keeper').onclick();
+    for (let i=0; i<110; i++) tick();
+    assert.equal(get('#transcript').children.at(-1).dataset.line,'offer');
+    assert.equal(env.pose.x,388);
+  }
 });
 
 test('walking out along the tracks crosses the edge before the fade in either direction', () => {
@@ -535,7 +521,7 @@ test('walking out along the tracks crosses the edge before the fade in either di
   for (let i=0; i<12; i++) tick();
   canvas.events.blur();
   for (const [key,outside,destination] of [
-    ['ArrowLeft',-30,'marshDusk'], ['ArrowRight',670,'dusk']
+    ['ArrowLeft',-30,'walk'], ['ArrowRight',669,'dusk']
   ]) {
     canvas.events.keydown({key,preventDefault(){}});
     for (let i=0; i<200 && get('#scene-fade').hidden; i++) {
@@ -562,6 +548,7 @@ test('at dusk the traveller can follow his tracks from the shelter back to suppe
     for (let i=0; i<54; i++) tick();
   }
   visit('roadSign');
+  visit('roadSign');
   visit('ferryPath');
   assert.equal(get('#transcript').children.at(-1).dataset.line,'riverAtDusk');
   assert.deepEqual(get('#choices').children.map(b => b.children[1]),[env.lodgingLocales.en.back]);
@@ -571,12 +558,15 @@ test('at dusk the traveller can follow his tracks from the shelter back to suppe
   ]);
   interact('windbreak','failingLight','turnBackForFood');
   for (let i=0; i<210; i++) tick();
+  visit('yardTrail');
   assert.equal(env.pose.scene,'dusk');
   interact('innDoor','enterInn','enter');
   assert.equal(env.pose.scene,'evening');
   interact('exit','eveningExit','stepOut');
   visit('roadSign');
+  visit('roadSign');
   visit('innSignpost');
+  visit('yardTrail');
   assert.equal(env.pose.scene,'dusk');
 });
 
@@ -600,7 +590,7 @@ test('old marsh endings and the former crossing choice resume at the shelter', (
 
 });
 
-test('the bell gives the raven a voice, the brooch earns one fare, and the bag survives a reload', () => {
+test('the whistle gives the raven a voice, the ring earns one fare, and the bag survives a reload', () => {
   const data = new Map();
   const storage = {setItem:(k,v)=>data.set(k,v), getItem:k=>data.get(k) ?? null, removeItem:k=>data.delete(k)};
   let game = play('dream', false, storage);
@@ -640,10 +630,11 @@ test('the bell gives the raven a voice, the brooch earns one fare, and the bag s
   inspect('wayBack'); choose('returnFromFerry');
   assert.equal(game.env.pose.scene,'marsh');
   inspect('innSignpost'); assert.equal(game.env.pose.scene,'yard');
-  inspect('styEntrance'); choose('enterSty'); items(); choose('ringBell'); choose('askPig');
+  inspect('styEntrance'); choose('enterSty'); items(); choose('ringBell'); choose('listenPig'); choose('askPig');
   assert.equal(line(),'pigAnswers');
   assert.ok(!game.env.pose.flags.includes('heardClue'));
-  inspect('styDoor'); choose('stepOut'); items(); choose('ringBell'); choose('askBird');
+  inspect('styDoor'); choose('stepOut'); items(); choose('ringBell'); choose('listenBird'); choose('askWhat');
+  assert.ok(!game.env.pose.flags.includes('heardClue')); choose('askBird');
   assert.equal(line(),'birdClue');
   reload(); assert.equal(line(),'birdClue');
   inspect('innDoor'); choose('enter');
@@ -660,21 +651,27 @@ test('the bell gives the raven a voice, the brooch earns one fare, and the bag s
   inspect('candle'); choose('takeCandle'); inspect('ladder'); choose('climb');
   assert.equal(game.env.pose.scene,'loftDay');
   inspect('boardGap'); choose('lookInGap'); choose('takeBrooch');
-  inspect('hatch'); choose('descend'); inspect('candle'); choose('replaceCandle');
-  inspect('keeper'); assert.equal(line(),'morningCoffee');
+  inspect('hatch'); choose('descend'); assert.equal(line(),'ringDown');
+  assert.ok(!game.env.pose.flags.includes('candle'));
+  assert.ok(game.get('#choices').children.some(b => b.children[1] === copy.actions.keepRing));
+  reload(); assert.equal(line(),'ringDown');
+  inspect('keeper'); assert.equal(line(),'byTheFire');
   assert.ok(game.get('#choices').children.some(b => b.children[1] === copy.actions.giveBrooch));
   inspect('bed');
   items(); assert.deepEqual(game.get('#item-list').children.map(b=>b.textContent),[copy.items.bell,copy.items.brooch]);
   game.get('#choices').children.find(b => b.children[1] === copy.actions.giveBrooch).events.click();
   game.tick();
   assert.ok(game.env.pose.flags.includes('brooch'));
-  tick(); assert.equal(line(),'pinReward');
+  tick(); assert.equal(line(),'ringReturned');
   reload();
-  inspect('keeper'); assert.equal(line(),'pinReward'); choose('takeCoin');
+  assert.ok(!game.env.pose.flags.includes('coin'));
+  choose('goToYardDoor'); assert.equal(line(),'pinReward'); choose('takeCoin');
   inspect('keeper'); assert.equal(line(),'morningCoffee');
   inspect('exit'); choose('stepOut');
-  items(); choose('ringBell'); assert.equal(line(),'birdThanks');
+  items(); choose('ringBell'); choose('listenBird'); assert.equal(line(),'birdThanks');
   inspect('roadSign'); inspect('ferryPath'); choose('visitFerry'); items(); choose('offerFare'); choose('payFare');
+  reload(); assert.equal(line(),'farePaid');
+  choose('tellFinder'); choose('tellCandle'); choose('boardBoat');
   assert.equal(game.env.pose.scene,'ferried');
   assert.ok(game.env.pose.flags.includes('bell'));
   assert.ok(!game.env.pose.flags.includes('coin'));
@@ -687,9 +684,9 @@ test('the bell gives the raven a voice, the brooch earns one fare, and the bag s
   game.get('#languages').onchange({target:{value:'da'}});
   game.get('#begin').onclick(); game.tick();
   assert.equal(game.get('#opening').hidden,true);
-  assert.equal(game.get('#place').textContent,game.env.lodgingLocales.da.places.dusk[0]);
+  assert.equal(game.get('#place').textContent,game.env.lodgingLocales.da.places.walk[0]);
   assert.equal(game.env.pose.flags.length,0);
-  assert.equal(game.env.pose.scene,'dusk');
+  assert.equal(game.env.pose.scene,'walk');
   assert.equal(game.get('#ending').hidden,true);
 });
 
@@ -701,4 +698,100 @@ test('resuming an old open ladder passage cannot bypass the new conversation', (
     assert.equal(game.get('#transcript').children.at(-1).dataset.line,'privateLoft');
     assert.deepEqual(game.get('#choices').children.map(b => b.children[1]), [game.env.lodgingLocales.en.back]);
   }
+});
+
+test('the traveller can take the road to the inn immediately', () => {
+  const game = play();
+  game.get('#begin').onclick();
+  game.canvas.events.click(game.pointAt(500,220));
+  for (let i=0; i<340; i++) game.tick();
+  assert.equal(game.env.pose.scene,'dusk');
+});
+
+test('the winter road offers one optional thought and remembers the way back to the door', () => {
+  const game = play('walk');
+  const copy = game.env.lodgingLocales.en;
+  const line = () => game.get('#transcript').children.at(-1).dataset.line;
+  const advance = () => { for (let i=0; i<340; i++) game.tick(); };
+  const read = action => game.get('#choices').children.find(b => b.children[1] === copy.actions[action]).events.click();
+  const visit = object => game.get('#objects').children.find(b => b.dataset.object === object).onclick();
+
+  visit('village');
+  assert.equal(line(),'farWindow');
+  const before = [game.env.pose.x,game.env.pose.y];
+  assert.equal(game.get('#inn-shortcut').hidden,true);
+  game.canvas.events.click(game.pointAt(game.env.pose.x,game.env.pose.y-40));
+  assert.equal(line(),'roadHarvest');
+  assert.equal(game.get('#transcript').children.length,1);
+  assert.equal(game.get('#body-thought').hidden,false);
+  assert.equal(game.get('#body-thought').textContent,copy.condition.emptySinceTheRoad);
+  assert.deepEqual(game.get('#choices').children.map(b => b.children[1]),[copy.back]);
+  advance();
+  assert.deepEqual([game.env.pose.x,game.env.pose.y],before);
+  game.get('#close-scene').onclick();
+  visit('village'); read('walkToInn'); advance();
+  assert.equal(game.env.pose.scene,'dusk');
+  visit('roadSign'); advance();
+  assert.equal(game.env.pose.scene,'walk');
+  assert.equal(game.get('#inn-shortcut').hidden,false);
+  game.get('#inn-shortcut').onclick(); advance();
+  assert.equal(line(),'enterInn');
+  assert.equal(game.env.pose.x,491);
+});
+
+test('an old winter road conversation resumes with the landscape thought', () => {
+  const saved = {scene:'walk', at:[220,230], flags:['askedWho'], panel:['traveller','roadCap'],
+    histories:[['walk/traveller',[{line:'roadHarvest'},{action:'askWho'},{line:'roadCap'}]]]};
+  const game = play(undefined,false,{getItem:() => JSON.stringify(saved)});
+  assert.deepEqual(game.get('#transcript').children.map(entry => entry.dataset.line),['roadHarvest']);
+  assert.deepEqual(game.get('#choices').children.map(b => b.children[1]),[game.env.lodgingLocales.en.back]);
+});
+
+test('the ring can come home from the ferry and pays exactly once if handed over', () => {
+  const records = new Map();
+  const storage = {setItem:(key,value) => records.set(key,value), getItem:key => records.get(key)};
+  let game = play('ringAtInn', false, storage);
+  const copy = game.env.lodgingLocales.en;
+  const advance = () => { for (let i=0; i<230; i++) game.tick(); };
+  function visit(id) {
+    game.get('#objects').children.find(b => b.dataset.object === id).onclick();
+    advance();
+  }
+  function choose(id) {
+    const button = game.get('#choices').children.find(b => b.children[1] === copy.actions[id]);
+    assert.ok(button,id);
+    button.events.click();
+    advance();
+  }
+  function reload() {
+    game.env.window.events.pagehide();
+    game = play(undefined,false,storage);
+  }
+  function reachFerry() {
+    visit('roadSign'); visit('ferryPath'); choose('visitFerry');
+  }
+  visit('keeper'); choose('keepRing');
+  assert.equal(game.env.pose.scene,'yard');
+  assert.ok(game.env.pose.flags.includes('brooch'));
+  reachFerry();
+  game.get('#things').onclick(); choose('showRing');
+  reload(); choose('reclaimRing'); choose('returnFromFerry');
+  assert.equal(game.env.pose.scene,'marsh');
+  visit('innSignpost'); visit('innDoor'); choose('enter');
+  visit('keeper');
+  assert.ok(game.get('#choices').children.some(b => b.children[1] === copy.actions.giveBrooch));
+  assert.ok(!game.env.pose.flags.includes('coin'));
+  visit('exit'); choose('stepOut');
+  reachFerry(); visit('ferryman'); choose('showRing'); choose('payRing');
+  reload();
+  assert.ok(!game.env.pose.flags.includes('brooch'));
+  visit('wayBack'); choose('returnFromFerry');
+  visit('innSignpost'); visit('innDoor'); choose('enter');
+  visit('candle'); choose('takeCandle'); visit('ladder'); choose('climb'); visit('boardGap');
+  assert.equal(game.get('#transcript').children.at(-1).dataset.line,'clearGap');
+  visit('hatch'); choose('descend'); visit('candle'); choose('replaceCandle');
+  visit('exit'); choose('stepOut'); reachFerry(); visit('ferryman');
+  assert.deepEqual(game.get('#choices').children.map(b => b.children[1]),[copy.actions.boardBoat,copy.back]);
+  choose('boardBoat');
+  assert.equal(game.env.pose.scene,'ferried');
 });

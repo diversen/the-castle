@@ -1,18 +1,20 @@
 // Original folk tale. Scenes and choices use the same IDs in every language.
+// bell and brooch are the saved inventory keys for the whistle and gold ring.
 const lodgingObjects = {
   traveller: { bounds:({x,y}) => [Math.round(x)-16, Math.round(y)-80, 32, 80] },
   innDoor: { bounds:[463,101,66,114], stand:[491,230] },
   sign: { bounds:[398,121,45,40], stand:[420,228] },
-  raven: { bounds:[144,5,37,27] },
+  raven: { bounds:[145,49,36,27] },
   boardGap: { bounds:[452,188,54,25], stand:[479,221] },
   ferryPath: { bounds:[250,142,146,89], stand:[280,224] },
   ferryman: { bounds:[295,125,54,83], stand:[354,218] },
   wayBack: { bounds:[449,220,175,53], stand:[492,248] },
   gallows: { bounds:[125,24,89,106] },
-  roadSign: { bounds:[0,218,192,47], stand:[192,250], trailEnd:[-30,234], routes:{dusk:'eveningMarsh', yard:'marshRoad'} },
-  innSignpost: { bounds:[458,217,182,40], stand:[458,232], trailEnd:[670,242], routes:{marshDusk:'eveningYard', marsh:'innYard'} },
+  village: { bounds:[389,83,115,39] },
+  yardTrail: { bounds:[448,194,192,55], stand:[455,227], trailEnd:[669,208], routes:{walk:'eveningYard'} },
+  roadSign: { bounds:[0,218,192,47], stand:[192,250], trailEnd:[-30,234], routes:{dusk:'roadFromYard', walk:'eveningMarsh', yard:'marshRoad'} },
+  innSignpost: { bounds:[458,217,182,40], stand:[458,232], trailEnd:[670,242], routes:{marshDusk:'roadFromShelter', marsh:'innYard'} },
   windbreak: { bounds:[140,118,112,80], stand:[252,226] },
-  redCap: { bounds:[245,138,37,71], stand:[232,225] },
   keeper: { bounds:[401,104,35,49], stand:[388,225] },
   candle: { bounds:[376,129,25,34], stand:[366,220] },
   ladder: { bounds:[548,16,56,163], stand:[559,230] },
@@ -29,28 +31,35 @@ const lodgingObjects = {
 };
 
 const lodgingStarts = {
-  bellYard: ['yard', [420,240], ['metGuest','bedReady','bootsOn','bell']],
-  landing: ['landing', [468,245], ['metGuest','bedReady','bootsOn','bell','returnedBrooch','coin']],
+  walk: ['walk', [283,237], []],
+  ringAtInn: ['morning', [558,228], ['bedReady','bootsOn','bell','heardClue','loftPermission','brooch']],
+  bellYard: ['yard', [420,240], ['bedReady','bootsOn','bell']],
+  landing: ['landing', [468,245], ['bedReady','bootsOn','bell','returnedBrooch','coin']],
   arrival: ['dusk', [338,247], []],
   parlour: ['evening', [67,228], []],
-  pigsty: ['pigsty', [112,226], ['metGuest','supper','agreedToFeedPigs']],
-  loft: ['morning', [388,225], ['metGuest','bedReady','bootsOn','bell','heardClue']],
-  dream: ['dream', [512,231], ['metGuest','bedReady']],
-  breakfast: ['morning', [507,231], ['metGuest','bedReady']],
-  yard: ['yard', [480,232], ['metGuest','bedReady','bootsOn']],
-  roadHungry: ['marsh', [308,229], ['metGuest','bedReady','bootsOn']],
-  roadFed: ['marsh', [308,229], ['metGuest','bedReady','bootsOn','ate']]
+  pigsty: ['pigsty', [112,226], ['offeredBoard','agreedToFeedPigs']],
+  loft: ['morning', [388,225], ['bedReady','bootsOn','bell','heardClue']],
+  dream: ['dream', [512,231], ['bedReady']],
+  breakfast: ['morning', [507,231], ['bedReady']],
+  yard: ['yard', [480,232], ['bedReady','bootsOn']],
+  roadHungry: ['marsh', [308,229], ['bedReady','bootsOn']],
+  roadFed: ['marsh', [308,229], ['bedReady','bootsOn','ate']]
 };
 
 function deathEnding(scene) { return scene === 'lost'; }
 function isEnding(scene) { return deathEnding(scene) || scene === 'cold' || scene === 'across' || scene === 'ferried'; }
 function onMarsh(scene) { return scene === 'marsh' || scene === 'marshDusk'; }
 function outdoorScene(scene) {
-  return scene === 'dusk' || scene === 'yard' || onMarsh(scene) || scene === 'landing' || isEnding(scene);
+  return scene === 'walk' || scene === 'dusk' || scene === 'yard' || onMarsh(scene) || scene === 'landing' || isEnding(scene);
 }
 
 function lodgingSubjects(scene, flags) {
   if (isEnding(scene)) return [];
+  if (scene === 'walk') {
+    const objects = ['traveller','village','yardTrail'];
+    if (flags.has('knowsRoad')) objects.push('roadSign');
+    return objects;
+  }
   if (scene === 'landing') return ['traveller','ferryman','wayBack'];
   if (onMarsh(scene)) return ['traveller','windbreak','ferryPath','innSignpost'];
   if (scene === 'dusk' || scene === 'yard') {
@@ -63,7 +72,7 @@ function lodgingSubjects(scene, flags) {
   if (scene === 'pigsty') return flags.has('hasPail') || flags.has('pigsFed')
     ? ['traveller','trough','styDoor'] : ['traveller','mashPail','trough','styDoor'];
   if (scene === 'evening') {
-    return ['traveller','redCap','keeper','candle','ladder','bed','exit'];
+    return ['traveller','keeper','candle','ladder','bed','exit'];
   }
   return ['traveller','keeper','hearth','candle','ladder','bed','exit'];
 }
@@ -73,7 +82,15 @@ function carryingCandle(scene, flags) {
 }
 
 function hasBed(flags) {
-  return flags.has('bedTalk') || flags.has('bedReady');
+  return flags.has('bedTalk') || flags.has('bedReady') || (flags.has('askedToStay') && flags.has('offeredBoard') && flags.has('pigsFed'));
+}
+
+function keeperAtFire(scene, flags) {
+  return scene === 'morning' && ((flags.has('brooch') && !flags.has('keptRing')) || waitingReward(flags));
+}
+
+function waitingReward(flags) {
+  return flags.has('returnedBrooch') && !flags.has('coin') && !flags.has('paidByCoin');
 }
 
 function marshCondition(flags) {
@@ -92,7 +109,9 @@ function hungerThought(scene, flags) {
 
 function lodgingEncounter(scene, id, flags) {
   switch (id) {
+    case 'village': return 'farWindow';
     case 'traveller':
+      if (scene === 'walk') return 'roadHarvest';
       if (onMarsh(scene)) return 'roadBreath';
       if (scene === 'pigstyDay' || (scene === 'pigsty' && flags.has('ate'))) return 'quietStyThought';
       if (scene === 'pigsty') {
@@ -106,9 +125,11 @@ function lodgingEncounter(scene, id, flags) {
       if (scene === 'dream') return 'dreamBreath';
       if (scene === 'morning') return 'warmCup';
       return 'morningAir';
-    case 'boardGap': return flags.has('brooch') || flags.has('returnedBrooch') ? 'clearGap' : 'boardDust';
+    case 'boardGap': return flags.has('brooch') || flags.has('returnedBrooch') || flags.has('paidByRing') ? 'clearGap' : 'boardDust';
     case 'ferryPath': return scene === 'marsh' ? 'riverFork' : 'riverAtDusk';
-    case 'ferryman': return flags.has('coin') ? 'ferryReady' : 'ferryPrice';
+    case 'ferryman':
+      if (flags.has('paidByCoin') || flags.has('paidByRing')) return 'boatWaiting';
+      return flags.has('coin') ? 'ferryReady' : 'ferryPrice';
     case 'wayBack': return 'pathHome';
     case 'innDoor': return scene === 'yard' ? 'dayDoor' : 'enterInn';
     case 'gallows': return 'hill';
@@ -117,25 +138,20 @@ function lodgingEncounter(scene, id, flags) {
       if (scene === 'marshDusk') return marshCondition(flags) === 'roadFaint' ? 'failingLight' : 'eveningStakes';
       return marshCondition(flags);
     case 'raven': return scene === 'yard' ? 'morningRaven' : 'perchedRaven';
-    case 'redCap':
-      if (flags.has('quarrelUnsettled')) return 'guestTurnsAway';
-      if (flags.has('metGuest')) return flags.has('keptNamePrivate') ? 'guestKeepsWatch' : 'guestNods';
-      if (flags.has('accusedGuest')) return 'guestWarning';
-      if (flags.has('keptNamePrivate')) return 'guestRespectsPrivacy';
-      return flags.has('greetedGuest') ? 'guestGreeting' : 'guestByFire';
     case 'keeper':
       if (scene === 'morning') {
-        if (flags.has('returnedBrooch') && !flags.has('coin')) return 'pinReward';
+        if (keeperAtFire(scene, flags)) return waitingReward(flags) ? 'ringOnFinger' : 'byTheFire';
         if (flags.has('breakfast')) return 'breakfastCleared';
         if (flags.has('slicedBread')) return 'breadPlate';
         return 'morningCoffee';
       }
-      if (flags.has('quarrelUnsettled')) return 'keeperSilence';
       if (flags.has('bedReady')) return 'paidBed';
       if (flags.has('ate')) return hasBed(flags) ? 'supperFinished' : 'emptyBowl';
       if (flags.has('served')) return 'soupServed';
       if (flags.has('pigsFed')) return 'workDone';
       if (flags.has('agreedToFeedPigs')) return 'styDirections';
+      if (flags.has('offeredBoard')) return flags.has('askedToStay') ? 'workForBoard' : 'broth';
+      if (flags.has('askedAboutPayment') || flags.has('askedToStay')) return 'paymentQuestion';
       if (flags.has('supper')) return 'broth';
       return flags.has('bedTalk') ? 'potOnHearth' : 'offer';
     case 'candle':
@@ -157,12 +173,16 @@ function lodgingEncounter(scene, id, flags) {
       return flags.has('hasPail') ? 'troughReady' : 'emptyTrough';
     case 'hatch': return scene === 'loftDay' ? 'belowDay' : 'belowStairs';
     case 'bed':
-      if (scene === 'evening' && flags.has('quarrelUnsettled')) return 'unofferedBed';
-      if (scene === 'evening') return hasBed(flags) ? 'firstSleep' : 'noBed';
+      if (scene === 'evening') {
+        if (hasBed(flags)) return 'firstSleep';
+        return flags.has('offeredBoard') && flags.has('askedToStay') ? 'benchBeforeWork' : 'noBed';
+      }
       if (scene === 'dream') return flags.has('triedBell') ? 'bedAfterChime' : 'hearthChime';
       return 'emptyBed';
     case 'exit':
       if (carryingCandle(scene,flags)) return 'draught';
+      if (scene === 'morning' && waitingReward(flags)) return 'pinReward';
+      if (keeperAtFire(scene,flags)) return 'byTheFire';
       if (scene === 'dream') return 'dreamDoor';
       if (scene === 'morning' && !flags.has('bootsOn')) {
         if (flags.has('ate') || flags.has('breakfast')) return 'steadyBoots';
@@ -177,19 +197,18 @@ function lodgingEncounter(scene, id, flags) {
 }
 
 const wake = {to:'wake'};
-const guestNeeds = {
-  hungryTraveller:{mark:'metGuest',next:'guestBroth'},
-  needRest:{mark:'metGuest',next:'guestBed'}
-};
-const withdrawAccusation = {mark:'metGuest',unmark:'quarrelUnsettled',next:'guestRelents'};
-const goToKeeper = {approach:'keeper'};
 const backToInn = {approach:'innSignpost'};
+const agreeToFeedPigs = {mark:'agreedToFeedPigs',next:'styDirections'};
+const boardBoat = {to:'ferryCrossing'};
 const lodgingDialogue = {
+  roadHarvest:['player',{}],
+  farWindow:['narrator',{}],
   emptyPocket:['narrator',{}], inBag:['narrator',{}],
   ashHandle:['narrator',{searchAsh:{mark:'bell',next:'pocketBell'}}],
   pocketBell:['narrator',{}], sweptAsh:['narrator',{}], ringAlone:['narrator',{}],
   pigSpeaks:['pig',{askPig:{next:'pigAnswers'}}], pigAnswers:['pig',{}],
-  birdSpeaks:['bird',{askBird:{mark:'heardClue',next:'birdClue'}}],
+  birdSpeaks:['bird',{askWhat:{next:'birdShiny'}}],
+  birdShiny:['bird',{askBird:{mark:'heardClue',next:'birdClue'}}],
   birdClue:['bird',{}], birdThanks:['bird',{}],
   pinLost:['keeper',{askToLook:{mark:'loftPermission',next:'loftWelcome'}}],
   loftWelcome:['keeper',{}], privateLoft:['narrator',{}], askBeforeClimbing:['player',{}],
@@ -198,32 +217,19 @@ const lodgingDialogue = {
   boardDust:['narrator',{lookInGap:{next:'pinGlimmer'}}],
   pinGlimmer:['narrator',{takeBrooch:{mark:'brooch',next:'pinPocket'}}],
   clearGap:['narrator',{}], pinPocket:['narrator',{}],
-  pinReward:['narrator',{takeCoin:{mark:'coin',next:'farePocket'}}], farePocket:['narrator',{}],
+  ringDown:['narrator',{}], byTheFire:['narrator',{}],
+  ringOnFinger:['narrator',{goToYardDoor:{approach:'exit'}}], ringReturned:['narrator',{goToYardDoor:{approach:'exit'}}],
+  ringKept:['narrator',{}],
+  pinReward:['keeper',{takeCoin:{mark:'coin',next:'farePocket'}}],
+  farePocket:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
   riverAtDusk:['narrator',{}],
   riverFork:['narrator',{visitFerry:{to:'downToFerry'}}],
-  ferryReady:['boatman',{payFare:{unmark:'coin',to:'ferryCrossing'}}],
+  ferryReady:['boatman',{payFare:{unmark:'coin',mark:'paidByCoin',next:'farePaid'}}],
+  farePaid:['narrator',{tellFinder:{next:'finderTale'},boardBoat}],
+  finderTale:['boatman',{tellCandle:{next:'boatWaiting'}}], boatWaiting:['narrator',{boardBoat}],
+  ringOffer:['boatman',{payRing:{unmark:'brooch',mark:'paidByRing',next:'ringFare'},reclaimRing:{next:'ringBack'}}],
+  ringBack:['narrator',{returnFromFerry:{deliverTo:'wayBack',to:'backToFork'}}], ringFare:['boatman',{boardBoat}],
   ferryPrice:['boatman',{}], pathHome:['narrator',{returnFromFerry:{to:'backToFork'}}],
-  guestByFire:['redCap',{greetGuest:{mark:'greetedGuest',next:'guestGreeting'}}],
-  guestGreeting:['redCap',{...guestNeeds,keepPrivate:{mark:'keptNamePrivate',next:'guestRespectsPrivacy'}}],
-  guestRespectsPrivacy:['redCap',{
-    askOnlyForFood:{mark:'metGuest',next:'guestGuardsBread'},
-    askOnlyForBed:{mark:'metGuest',next:'guestYieldsPassage'},
-    accuseGuest:{mark:'accusedGuest',next:'guestWarning'}
-  }],
-  guestWarning:['redCap',{
-    takeItBack:withdrawAccusation,
-    standByWords:{mark:'quarrelUnsettled',next:'guestTurnsAway'}
-  }],
-  guestTurnsAway:['narrator',{goToKeeper,takeItBack:withdrawAccusation}],
-  unofferedBed:['player',{}],
-  keeperSilence:['narrator',{askFood:{next:'unansweredSupper'},askBed:{next:'unansweredBed'}}],
-  unansweredSupper:['narrator',{askBed:{next:'unansweredBed'},returnToGuest:{approach:'redCap'}}],
-  unansweredBed:['narrator',{askFood:{next:'unansweredSupper'},returnToGuest:{approach:'redCap'}}],
-  guestRelents:['redCap',{goToKeeper}],
-  guestGuardsBread:['redCap',{goToKeeper}], guestYieldsPassage:['redCap',{goToKeeper}],
-  guestKeepsWatch:['narrator',{goToKeeper}],
-  guestBroth:['redCap',{goToKeeper}], guestBed:['redCap',{goToKeeper}],
-  guestNods:['narrator',{goToKeeper}],
   failingLight:['player',{turnBackForFood:backToInn}],
   eveningStakes:['player',{followTracksBack:backToInn}],
   roadBreath:['player',{}],
@@ -247,9 +253,12 @@ const lodgingDialogue = {
   perchedRaven:['narrator',{listenAgain:{next:'ravenCallsAgain'}}],
   morningRaven:['narrator',{listenAgain:{next:'ravenCallsAgain'}}],
   ravenCallsAgain:['narrator',{}],
-  offer:['keeper',{askFood:{mark:'supper',next:'broth'},askBed:{mark:'bedTalk',next:'bedAndSupper'}}],
+  offer:['keeper',{askFood:{mark:'askedAboutPayment'},askBed:{mark:'askedToStay'}}],
+  paymentQuestion:['keeper',{noMoney:{unmark:'askedAboutPayment',mark:'offeredBoard'}}],
+  workForBoard:['keeper',{agreeToFeedPigs}], benchBeforeWork:['player',{}],
+  benchPromised:['keeper',{}], benchGranted:['keeper',{}],
   bedAndSupper:['keeper',{goToBed:{approach:'bed'},askFood:{mark:'supper',next:'broth'}}],
-  broth:['keeper',{agreeToFeedPigs:{mark:'agreedToFeedPigs',next:'styDirections'},justSleep:{mark:'bedReady',next:'bedPrice'}}],
+  broth:['keeper',{agreeToFeedPigs,justSleep:{mark:'bedReady',next:'bedPrice'}}],
   bedPrice:['narrator',{}],
   potOnHearth:['narrator',{askFood:{mark:'supper',next:'broth'}}],
   darkRungs:['player',{}],
@@ -292,6 +301,11 @@ const lodgingDialogue = {
 const lodgingPassages = {
   upstairsDay:{scene:'loftDay',at:[132,222]}, downstairsDay:{scene:'morning',at:[558,228]},
   backToFork:{scene:'marsh',at:[282,225]}, downToFerry:{scene:'landing',at:[468,245]}, ferryCrossing:{scene:'ferried',at:[78,230]},
+  roadFromYard:{scene:'walk',at:[569,217],mark:'knowsRoad'},
+  roadFromShelter:{scene:'walk',at:[93,237],mark:'knowsRoad'},
+  straightToDoor:{scene:'dusk',at:[98,231],approach:'innDoor'},
+  ringDownstairs:{scene:'morning',at:[558,228],read:['ladder','ringDown']},
+  keepOnStep:{scene:'yard',at:[484,231],read:['innDoor','ringKept']},
   eveningMarsh:{scene:'marshDusk',at:[496,229]}, eveningYard:{scene:'dusk',at:[98,231]},
   marshRoad:{scene:'marsh',at:[496,229]}, innYard:{scene:'yard',at:[98,231]},
   snowByMorning:{scene:'lost',at:[462,219]},
@@ -310,19 +324,45 @@ function heldItems(flags) {
 }
 
 function encounterChoices(scene, id, line, flags) {
-  const choices = {...lodgingDialogue[line][1]};
-  if (id === 'things' && line === 'inBag') {
-    if (flags.has('bell')) {
-      let reply = 'ringAlone';
-      if (scene === 'yard') reply = flags.has('returnedBrooch') ? 'birdThanks' : 'birdSpeaks';
-      if (scene === 'pigstyDay' || scene === 'pigsty') reply = 'pigSpeaks';
-      choices.ringBell = {next:reply};
+  // After the keeper answers about the bench, carry on with the job or meal.
+  const topic = ['benchPromised','benchGranted'].includes(line) ? lodgingEncounter(scene,id,flags) : line;
+  const choices = {...lodgingDialogue[topic][1]};
+  if (id === 'keeper' && flags.has('offeredBoard')) {
+    delete choices.justSleep;
+    delete choices.emptyPurse;
+    if (!flags.has('askedToStay') && ['broth','styDirections','workDone','soupServed','emptyBowl'].includes(topic)) {
+      choices.askToStay = {mark:'askedToStay',next:flags.has('pigsFed') ? 'benchGranted' : 'benchPromised'};
     }
+    if (hasBed(flags) && (topic === 'workDone' || line === 'benchGranted')) choices.goToBed = {approach:'bed'};
+  }
+  if (id === 'things' && line === 'inBag') {
+    if (flags.has('bell')) choices.ringBell = {next:'ringAlone'};
     if (flags.has('coin') && scene === 'landing') choices.offerFare = {approach:'ferryman'};
   }
-  if (scene === 'morning' && flags.has('brooch') && (id === 'keeper' || (id === 'things' && line === 'inBag'))) {
-    choices.giveBrooch = {unmark:'brooch', mark:'returnedBrooch', next:'pinReward'};
-    if (id === 'things') choices.giveBrooch.deliverTo = 'keeper';
+  if (flags.has('bell')) {
+    if (line === 'morningRaven' || line === 'morningTrough') choices.ringBell = {next:'ringAlone'};
+    if (line === 'ringAlone' && scene === 'yard') {
+      choices.listenBird = {next:flags.has('returnedBrooch') ? 'birdThanks' : 'birdSpeaks'};
+    }
+    if (line === 'ringAlone' && scene === 'pigstyDay') choices.listenPig = {next:'pigSpeaks'};
+  }
+  if (scene === 'walk' && id === 'village') {
+    choices.walkToInn = {approach:'yardTrail'};
+  }
+  if (scene === 'loftDay' && line === 'belowDay' && flags.has('brooch') && !flags.has('keptRing')) {
+    choices.descend = {unmark:'candle',to:'ringDownstairs'};
+  }
+  if (scene === 'morning' && flags.has('brooch') &&
+      (id === 'keeper' || ['ringDown','byTheFire'].includes(line) || (id === 'things' && line === 'inBag'))) {
+    choices.giveBrooch = {unmark:'brooch',mark:'returnedBrooch',next:'ringReturned'};
+    if (id !== 'keeper') choices.giveBrooch.deliverTo = 'keeper';
+    if (!flags.has('candle') && !flags.has('keptRing')) {
+      choices.keepRing = {mark:'keptRing',to:'keepOnStep',deliverTo:'exit'};
+    }
+  }
+  if (scene === 'landing' && flags.has('brooch') && (line === 'ferryPrice' || line === 'inBag')) {
+    choices.showRing = {next:'ringOffer'};
+    if (id === 'things') choices.showRing.deliverTo = 'ferryman';
   }
   if (scene === 'marsh' && id === 'windbreak' && ['roadSteady','roadCrust','roadFaint'].includes(line)) {
     choices.lookForFerry = {approach:'ferryPath'};

@@ -39,29 +39,29 @@ globalThis.InnAmbience = (() => {
     footstepBuffer = makeFootstep();
     // One call from the NPS Grand Teton field recording, trimmed and filtered.
     // https://www.nps.gov/subjects/sound/sounds-common-raven.htm
-    raven = new Audio('audio/raven.wav');
+    raven = new Audio('audio/raven.wav?v=0.1.5');
     // Fireplace Burning by AugustSandberg (CC0), edited into a 37-second loop.
     // https://freesound.org/people/AugustSandberg/sounds/508844/
-    hearth = new Audio('audio/hearth.mp3');
+    hearth = new Audio('audio/hearth.mp3?v=0.1.5');
     hearth.loop = true;
     // Winter wind in conifers, recorded by TRP (CC0). Filtered and crossfaded for looping.
     // https://freesound.org/people/TRP/sounds/575245/
-    winterWind = new Audio('audio/winter-wind.ogg');
+    winterWind = new Audio('audio/winter-wind.ogg?v=0.1.5');
     winterWind.loop = true;
     winterWind.volume = 0;
     winterWind.onplaying = winterWind.onerror = () => setRoom(room);
     // Gentle river waves, recorded by TRP (CC0), levelled and crossfaded for looping.
     // https://freesound.org/people/TRP/sounds/577323/
-    ferryWater = new Audio('audio/ferry-water.ogg');
+    ferryWater = new Audio('audio/ferry-water.ogg?v=0.1.5');
     ferryWater.loop = true;
     ferryWater.volume = .38;
     // Two pigs recorded by bruno.auzet (CC0), filtered to quiet the birds and insects.
     // https://freesound.org/people/bruno.auzet/sounds/692838/
-    pigs = new Audio('audio/pigsty.ogg');
+    pigs = new Audio('audio/pigsty.ogg?v=0.1.5');
     pigs.loop = true;
     pigs.volume = .42;
     // The same CC0 winter wind, muffled under the roof, with soft wood and crockery taps.
-    loft = new Audio('audio/loft.ogg');
+    loft = new Audio('audio/loft.ogg?v=0.1.5');
     loft.loop = true;
     loft.volume = .105;
     const rate = context.sampleRate;
@@ -159,15 +159,18 @@ globalThis.InnAmbience = (() => {
     source.start();
   }
 
-  function ringBell() {
+  function playWhistle() {
     if (context?.state !== 'running') return;
-    const now = context.currentTime;
-    for (const [frequency, volume, seconds] of [[984,.12,1.5],[2465,.035,.8],[4010,.012,.35]]) {
+    // Two short breaths, a rest, then the first pitch held.
+    for (const [offset, frequency, seconds] of [[0,784,.16],[.22,880,.18],[.68,784,.67]]) {
+      const now = context.currentTime + offset;
       const tone = context.createOscillator();
       const level = context.createGain();
+      tone.type = 'sine';
       tone.frequency.value = frequency;
       level.gain.setValueAtTime(.0001, now);
-      level.gain.exponentialRampToValueAtTime(volume, now + .008);
+      level.gain.exponentialRampToValueAtTime(.10, now + .025);
+      level.gain.setValueAtTime(.085, now + seconds - .05);
       level.gain.exponentialRampToValueAtTime(.0001, now + seconds);
       tone.connect(level);
       level.connect(context.destination);
@@ -177,5 +180,5 @@ globalThis.InnAmbience = (() => {
     }
   }
 
-  return { play, setRoom, callRaven, playFootstep, ringBell };
+  return { play, setRoom, callRaven, playFootstep, playWhistle };
 })();
