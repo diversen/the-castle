@@ -2,7 +2,7 @@
 globalThis.InnAmbience = (() => {
   let context, windFilter, windLevel;
   let room = 'dusk';
-  let raven, hearth, winterWind, ferryWater, pigs, loft;
+  let raven, whistle, hearth, winterWind, ferryWater, pigs, loft;
   let soundEnabled = false;
   let windFade, windTarget;
   let footstepBuffer;
@@ -40,6 +40,10 @@ globalThis.InnAmbience = (() => {
     // One call from the NPS Grand Teton field recording, trimmed and filtered.
     // https://www.nps.gov/subjects/sound/sounds-common-raven.htm
     raven = new Audio('audio/raven.wav?v=0.1.5');
+    // Notes from neild101’s tin whistle (CC0), edited into the traveller’s tune.
+    // https://freesound.org/people/neild101/sounds/255835/
+    whistle = new Audio('audio/whistle.wav?v=2');
+    whistle.volume = .45;
     // Fireplace Burning by AugustSandberg (CC0), edited into a 37-second loop.
     // https://freesound.org/people/AugustSandberg/sounds/508844/
     hearth = new Audio('audio/hearth.mp3?v=0.1.5');
@@ -138,6 +142,7 @@ globalThis.InnAmbience = (() => {
       await context.resume();
     } else {
       raven.pause();
+      whistle.pause();
       hearth.pause();
       winterWind.pause();
       await context.suspend();
@@ -160,24 +165,9 @@ globalThis.InnAmbience = (() => {
   }
 
   function playWhistle() {
-    if (context?.state !== 'running') return;
-    // Two short breaths, a rest, then the first pitch held.
-    for (const [offset, frequency, seconds] of [[0,784,.16],[.22,880,.18],[.68,784,.67]]) {
-      const now = context.currentTime + offset;
-      const tone = context.createOscillator();
-      const level = context.createGain();
-      tone.type = 'sine';
-      tone.frequency.value = frequency;
-      level.gain.setValueAtTime(.0001, now);
-      level.gain.exponentialRampToValueAtTime(.10, now + .025);
-      level.gain.setValueAtTime(.085, now + seconds - .05);
-      level.gain.exponentialRampToValueAtTime(.0001, now + seconds);
-      tone.connect(level);
-      level.connect(context.destination);
-      tone.onended = () => { tone.disconnect(); level.disconnect(); };
-      tone.start(now);
-      tone.stop(now + seconds);
-    }
+    if (!soundEnabled) return;
+    whistle.currentTime = 0;
+    whistle.play().catch(() => {});
   }
 
   return { play, setRoom, callRaven, playFootstep, playWhistle };

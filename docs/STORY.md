@@ -50,11 +50,11 @@ Hanken er glat der, hvor en hånd tager fat om den hver aften. Øverst i spanden
 
 *Krostuen, i drømmen.*
 
-Du ligger på bænken, da du hører to korte toner. Den anden er lidt højere. Så er der stille et øjeblik. Den første tone kommer igen og varer længe, som om nogen spiller, til de må have luft.
+Du ligger på bænken, da du hører en lille melodi. Tre raske toner, så en kort pause. Der kommer fire til. Den sidste bliver hængende i luften.
 
 Ilden brænder blåt. Et stykke puds er faldet af væggen. Du kan lugte pilekvistene inde bagved. Sådan dufter de, når man lige har skåret dem. Prøver du at gå ud, slår du skinnebenet mod det nederste trin på stigen. Der står du igen, lige ved bænken under stigen.
 
-Inde i ilden ligger en lille messingfløjte mellem to stykker brænde. Du stikker ildrageren ind under den og løfter med begge hænder. Jernet bøjer lidt. Fløjten bliver liggende. Da du trækker ildrageren til dig, spiller fløjten de samme tre toner. Nu kan du slå øjnene op.
+Inde i ilden ligger en lille messingfløjte mellem to stykker brænde. Du stikker ildrageren ind under den og løfter med begge hænder. Jernet bøjer lidt. Fløjten bliver liggende. Da du trækker ildrageren til dig, spiller fløjten den samme melodi. Nu kan du slå øjnene op.
 
 ## 6. scene · Mundstykket i asken
 
@@ -62,7 +62,7 @@ Inde i ilden ligger en lille messingfløjte mellem to stykker brænde. Du stikke
 
 En kniv skraber mod en brødskorpe. Dine støvler står til tørre ved ilden. »Skær du en skive til mig og en til dig selv,« siger kroværtinden og rækker dig kniven. Du kan sætte dig hos hende og spise.
 
-Der er stadig ild i brændet. I asken lige foran stikker noget frem. Det er det flade mundstykke. Ildrageren hænger, hvor den plejer. Denne gang skal du bare lige have spidsen ind under fløjten, så ruller den ud på stenen. Da den er kold nok til at holde, banker du asken ud i hånden og tørrer mundstykket af. De tre toner kan du godt huske.
+Der er stadig ild i brændet. I asken lige foran stikker noget frem. Det er det flade mundstykke. Ildrageren hænger, hvor den plejer. Denne gang skal du bare lige have spidsen ind under fløjten, så ruller den ud på stenen. Da den er kold nok til at holde, banker du asken ud i hånden og tørrer mundstykket af. Melodien kan du godt huske.
 
 Du kan også tage støvlerne på og gå ud. Fik du hverken suppe i aftes eller brød her til morgen, må du holde fast i bordet, mens du binder dem. Kroværtinden har ladet døren stå på klem. Du kan komme ind igen senere på dagen.
 
@@ -70,7 +70,7 @@ Du kan også tage støvlerne på og gå ud. Fik du hverken suppe i aftes eller b
 
 *Gården ved den gamle pil og svinestien, dagslys.*
 
-Ravnen sidder på sin gren fra i aftes. Her kan du prøve de tre toner. På den anden løfter du en finger. På den sidste lægger du den ned igen. Du tager fløjten fra munden. Ravnen stryger næbbet mod grenen.
+Ravnen sidder på sin gren fra i aftes. Fingrene finder melodien. Du holder den sidste tone, til du må trække vejret. Du tager fløjten fra munden. Ravnen stryger næbbet mod grenen.
 
 »Jeg havde den næsten.«
 

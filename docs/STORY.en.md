@@ -50,11 +50,11 @@ The pail handle is smooth where a hand takes hold of it every evening. Peelings 
 
 *The inn parlour, in the dream.*
 
-You’re lying on the bench when you hear two short notes. The second is a little higher. Then all is quiet for a moment. The first note comes again and lasts a long time, as if someone is playing until they have to stop for breath.
+You’re lying on the bench when you hear a little tune. Three quick notes, then a breath. Four more follow. The last one hangs in the air.
 
 The fire burns blue. A piece of plaster has fallen off the wall. You can smell the willow twigs behind it. That’s how they smell when they’re freshly cut. If you try to go outside, you knock your shin against the bottom rung of the ladder. There you are again, right beside the bench under the ladder.
 
-In the fire a little brass whistle lies between two logs. You slip the poker under it and lift with both hands. The iron bends a little. The whistle stays where it is. As you draw the poker back, the whistle plays the same three notes. Now you can open your eyes.
+In the fire a little brass whistle lies between two logs. You slip the poker under it and lift with both hands. The iron bends a little. The whistle stays where it is. As you draw the poker back, the whistle plays the same tune. Now you can open your eyes.
 
 ## Scene 6 · The Mouthpiece in the Ashes
 
@@ -62,7 +62,7 @@ In the fire a little brass whistle lies between two logs. You slip the poker und
 
 A knife scrapes against a crust of bread. Your boots are drying by the fire. “Cut a slice for me and one for yourself,” says the innkeeper, handing you the knife. You can sit down with her and eat.
 
-The logs are still burning. Something sticks out of the ashes just in front of them. It’s the flat mouthpiece. The poker hangs in its usual place. This time you only have to slip the tip under the whistle and it rolls out onto the hearthstone. When it’s cool enough to hold, you tap the ash out into your palm and wipe the mouthpiece clean. You remember the three notes well enough.
+The logs are still burning. Something sticks out of the ashes just in front of them. It’s the flat mouthpiece. The poker hangs in its usual place. This time you only have to slip the tip under the whistle and it rolls out onto the hearthstone. When it’s cool enough to hold, you tap the ash out into your palm and wipe the mouthpiece clean. You remember the tune well enough.
 
 You can also put your boots on and go outside. If you had no soup last night and no bread this morning, you have to hold on to the table as you lace them up. The innkeeper has left the door ajar. You can come back in later in the day.
 
@@ -70,7 +70,7 @@ You can also put your boots on and go outside. If you had no soup last night and
 
 *The yard by the old willow and the pigsty, daylight.*
 
-The raven sits on the same branch as last night. Here you can try the three notes. On the second you lift one finger. On the last you put it down again. You take the whistle from your lips. The raven wipes its beak on the branch.
+The raven sits on the same branch as last night. Your fingers find the tune. You hold the last note until you run out of breath. You take the whistle from your lips. The raven wipes its beak on the branch.
 
 “I nearly had it.”
 
