@@ -303,7 +303,7 @@
     }
     pending = null;
     if (object.trailEnd) {
-      const route = id === 'yardTrail' && flags.has('knowsRoad') ? 'straightToDoor' : object.routes[scene];
+      const route = trailRoute(scene, id, flags);
       return beginPassage(lodgingPassages[route]);
     }
     if (id === 'gallows' || id === 'raven' || id === 'hearth') player.view = 'back';
@@ -580,68 +580,7 @@
 
   function readSession() {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(saveKey));
-      // Resume the retired inn ending in the parlour.
-      if (saved?.scene === 'innDeath') {
-        saved.scene = 'evening';
-        delete saved.panel;
-      }
-      if (saved && Object.hasOwn(lodgingLocales.en.places, saved.scene) &&
-          Array.isArray(saved.at) && saved.at.length === 2 && saved.at.every(Number.isFinite) &&
-          Array.isArray(saved.flags)) {
-        const restored = new Set(saved.flags);
-        if (saved.scene === 'yard' || saved.scene === 'dusk') {
-          // A save from the wider yard may be beyond the inn.
-          saved.at[0] = Math.min(saved.at[0], viewWidth - 16);
-        }
-        if (saved.scene === 'walk' && saved.panel?.[0] === 'traveller') {
-          saved.panel = ['traveller', lodgingEncounter('walk', 'traveller', restored)];
-        }
-        if (['cold','lost','across'].includes(saved.scene)) {
-          saved.scene = restored.has('bootsOn') || restored.has('breakfast') ? 'marsh' : 'marshDusk';
-          saved.at = lodgingObjects.windbreak.stand;
-          saved.panel = ['windbreak', lodgingEncounter(saved.scene, 'windbreak', restored)];
-          delete saved.trail;
-          restored.delete('triedToStand');
-        } else if (onMarsh(saved.scene) && saved.panel?.[1] === 'lastShelter') {
-          saved.panel = ['windbreak', lodgingEncounter(saved.scene, 'windbreak', restored)];
-        }
-        // Keep access for travellers already searching the loft in daylight in an older save.
-        if (saved.scene === 'loftDay' || restored.has('brooch') || restored.has('returnedBrooch')) {
-          restored.add('loftPermission');
-        }
-        if (saved.panel?.[0] === 'ladder' && saved.panel[1] !== 'ringDown') {
-          saved.panel = ['ladder', lodgingEncounter(saved.scene, 'ladder', restored)];
-        }
-        // Bringing back the loaf used to be the first part of the feeding job.
-        if (restored.has('bread') || restored.has('loafHanded')) {
-          restored.add('agreedToFeedPigs');
-          restored.delete('bread');
-          restored.delete('loafHanded');
-        }
-        // Older saves recorded the first bed offer only in the conversation.
-        const keeperHistory = Array.isArray(saved.histories)
-          ? saved.histories.find(entry => entry?.[0] === 'evening/keeper')?.[1] : [];
-        const offeredBed = line => saved.panel?.[1] === line ||
-          (Array.isArray(keeperHistory) && keeperHistory.some(entry => entry?.line === line));
-        if ((restored.has('askedAboutPayment') || restored.has('offeredBoard')) &&
-            Array.isArray(keeperHistory) && keeperHistory.some(entry => entry?.action === 'askBed')) {
-          restored.add('askedToStay');
-        }
-        if (offeredBed('bedAndSupper')) restored.add('bedTalk');
-        if (offeredBed('bedPrice') || offeredBed('freeBroth') || offeredBed('terms')) restored.add('bedReady');
-        if (restored.delete('bargain')) restored.add('bedReady');
-        // Resume the old dream at the equivalent discovery in the hearth.
-        if (saved.scene === 'dream' && (restored.has('letter') || restored.has('readLetter') || restored.has('brokenSeal'))) {
-          restored.add('triedBell');
-        }
-        for (const obsolete of ['letter','readLetter','brokenSeal','deniedReading']) restored.delete(obsolete);
-        if (saved.scene === 'dream' && Array.isArray(saved.panel) && !Object.hasOwn(lodgingDialogue, saved.panel[1])) {
-          saved.panel = restored.has('triedBell') ? ['hearth','bellStuck'] : ['bed','hearthChime'];
-        }
-        saved.flags = [...restored];
-        return saved;
-      }
+      return normalizeSession(JSON.parse(sessionStorage.getItem(saveKey)), viewWidth);
     } catch { /* Missing or unreadable progress starts at the title screen. */ }
   }
   const saved = readSession();
@@ -655,29 +594,12 @@
     startScene(resume && [resume.scene, resume.at, resume.flags]);
     focusScene();
     if (resume) {
-      player.facing = resume.facing === -1 ? -1 : 1;
-      player.view = ['side','front','back'].includes(resume.view) ? resume.view : 'side';
+      player.facing = resume.facing;
+      player.view = resume.view;
       updateCamera(true);
-      for (const history of Array.isArray(resume.histories) ? resume.histories : []) {
-        if (!Array.isArray(history) || !Array.isArray(history[1])) continue;
-        const [key, entries] = history;
-        histories.set(key, entries.filter(e => e && (e.action ? Object.hasOwn(copy.actions, e.action) : Object.hasOwn(lodgingDialogue, e.line))));
-      }
-      const [id, savedLine] = Array.isArray(resume.panel) ? resume.panel : [];
-      // Older sessions could be open on the former strength question.
-      let line = id === 'traveller' && Object.hasOwn(copy.condition, savedLine)
-        ? historyFor(id).at(-1)?.line ?? lodgingEncounter(scene, id, flags) : savedLine;
-      if (id === 'keeper' && ['threshing','harvestPot','recognisePin','pinReward','farePocket'].includes(savedLine)) line = lodgingEncounter(scene,id,flags);
-      if (scene === 'evening' && ((id === 'bed') ||
-          (id === 'keeper' && ['emptyBowl','supperFinished','workForBoard'].includes(savedLine)))) {
-        line = lodgingEncounter(scene,id,flags);
-      }
-      if (((id === 'things' && !isEnding(scene)) || subjects().includes(id)) && Object.hasOwn(lodgingDialogue, line)) {
-        openPanel(id, line);
-      }
-      if (subjects().includes(resume.trail) && lodgingObjects[resume.trail].trailEnd) {
-        approach(resume.trail);
-      }
+      for (const [key, entries] of resume.histories) histories.set(key, entries);
+      if (resume.panel) openPanel(...resume.panel);
+      if (resume.trail) approach(resume.trail);
     }
     audible = !sound.hidden && (resume?.audible ?? true);
     syncSound();

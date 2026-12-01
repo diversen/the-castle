@@ -45,7 +45,7 @@ test('all checkpoint interactions, story branches and transitions have English t
     const flags=new Set(initial);
     for (const target of subjects(scene,flags)) {
       assert.ok(objects[target] && copy.subjects[target],target);
-      const route = objects[target].routes?.[scene];
+      const route = context.trailRoute(scene, target, flags);
       assert.ok(route ? passages[route] : dialogue[encounter(scene,target,flags)],target);
     }
   }
@@ -55,4 +55,19 @@ test('all checkpoint interactions, story branches and transitions have English t
   assert.equal(encounter(room,'ladder',flags),'askBeforeClimbing');
   const keeper = encounter(room,'keeper',flags);
   assert.ok(context.encounterChoices(room,'keeper',keeper,flags).askKeeperPin);
+});
+
+test('a retired offer in the transcript still grants the bed when restoring a session', () => {
+  const context = vm.createContext({});
+  for (const file of ['locales/en.js', 'story.js', 'session.js']) {
+    vm.runInContext(fs.readFileSync(require.resolve('./' + file), 'utf8'), context);
+  }
+  const saved = {
+    scene: 'evening', at: [523,234], flags: [], panel: ['bed','noBed'],
+    histories: [['evening/keeper', [{line:'offer'}, {line:'terms'}]]]
+  };
+  const restored = context.normalizeSession(saved, 640);
+  assert.ok(restored.flags.includes('bedReady'));
+  assert.deepEqual([...restored.panel], ['bed','firstSleep']);
+  assert.deepEqual(restored.histories[0][1].map(entry => entry.line), ['offer']);
 });

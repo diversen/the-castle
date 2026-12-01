@@ -1,7 +1,7 @@
 // Each expanded branch carries its own game state so siblings can be explored independently.
 function editorEncounter(state, subject, explicitLine) {
   const {scene, flags} = state;
-  const route = subject === 'yardTrail' && flags.has('knowsRoad') ? 'straightToDoor' : lodgingObjects[subject]?.routes?.[scene];
+  const route = trailRoute(scene, subject, flags);
   if (route) return editorPassage(state, route);
   const line = explicitLine ?? (subject === 'things' ? (heldItems(flags).length ? 'inBag' : 'emptyPocket') : lodgingEncounter(scene, subject, flags));
   const thoughts = new Set(state.thoughts);

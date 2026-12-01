@@ -54,6 +54,11 @@ function outdoorScene(scene) {
   return scene === 'walk' || scene === 'dusk' || scene === 'yard' || onMarsh(scene) || scene === 'landing' || isEnding(scene);
 }
 
+function trailRoute(scene, subject, flags) {
+  if (subject === 'yardTrail' && flags.has('knowsRoad')) return 'straightToDoor';
+  return lodgingObjects[subject]?.routes?.[scene];
+}
+
 function lodgingSubjects(scene, flags) {
   if (isEnding(scene)) return [];
   if (scene === 'walk') {
