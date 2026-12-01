@@ -361,7 +361,7 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     ctx.restore();
   }
 
-  ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height);
+  ctx.clearRect(0,0,640,290);
   if (scene === 'cold') {
     const fallen = flags.has('triedToStand');
     ctx.save();

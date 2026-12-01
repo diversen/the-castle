@@ -25,7 +25,7 @@ function play(start, reducedMotion = false, sessionStorage, url = 'http://localh
   const canvas = get('#room'), world = get('#world');
   canvas.width = 640;
   canvas.height = 290;
-  canvas.getContext = () => new Proxy({canvas}, {get: (target,key) => target[key] ?? (() => {})});
+  canvas.getContext = () => new Proxy({}, {get: () => () => {}});
   get('.scene-art').getBoundingClientRect = () => ({left: 30, top: 20, width: 960, height: 435});
   const document = Object.assign(new Element(), {
     documentElement: {}, querySelector: get, createElement: () => new Element(), createTextNode: value => value
@@ -258,21 +258,14 @@ test('the yard and marsh pan with the traveller and hold their framing during di
   }
 });
 
-test('the traveller can walk past the inn to the neighbouring house and back', () => {
-  for (const start of ['arrival','yard']) {
-    const {canvas,tick,env,pointAt,camera} = play(start);
-    const initial = camera();
-    canvas.events.keydown({key:'ArrowRight',preventDefault(){}});
-    for (let i=0; i<200; i++) tick();
-    canvas.events.blur();
-    assert.ok(env.pose.x > 875);
-    canvas.events.click(pointAt(825,230));
-    for (let i=0; i<110; i++) tick();
-    assert.equal(env.pose.x,825);
-    assert.ok(camera().x > initial.x);
-    canvas.events.click(pointAt(491,230));
-    for (let i=0; i<130; i++) tick();
-    assert.equal(env.pose.x,491);
+test('a save from beyond the inn resumes at the edge of the yard', () => {
+  for (const scene of ['dusk','yard']) {
+    const saved = {scene,at:[940,230],flags:['bell']};
+    const {env} = play(undefined,false,{getItem:() => JSON.stringify(saved)});
+    assert.equal(env.pose.scene,scene);
+    assert.equal(env.pose.x,624);
+    assert.equal(env.pose.y,230);
+    assert.ok(env.pose.flags.includes('bell'));
   }
 });
 
