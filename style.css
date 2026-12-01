@@ -97,7 +97,7 @@ footer { text-transform:none; letter-spacing:normal; }
 #inn-shortcut { position:absolute; right:12px; bottom:8px; padding:.25em .65em; border:1px solid currentColor; color:var(--gold); background:#1a2426; }
 #sky[data-scene="yard"] { background:linear-gradient(#8a9290,#dbd9bb); }
 #sky[data-scene="dusk"] { background:linear-gradient(#465258,#d2ac82 55%,#c0b9a4); }
-#room:is([data-scene="dusk"], [data-scene="yard"]) { background:url("gallows-yard.svg?v=0.1.5") center / 100% 100% no-repeat; }
+#room:is([data-scene="dusk"], [data-scene="yard"]) { background:url("gallows-yard.svg?v=0.1.6") center / 100% 100% no-repeat; }
 #sky[data-scene="dusk"], #room[data-scene="dusk"] { filter:sepia(.18) brightness(.82); }
 #room:is([data-scene="marsh"], [data-scene="marshDusk"], [data-scene="across"]) {
   background:url("marsh-road.svg?v=0.1.5") center / 100% 100% no-repeat;

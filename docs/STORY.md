@@ -106,7 +106,7 @@ Da du kommer ned med ringen, står hun bøjet over ilden med ryggen til dig.
 
 - **Ræk hende ringen.** »Se, hvad jeg fandt!« Du åbner hånden. »Åh, min ring!« Hun lægger øsen fra sig og sætter ringen på fingeren. Hun drejer den, til de små blade vender opad. »Sådan skal den sidde.«
 
-  Da du er henne ved døren, kalder hun på dig. »Vent lidt!« Hun finder en kobbermønt i forklædelommen og lægger den i din hånd. »Tak skal du have. Den kan du komme over åen for.« Spiller du for ravnen senere, har den allerede set guldet skinne på hendes hånd.
+  Da du er henne ved døren, kalder hun på dig. »Vent lidt!« Hun finder en kobbermønt i forklædelommen og lægger den i din hånd. »Tak, fordi du fandt min ring.« Spiller du for ravnen senere, har den allerede set guldet skinne på hendes hånd.
 
 - **Behold ringen.** Du lægger den i lommen og går. Ude på trinnet kan du høre hende lægge brænde på. Hun har endnu ikke spurgt, hvad du fandt.
 

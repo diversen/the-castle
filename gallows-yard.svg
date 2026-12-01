@@ -1,12 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1016 290">
   <defs>
     <pattern id="cut" width="21" height="10" patternUnits="userSpaceOnUse"><path d="m-3 10 19-9m-5 11 15-7" fill="none" stroke="#202e31" stroke-width=".9"/></pattern>
     <pattern id="snow" width="83" height="23" patternUnits="userSpaceOnUse"><path d="m2 9 20-2m16 12 26-4m5-12 11-1" fill="none" stroke="#788c87" opacity=".65" stroke-width=".8"/></pattern>
     <pattern id="timber" width="91" height="17" patternUnits="userSpaceOnUse"><path d="m0 16 91-2m-72-9 30-1m9 7 22-3" fill="none" stroke="#95a095" stroke-width=".8"/></pattern>
-    <path id="roof" d="m357 104 50-64 134-31 99 38v39l-96-40-133 34-38 41z"/>
+    <path id="roof" d="m357 104 50-64 134-31 108 42 21 39-126-44-133 34-38 41z"/>
+    <path id="cottage-roof" d="m745 118 43-58 132-8-36 62z"/>
     <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
   </defs>
-  <path d="M0 151q88-37 161-39l71 4 88-10 92 16 228-4v172H0z" fill="#b7c1af"/>
+  <path d="M0 151q88-37 161-39l71 4 88-10 92 16 228-4 84-9 115 8 98-12 87 7V290H0z" fill="#b7c1af"/>
   <path d="m0 171 103-34 91-15-75 24zm211-25 65-17 86-8-56 13z" fill="#8c9e96"/>
   <!-- The last strip of open water in the marsh, between the road and the hills. -->
   <path d="m194 148 32-7 37-3 20-6 28-2-26 4-18 7-37 2-29 7z" fill="#687e7d"/>
@@ -28,8 +29,8 @@
     <path d="m166 9 3 1-2 1z" fill="#bbc2ad"/>
   </g>
 
-  <path d="M0 202l98-13 91-26 90-7 131 5 230-16v145H0z" fill="#cad0bd"/>
-  <path d="M0 202l98-13 91-26 90-7 131 5 230-16v145H0z" fill="url(#snow)"/>
+  <path d="M0 202l98-13 91-26 90-7 131 5 230-16 68 4 84-8 111 9 129-13V290H0z" fill="#cad0bd"/>
+  <path d="M0 202l98-13 91-26 90-7 131 5 230-16 68 4 84-8 111 9 129-13V290H0z" fill="url(#snow)"/>
   <path d="m0 251 198-45 109-18 120-6-93 12-134 22zm95 31 170-46 118-23-93 28z" fill="#a6b5a9"/>
   <!-- Roadside house, jetty, peg-hung sign and a deeply recessed door. -->
   <!-- Old wheel ruts. A lip of snow catches the light on the lower edge of each groove. -->
@@ -54,11 +55,11 @@
   <path d="m344 131 2-1v12h-2zm9-2h2v11h-2z" fill="#7f8170"/>
   <path d="m274 202 48-6 6 2-57 8zm62-8 26-4-10 4-15 2z" fill="#d7d9c5"/>
   <path d="m286 204 6-1-3 2-5 1zm13 0 6-1-2 2-6 1zm-8 5 7-1-2 2-6 1zm16 0 7-1-3 2-6 1z" fill="#91a196"/>
-  <path d="m376 100 34-47 135-32 95 39v144l-119 14-141-14z" fill="#5e6a60"/>
-  <path d="m376 100 34-47 135-32 95 39v144l-119 14-141-14z" fill="url(#timber)"/>
+  <path d="m376 100 34-47 135-32 117 50-3 130-138 17-141-14z" fill="#5e6a60"/>
+  <path d="m376 100 34-47 135-32 117 50-3 130-138 17-141-14z" fill="url(#timber)"/>
   <use href="#roof" fill="#35464a"/><use href="#roof" fill="url(#cut)"/>
-  <path d="m354 106 51-71L542 4l98 38v8L541 15 410 43l-47 64zm50-32 29-27 61-15-55 20z" fill="#c1c8b6"/>
-  <path d="m370 109 39-38 136-33 95 38v10l-97-38-128 33-37 40z" fill="#27373b"/>
+  <path d="m354 106 51-71L542 4l111 43 20 43-9-4-17-32L541 15 410 43l-47 64zm50-32 29-27 61-15-55 20z" fill="#c1c8b6"/>
+  <path d="m370 109 39-38 136-33 125 48-4 8-123-46-128 33-37 40z" fill="#27373b"/>
   <path d="m382 113 7-6 4 99-8-1zm151-54 10-3-6 156-9 3zm69 16 8 3-6 125-8 2z" fill="#344849"/>
   <path d="m467 110 48-7 3 110-50 2z" fill="#223237"/><path d="m472 113 39-5 1 102-37 1z" fill="#645e4c"/>
   <path d="m477 119 30-4 1 37-30 4zm1 47 30-2v39l-29 2z" fill="#43483e"/>
@@ -74,5 +75,59 @@
   <path d="m401 132 38-6 1 27-39 6z" fill="#374549" stroke="#aba98d"/>
   <path d="m418 151 3-8-3-6 2-6m0 11 6-4 3-5m-11 5-5-4-1-3" fill="none" stroke="#c1b695" stroke-width="2"/>
   <path d="m3 184 102-19 .5 5L1 191zm11 8 4-38 4-1-3 38zm68-14 3-35 5-2-2 36z" fill="#5c7068"/>
-  <path d="M0 0h640v290H0z" filter="url(#paper)" opacity=".067"/>
+  <!-- A lane runs between the inn and the neighbour's limewashed cottage. -->
+  <path d="M639 231q39-19 60-43 17-20 26-42l11-1q-8 30-33 57-25 26-55 36z" fill="#adbaac"/>
+  <path d="M666 222q42-33 57-72m-30 54q19-18 29-40" fill="none" stroke="#909f92" stroke-width="1.15"/>
+  <path d="m655 203 28-11 7-2-25 13zm61-43 7-10-4 11z" fill="#d9ddc9"/>
+  <!-- The fence turns away along the lane. Snow lies on the upper rail. -->
+  <path d="m685 178 37-30v3l-37 32zm0 7 37-30v2l-37 33z" fill="#657568"/>
+  <path d="m686 178 36-30-19 17-17 14z" fill="#dde0cd"/>
+  <path d="m684 194-1-26 3-2 2 26zm14-12-1-24 3-1 1 22zm14-14-1-19 3-2v19zm9-10v-15l2-2 1 14z" fill="#596859"/>
+
+  <path d="m747 202 133-14 86 6 22 8-77 12-111 2-59-6z" fill="#a3b0a3"/>
+  <path d="m755 115 130-8 35-48 39 51-2 83-73 12-125-3z" fill="#a6aa92"/>
+  <path d="m884 108 36-49 39 51-2 83-73 12z" fill="#889383"/>
+  <path d="m754 116 131-9-1 11-125 8zm131-8 35-49 38 51-4 4-34-44-32 47z" fill="#68766b"/>
+  <!-- A stone footing, with a shallow doorstep facing the yard. -->
+  <path d="m758 191 127 2 73-11-1 14-73 13-126-5z" fill="#67746a"/>
+  <g fill="none" stroke="#9da796" stroke-width="1.4">
+    <path d="m760 196 16 1 4-4m2 7 20 1 4-5m34 4 19 1 6-6m22 5 20-3 2-4m10 2 19-4 4-4m4 2 10-2"/>
+    <path d="m767 151 7-1 3 1m67 31 11-2 3 1m37-40 8-1m38 29 6-2"/>
+  </g>
+  <!-- Chimney, shingled roof and uneven snow along the ridge and eaves. -->
+  <g transform="translate(0 -8)">
+    <path d="m861 80-1-35 14-2 7 3-2 34z" fill="#766e60"/>
+    <path d="m858 46-1-5 18-3 9 4-1 5-9-3z" fill="#4e5850"/>
+    <path d="m858 41 15-5 11 4-9 2z" fill="#cbd1bd"/>
+    <path d="m863 52 10-1m-8 8 8-1m-1-13-1 7" fill="none" stroke="#505b53"/>
+  </g>
+  <use href="#cottage-roof" fill="#596b6c"/>
+  <use href="#cottage-roof" fill="url(#cut)"/>
+  <path d="m742 119 44-64 134-8 47 63-7 2-41-53-34 56-8 1 35-58-120 7-30 43 43-3-30 7-17 1-7 9z" fill="#d2d7c5"/>
+  <path d="m741 119 145-10 35-55 46 57-4 4-43-51-32 53-144 9z" fill="#435451"/>
+  <path d="m768 100 44-5 11 1-25 3zm43-17 61-5-14 4-47 3zm55-14 23-2-10 3z" fill="#b4c1b3"/>
+  <path d="m910 94 9-14 10 13-1 10-19 2z" fill="#667568"/>
+  <path d="m914 94 6-9 5 8-1 7-10 1z" fill="#495952"/>
+  <!-- A plank door and two shuttered casements. -->
+  <path d="m800 128 38-2-1 75-38 1z" fill="#49574e"/>
+  <path d="m804 132 29-2-1 68-29 1z" fill="#79715d"/>
+  <path d="m809 132-1 65m9-66-1 65m10-66-1 66" stroke="#50594e" fill="none"/>
+  <path d="m803 140 10-1-1 3-9 1zm-1 46 10-1v3h-10z" fill="#485349"/>
+  <path d="m825 165 5-1v3l-5 1z" fill="#bab39a"/>
+  <path d="m796 201 43-2 4 5-50 2zm-3 6 49-2-1 3-52 2z" fill="#b6beab"/>
+  <g id="cottage-window">
+    <path d="m0 0 22-1v27L0 27z" fill="#566459"/>
+    <path d="m3 3 16-1v21l-16 1z" fill="#788782"/>
+    <path d="m11 2 1 22M3 13l17-1" stroke="#43534f" stroke-width="2"/>
+    <path d="m-2 26 25-1 2 3-28 2z" fill="#d6dac7"/>
+  </g>
+  <use href="#cottage-window" x="767" y="141"/>
+  <use href="#cottage-window" x="849" y="137"/>
+  <path d="m904 126 26-4-1 32-26 4z" fill="#4c5b50"/>
+  <path d="m906 128 21-4-1 28-21 4z" fill="#747968"/>
+  <path d="m911 129-1 24m7-26-1 25m7-26-1 25m-17-2 20-20" fill="none" stroke="#525e51" stroke-width="1.2"/>
+  <path d="m746 206 16-7 18 1 14 3-17 2zm104-1 23-7 14 2 19-5 9 2-29 9zm89-10 18-9 13 2 12 9-22-3z" fill="#dce0cc"/>
+  <path d="m794 213 7-2 5 1-6 3zm14 4 7-1 2 2-6 2zm-25 5 8-3 4 2-8 3zm9 4 7-2 3 1-8 4z" fill="#9ba99d"/>
+  <path d="M539 279q94-33 211-37t278-28m-401 62q64-19 144-23t257-23" stroke="#a8b6a9" stroke-width="2" fill="none"/>
+  <path d="M0 0h1016v290H0z" filter="url(#paper)" opacity=".067"/>
 </svg>

@@ -40,7 +40,7 @@ lodgingLocales.en = {
     yard:["The old willow", "The raven sits on the same low branch as last night. From the inn step you can see it past the roof of the pigsty."]
   },
   subjects:{
-    yardTrail:"The road to the inn",
+    yardTrail:"The road to the houses",
     village:"The lit gable window",
     things:"Things",
     boardGap:"The gap beneath the shutter",
@@ -75,7 +75,7 @@ lodgingLocales.en = {
     keepRing:"Keep the ring and go to the door.",
     askWhat:"“What did you nearly have?”",
     goToWindow:"Walk straight to the inn door.",
-    walkToInn:"Walk to the inn.",
+    walkToInn:"Walk to the houses.",
     searchAsh:"Draw the whistle out with the poker.",
     ringBell:"Play the tune.",
     askPig:"“Are you still hungry?”",
@@ -161,7 +161,7 @@ lodgingLocales.en = {
     pinGlimmer:"You can just get two fingers round it. Little leaves are cut into the gold.",
     pinPocket:"You work a gold ring free. The little leaves go all the way round.",
     clearGap:"A little ash-grey dust lines the empty crack.",
-    pinReward:"“Wait a moment!” She finds a copper coin in her apron pocket and puts it in your hand. “Thank you. That’ll get you across the river.”",
+    pinReward:"“Wait a moment!” She finds a copper coin in her apron pocket and puts it in your hand. “Thank you for finding my ring.”",
     farePocket:"You close your hand round the copper. You can feel its smooth rim against your thumb.",
     riverFork:"Broad bootprints lead down through the reeds. A boat’s bow comes into view. An oar knocks against the gunwale.",
     riverAtDusk:"The last pair of prints points uphill. Down by the water the ferry is tied up for the night.",

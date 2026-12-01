@@ -88,6 +88,8 @@
 
   function refresh() {
     InnAmbience.setRoom(scene);
+    const sceneWidth = scene === 'dusk' || scene === 'yard' ? 1016 : viewWidth;
+    if (canvas.width !== sceneWidth) canvas.width = sceneWidth;
     canvas.dataset.scene = scene;
     sky.dataset.scene = scene;
     sky.style.display = outdoors() && scene !== 'cold' && scene !== 'lost' ? '' : 'none';
@@ -126,7 +128,7 @@
     $('#objects').replaceChildren(...subjects().map(id => {
       const button = document.createElement('button');
       const [,,w,h] = boundsOf(id);
-      Object.assign(button.style, {width:w/viewWidth*100+'%', height:h/viewHeight*100+'%'});
+      Object.assign(button.style, {width:w/canvas.width*100+'%', height:h/viewHeight*100+'%'});
       button.dataset.object = id;
       if (lodgingObjects[id].trailEnd) button.dataset.trail = '';
       button.textContent = copy.subjects[id];
@@ -142,7 +144,8 @@
     const width = viewWidth / zoom, height = viewHeight / zoom;
     // The traveller can turn and take a few steps before either edge of the camera follows.
     const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
-    const aimX = (player.x - 40) / (canvas.width - 80) * (canvas.width - width);
+    const yardFraming = (player.x - 40) / (viewWidth - 80) * (viewWidth - width);
+    const aimX = canvas.width > viewWidth ? Math.max(yardFraming, player.x - width * .62) : yardFraming;
     const followX = reframe ? aimX : clamp(cameraX, aimX - 2, aimX + 2);
     // Keep the raven and the sky in view until the traveller walks into the foreground.
     const anchor = outdoors() ? .98 : .84;
@@ -367,7 +370,7 @@
 
   function walk(x,y) {
     pending = null;
-    player.targetX = Math.max(16, Math.min(viewWidth - 16, x));
+    player.targetX = Math.max(16, Math.min(canvas.width - 16, x));
     player.targetY = Math.max(213, Math.min(280,y));
   }
   function updateHover() {
@@ -508,7 +511,7 @@
         vertical += directions[key][1];
       }
       walk(player.x + horizontal * 16, player.y + vertical * 16);
-      if ((horizontal < 0 && player.x <= 17) || (horizontal > 0 && player.x >= viewWidth-17)) {
+      if ((horizontal < 0 && player.x <= 17) || (horizontal > 0 && player.x >= canvas.width-17)) {
         const trail = subjects().find(id => {
           const object = lodgingObjects[id];
           return object.trailEnd && Math.sign(object.trailEnd[0] - player.x) === horizontal &&

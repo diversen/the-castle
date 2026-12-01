@@ -106,7 +106,7 @@ When you come down with the ring, she’s bending over the fire with her back to
 
 - **Hand her the ring.** “Look what I found!” You open your hand. “Oh, my ring!” She puts down the ladle and slips the ring onto her finger. She turns it until the little leaves face up. “That’s the way it goes.”
 
-  Just as you reach the door, she calls after you. “Wait a moment!” She finds a copper coin in her apron pocket and puts it in your hand. “Thank you. That’ll get you across the river.” If you play for the raven later, it has already seen the gold gleam on her hand.
+  Just as you reach the door, she calls after you. “Wait a moment!” She finds a copper coin in her apron pocket and puts it in your hand. “Thank you for finding my ring.” If you play for the raven later, it has already seen the gold gleam on her hand.
 
 - **Keep the ring.** You put it in your pocket and leave. Out on the doorstep you can hear her putting wood on the fire. She hasn’t yet asked what you found.
 

@@ -37,7 +37,7 @@ lodgingLocales.da = {
     yard:["Den gamle pil", "Ravnen sidder på sin lave gren fra i aftes. Fra krotrinnet kan du se den forbi svinestiens tag."]
   },
   subjects:{
-    yardTrail:"Vejen til kroen",
+    yardTrail:"Vejen til husene",
     village:"Det oplyste gavlvindue",
     things:"Ting",
     boardGap:"Sprækken under loftslugen",
@@ -72,7 +72,7 @@ lodgingLocales.da = {
     keepRing:"Behold ringen og gå hen til døren.",
     askWhat:"»Hvad havde du næsten?«",
     goToWindow:"Gå lige hen til krodøren.",
-    walkToInn:"Gå hen til kroen.",
+    walkToInn:"Gå hen til husene.",
     searchAsh:"Træk fløjten ud med ildrageren.",
     ringBell:"Spil melodien.",
     askPig:"»Er du stadig sulten?«",
@@ -158,7 +158,7 @@ lodgingLocales.da = {
     pinGlimmer:"Du kan lige få fat med to fingre. Der er skåret små blade i guldet.",
     pinPocket:"Du lirker en guldring op. De små blade går hele vejen rundt.",
     clearGap:"Der ligger lidt gråt støv i den tomme sprække.",
-    pinReward:"»Vent lidt!« Hun finder en kobbermønt i forklædelommen og lægger den i din hånd. »Tak skal du have. Den kan du komme over åen for.«",
+    pinReward:"»Vent lidt!« Hun finder en kobbermønt i forklædelommen og lægger den i din hånd. »Tak, fordi du fandt min ring.«",
     farePocket:"Du lukker hånden om mønten. Du kan mærke den glatte kant mod tommelfingeren.",
     riverFork:"Brede støvlespor fører ned mellem sivene. Du får øje på stævnen af en båd. En åre slår mod rælingen.",
     riverAtDusk:"De sidste spor vender op mod vejen. Nede ved vandet er færgen fortøjet for natten.",
