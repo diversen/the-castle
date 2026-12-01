@@ -16,6 +16,7 @@ body:has(#opening:not([hidden])) { background:#000; }
 .mode-option { font:1rem var(--label); color:var(--muted); }
 #opening input { margin:0; accent-color:var(--gold); }
 #begin { margin-top:1.5rem; padding:.5rem 1.8rem; border:1px solid var(--line); color:var(--gold); }
+#editor-link { margin-top:1.5rem; color:var(--muted); font:.95rem var(--label); }
 footer, .caption { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 h2,p { margin:0; font-weight:normal; }
 #speaker,footer { font:12px/1.5 var(--label); text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }

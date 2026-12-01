@@ -432,6 +432,7 @@
   const debugMode = $('#debug-mode');
   const canTestScenes = location.hostname === 'localhost' && ['http:', 'https:'].includes(location.protocol);
   $('.mode-option').hidden = !canTestScenes;
+  $('#editor-link').hidden = location.protocol !== 'file:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
   function setLanguage(lang) {
     copy = Object.hasOwn(lodgingLocales, lang) ? lodgingLocales[lang] : lodgingLocales.en;
     document.documentElement.lang = copy.lang;
@@ -439,6 +440,7 @@
     $('#game-title').textContent = copy.title;
     $('#begin').textContent = copy.begin;
     $('#debug-label').textContent = copy.debugMode;
+    $('#editor-link').textContent = copy.editorName;
     $('#languages').setAttribute('aria-label', copy.language);
     $('#languages input[value="' + copy.lang + '"]').checked = true;
     $('#info summary').setAttribute('aria-label', copy.sceneInfo);
@@ -451,10 +453,10 @@
     sound.textContent = copy.sound;
     sceneMenu.setAttribute('aria-label', copy.testScene);
     sceneMenu.replaceChildren();
-    for (const [id, label] of [['', copy.testScene], ...Object.entries(copy.starts)]) {
+    for (const id of ['', ...Object.keys(lodgingStarts)]) {
       const option = document.createElement('option');
       option.value = id;
-      option.textContent = label;
+      option.textContent = id ? copy.starts[id] : copy.testScene;
       option.disabled = !id;
       sceneMenu.append(option);
     }

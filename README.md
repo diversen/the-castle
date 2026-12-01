@@ -12,6 +12,8 @@ When publishing changed assets, bump the shared `?v=` number in `index.html`, `s
 
 `story.js` connects interactions to choices, discoveries and room changes. `locales/en.js` contains the original English text and `locales/da.js` contains the Danish translation under the same IDs. English is selected by default. Open `index.html?lang=da` to preselect Danish.
 
+Open [the dialogue editor](editor.html) directly or from the local title screen. Choose a checkpoint and a person or object. Expand choices to compare branches with their own inventory and story progress. Select a line or choice to edit its English original and Danish translation. Shared choices update everywhere they appear. The editor keeps drafts in the browser. Download each changed language file with **Hent en.js** or **Hent da.js**, replace its counterpart in `locales/`, and reload the game. When opened directly from disk, the editor asks you to select the original language file before downloading the edited copy.
+
 The engraved yard and inn are SVG backgrounds. `room.js` draws the traveller, inhabitants, shadows and moveable objects. Source Serif 4 and Source Sans 3 are bundled for offline reading. The font licence is in [fonts/OFL.txt](fonts/OFL.txt).
 
 Run `node --test` to check dialogue references, movement, scene transitions and puzzle progression. The earlier Kafka prototype is available in Git at `deadd9f`.

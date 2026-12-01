@@ -2,7 +2,7 @@ globalThis.lodgingLocales ??= {};
 lodgingLocales.da = {
   lang:'da', title:'Galgebakken', begin:'Begynd', language:'Sprog', sceneInfo:'Om scenen', explore:'Personer og steder',
   choices:'Svar og handlinger', back:'Træd tilbage.', restart:'Begynd forfra', sound:'Baggrundslyd', testScene:'Afprøv en scene…',
-  debugMode:'Testtilstand (spring mellem scener)',
+  debugMode:'Testtilstand (spring mellem scener)', editorName:'Dialogeditor',
   speakers:{
     bird:"Ravnen",
     pig:"Det lille svin",

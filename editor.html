@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dialogeditor · Galgebakken</title>
+  <link rel="stylesheet" href="fonts/typefaces.css">
+  <link rel="stylesheet" href="editor.css">
+  <script defer src="locales/en.js"></script>
+  <script defer src="locales/da.js"></script>
+  <script defer src="story.js"></script>
+  <script defer src="editor.js"></script>
+</head>
+<body>
+  <header><div><a href="index.html?lang=da">← Galgebakken</a><h1>Dialogeditor</h1></div></header>
+  <main>
+    <div class="filters">
+      <label>Scenestart<select id="checkpoint"></select></label>
+      <label>Person eller sted<select id="subject"></select></label>
+      <label>Vis træet på<select id="language"><option value="da">Dansk</option><option value="en">Engelsk</option></select></label>
+    </div>
+    <div class="workspace">
+      <section aria-labelledby="tree-title"><h2 id="tree-title">Dialogtræ</h2>
+        <p class="hint">Klik på en tekst for at rette den. Fold et valg ud for at følge grenen.</p>
+        <div id="tree"></div>
+      </section>
+      <aside aria-labelledby="edit-title">
+        <h2 id="edit-title">Ret tekst</h2>
+        <p id="entry-name"></p>
+        <label>Engelsk original<textarea id="en" lang="en" rows="4"></textarea></label>
+        <label>Dansk oversættelse<textarea id="da" lang="da" rows="4"></textarea></label>
+        <p id="draft-status" role="status"></p>
+        <div class="downloads"><button id="export-en">Hent en.js</button><button id="export-da">Hent da.js</button></div>
+        <p class="hint" id="save-help">Læg den hentede fil i spillets locales-mappe for at bruge teksten i spillet.</p>
+        <p id="export-status" role="status"></p>
+        <input type="file" id="source-file" accept=".js" hidden>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

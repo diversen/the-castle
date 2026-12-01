@@ -30,20 +30,21 @@ const lodgingObjects = {
   table: { bounds:[432,149,73,58], stand:[462,223] }
 };
 
+// Both scene menus follow this story order. Alternate starts for the same beat stay together.
 const lodgingStarts = {
   walk: ['walk', [283,237], []],
-  ringAtInn: ['morning', [558,228], ['bedReady','bootsOn','bell','heardClue','loftPermission','brooch']],
-  bellYard: ['yard', [420,240], ['bedReady','bootsOn','bell']],
-  landing: ['landing', [468,245], ['bedReady','bootsOn','bell','returnedBrooch','coin']],
   arrival: ['dusk', [338,247], []],
   parlour: ['evening', [67,228], []],
   pigsty: ['pigsty', [112,226], ['offeredBoard','agreedToFeedPigs']],
-  loft: ['morning', [388,225], ['bedReady','bootsOn','bell','heardClue']],
   dream: ['dream', [512,231], ['bedReady']],
   breakfast: ['morning', [507,231], ['bedReady']],
   yard: ['yard', [480,232], ['bedReady','bootsOn']],
+  bellYard: ['yard', [420,240], ['bedReady','bootsOn','bell']],
+  loft: ['morning', [388,225], ['bedReady','bootsOn','bell','heardClue']],
+  ringAtInn: ['morning', [558,228], ['bedReady','bootsOn','bell','heardClue','loftPermission','brooch']],
   roadHungry: ['marsh', [308,229], ['bedReady','bootsOn']],
-  roadFed: ['marsh', [308,229], ['bedReady','bootsOn','ate']]
+  roadFed: ['marsh', [308,229], ['bedReady','bootsOn','ate']],
+  landing: ['landing', [468,245], ['bedReady','bootsOn','bell','returnedBrooch','coin']]
 };
 
 function deathEnding(scene) { return scene === 'lost'; }
