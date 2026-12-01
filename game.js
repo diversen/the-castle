@@ -55,6 +55,8 @@
     if (action) paragraph.className = 'chosen-action';
     else if (kind === 'player') paragraph.className = 'thought';
     paragraph.textContent = action ? copy.actions[action] : copy.lines[line];
+    if (action) paragraph.dataset.action = action;
+    else paragraph.dataset.lineText = line;
     if (line) entry.dataset.line = line;
     entry.append(byline, paragraph);
     return entry;
@@ -100,6 +102,7 @@
     const shortcut = $('#inn-shortcut');
     shortcut.hidden = scene !== 'walk' || !flags.has('knowsRoad');
     shortcut.textContent = copy.actions.goToWindow;
+    shortcut.dataset.action = 'goToWindow';
     const note = copy.places[scene][1];
     const ended = isEnding(scene);
     world.inert = ended;
@@ -115,9 +118,14 @@
       text.className = scene === 'cold' ? 'thought' : '';
       if (scene === 'cold') {
         const fallen = flags.has('triedToStand');
-        text.textContent = copy.lines[fallen ? 'coldCheek' : 'coldKnee'];
-        endingAction.textContent = copy.actions[fallen ? 'closeEyes' : 'tryToStand'];
-      } else text.textContent = note;
+        text.dataset.lineText = fallen ? 'coldCheek' : 'coldKnee';
+        endingAction.dataset.action = fallen ? 'closeEyes' : 'tryToStand';
+        text.textContent = copy.lines[text.dataset.lineText];
+        endingAction.textContent = copy.actions[endingAction.dataset.action];
+      } else {
+        delete text.dataset.lineText;
+        text.textContent = note;
+      }
     }
     $('#line').textContent = note;
     $('#speaker').textContent = copy.speakers.narrator;
@@ -227,10 +235,11 @@
     currentLine = line;
     const group = $('#choices');
     group.replaceChildren();
-    function add(label, callback) {
+    function add(label, callback, action) {
       const button = document.createElement('button'), number = document.createElement('span');
       number.textContent = (group.childElementCount + 1) + '.';
       button.append(number, document.createTextNode(label));
+      if (action) button.dataset.choice = action;
       button.addEventListener('click', callback);
       group.append(button);
     }
@@ -254,7 +263,7 @@
       add(copy.actions[action], () => {
         if (effect.deliverTo) approach(effect.deliverTo, perform);
         else perform(id);
-      });
+      }, action);
     }
     add(copy.back, leaveScene);
     group.firstElementChild.focus({preventScroll:true});
@@ -432,7 +441,24 @@
   const debugMode = $('#debug-mode');
   const canTestScenes = location.hostname === 'localhost' && ['http:', 'https:'].includes(location.protocol);
   $('.mode-option').hidden = !canTestScenes;
-  $('#editor-link').hidden = location.protocol !== 'file:' && !['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  const localEditor = ['http:', 'https:'].includes(location.protocol) &&
+    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  $('#editor-link').hidden = !localEditor;
+  if (location.protocol === 'http:' && ['localhost','127.0.0.1'].includes(location.hostname) && 'BroadcastChannel' in window) {
+    const channel = new BroadcastChannel('gallows-dialogue');
+    channel.onmessage = ({data}) => {
+      const {lang, group, id, value} = data ?? {};
+      if (!['da','en'].includes(lang) || !['lines','actions'].includes(group) ||
+          !Object.hasOwn(lodgingLocales[lang][group], id) || typeof value !== 'string') return;
+      lodgingLocales[lang][group][id] = value;
+      if (copy?.lang !== lang) return;
+      const attribute = group === 'lines' ? 'data-line-text' : 'data-action';
+      for (const label of document.querySelectorAll('[' + attribute + '="' + id + '"]')) label.textContent = value;
+      if (group === 'actions') for (const button of document.querySelectorAll('[data-choice="' + id + '"]')) {
+        button.lastChild.textContent = value;
+      }
+    };
+  }
   function setLanguage(lang) {
     copy = Object.hasOwn(lodgingLocales, lang) ? lodgingLocales[lang] : lodgingLocales.en;
     document.documentElement.lang = copy.lang;

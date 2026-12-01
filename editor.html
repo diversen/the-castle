@@ -27,13 +27,12 @@
       <aside aria-labelledby="edit-title">
         <h2 id="edit-title">Ret tekst</h2>
         <p id="entry-name"></p>
-        <label>Engelsk original<textarea id="en" lang="en" rows="4"></textarea></label>
-        <label>Dansk oversættelse<textarea id="da" lang="da" rows="4"></textarea></label>
+        <label>Engelsk original<textarea id="en" lang="en" rows="4" readonly></textarea></label>
+        <label>Dansk oversættelse<textarea id="da" lang="da" rows="4" readonly></textarea></label>
         <p id="draft-status" role="status"></p>
-        <div class="downloads"><button id="export-en">Hent en.js</button><button id="export-da">Hent da.js</button></div>
-        <p class="hint" id="save-help">Læg den hentede fil i spillets locales-mappe for at bruge teksten i spillet.</p>
-        <p id="export-status" role="status"></p>
-        <input type="file" id="source-file" accept=".js" hidden>
+        <div id="save-errors" aria-live="polite"></div>
+        <button id="save" type="button" disabled>Gem</button>
+        <p class="hint" id="save-help">For at gemme skal du køre <code>python3 main.py</code> i spilmappen og åbne <a href="http://localhost:8000/editor.html">den lokale dialogeditor</a>.</p>
       </aside>
     </div>
   </main>

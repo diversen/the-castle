@@ -125,6 +125,16 @@ test('the title screen remembers the selected test mode when starting again', ()
   assert.equal(game.get('#debug-mode').checked,false);
 });
 
+test('the title screen shows the dialogue editor only on a loopback web address', () => {
+  for (const [url, visible] of [
+    ['http://localhost:8000', true], ['https://127.0.0.1', true], ['http://[::1]:8000', true],
+    ['file:///demo/index.html', false], ['https://localhost.example.org', false], ['http://192.168.1.10', false]
+  ]) {
+    const game = play(undefined, false, undefined, url);
+    assert.equal(game.get('#editor-link').hidden, !visible, url);
+  }
+});
+
 test('scene selection is unavailable outside the localhost web server', () => {
   const saved = {scene:'morning', at:[507,231], flags:[], debugMode:true};
   for (const url of ['file:///demo/index.html', 'https://localhost.example.org', 'http://127.0.0.1:8000']) {
