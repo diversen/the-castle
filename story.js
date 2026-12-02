@@ -11,7 +11,12 @@ const lodgingObjects = {
   wayBack: { bounds:[455,226,185,51], stand:[455,237], trailEnd:[670,266], routes:{landingDusk:'upFromFerryDusk', landing:'upFromFerry'} },
   gallows: { bounds:[125,24,89,106] },
   village: { bounds:[389,83,115,39] },
-  yardTrail: { bounds:[448,194,192,55], stand:[455,227], trailEnd:[669,208], routes:{walk:'eveningYard', walkDay:'innYard'} },
+  yardTrail: {
+    bounds:[448,178,180,60], stand:[455,224], bends:[[564,209],[602,202],[613,199],[615,191]], trailEnd:[608,184],
+    // The rest of the painted lane can be selected from a distance.
+    distantPath:[[564,177],[491,169],[450,162],[425,153],[434,147],[468,137],[457,132],[400,120]],
+    routes:{walk:'eveningYard', walkDay:'innYard'}
+  },
   roadSign: { bounds:[0,183,190,46], stand:[190,215], trailEnd:[-30,199], routes:{dusk:'roadFromYard', yard:'roadFromYardDay'} },
   windbreak: { bounds:[430,113,130,89], stand:[482,215] },
   keeper: { bounds:[401,104,35,49], stand:[388,225] },

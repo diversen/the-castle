@@ -70,6 +70,7 @@ footer { text-transform:none; letter-spacing:normal; }
 .scene-art { position:relative; aspect-ratio:640 / 290; overflow:clip; }
 #scene-fade { position:absolute; inset:0; z-index:2; background:#000; pointer-events:none; }
 #world { position:absolute; inset:0 auto auto 0; width:100%; height:100%; }
+#forest-river { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; background:url("forest-river.svg?v=0.1.7") center / 100% 100% no-repeat; }
 #room { position:relative; }
 #objects { position:absolute; inset:0; z-index:2; overflow:clip; pointer-events:none; }
 #objects button { position:absolute; opacity:0; padding:0; }
@@ -90,10 +91,11 @@ footer { text-transform:none; letter-spacing:normal; }
 #sky:is([data-scene="dusk"], [data-scene="yard"]) #yard-skyline,
 #sky:is([data-scene="across"], [data-scene="landingDusk"], [data-scene="landing"], [data-scene="ferried"]) #marsh-skyline,
 #sky:is([data-scene="landingDusk"], [data-scene="ferried"]) #distant-inn { display:inline; }
+#sky:is([data-scene="landingDusk"], [data-scene="landing"]) :is(#marsh-skyline, #distant-inn) { transform:translateY(-22px); }
 #sky:is([data-scene="walk"], [data-scene="dusk"]) #winter-moon,
 #sky:is([data-scene="walk"], [data-scene="walkDay"]) #yard-skyline { display:inline; }
 #sky[data-scene="walk"] { background:linear-gradient(#384852,#8b9794 60%,#c8c7ae); }
-#room:is([data-scene="walk"], [data-scene="walkDay"]) { background:url("winter-road.svg?v=0.1.5") center / 100% 100% no-repeat; }
+#room:is([data-scene="walk"], [data-scene="walkDay"]) { background:url("winter-road.svg?v=0.1.7") center / 100% 100% no-repeat; }
 #winter-title { position:absolute; top:20%; width:100%; text-align:center; color:#fff8e4; text-shadow:0 1px 5px #152025; pointer-events:none; animation:winter-title 5s forwards; }
 @media(max-width:680px) {
   #winter-title { top:32%; font-size:clamp(14px,4vw,18px); }

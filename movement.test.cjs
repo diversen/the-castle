@@ -26,6 +26,7 @@ function play(start, reducedMotion = false, sessionStorage, url = 'http://localh
   canvas.width = 640;
   canvas.height = 290;
   canvas.getContext = () => new Proxy({}, {get: () => () => {}});
+  get('#forest-river').getContext = canvas.getContext;
   get('.scene-art').getBoundingClientRect = () => ({left: 30, top: 20, width: 960, height: 435});
   const document = Object.assign(new Element(), {
     documentElement: {}, querySelector: get, createElement: () => new Element(), createTextNode: value => value
@@ -86,6 +87,20 @@ function play(start, reducedMotion = false, sessionStorage, url = 'http://localh
   tick();
   return {env, get, canvas, tick, inspect, choose, camera, pointAt, document};
 }
+
+test('the forest river flows automatically while the player stands still', () => {
+  const game = play('walk', true);
+  const frames = [];
+  game.env.drawRiverCurrent = (ctx, time) => frames.push(time);
+  game.tick(2);
+  assert.equal(frames.length, 2);
+  assert.ok(frames[1] > frames[0]);
+  game.inspect('yardTrail');
+  assert.equal(game.get('#forest-river').hidden, true);
+  const lastFrameCount = frames.length;
+  game.tick(2);
+  assert.equal(frames.length, lastFrameCount);
+});
 
 test('the title screen remembers the selected test mode when starting again', () => {
   const data = new Map();
@@ -284,6 +299,22 @@ test('the yard and marsh pan with the traveller and hold their framing during di
     for (let i=0; i<20; i++) tick();
     assert.equal(get('.dialogue').hidden,false);
     assert.deepEqual(camera(),reading);
+  }
+});
+
+test('walking down the ferry bank keeps the horizon steady and the traveller in frame', () => {
+  for (const scene of ['landing', 'landingDusk']) {
+    const saved = {scene, at:[468,213], flags:[]};
+    const {canvas, tick, camera, env} = play(undefined, false, {getItem:() => JSON.stringify(saved)});
+    const initial = camera();
+    for (const [key, destination] of [['ArrowDown',280], ['ArrowUp',213]]) {
+      canvas.events.keydown({key, preventDefault(){}});
+      tick(70);
+      canvas.events.blur();
+      assert.equal(camera().y, initial.y);
+      assert.ok(Math.abs(env.pose.y - destination) < .1);
+      assert.ok((env.pose.y + 6 - initial.y) * initial.zoom <= canvas.height);
+    }
   }
 });
 
@@ -523,7 +554,7 @@ test('the keeper welcomes travellers resuming the retired guest encounter', () =
   }
 });
 
-test('walking out along the tracks crosses the edge before the fade in either direction', () => {
+test('the forest road turns uphill while the other tracks cross the edge before the fade', () => {
   const {get, tick, env, canvas, pointAt} = play('arrival');
   canvas.events.click(pointAt(220,236));
   tick(100);
@@ -536,12 +567,19 @@ test('walking out along the tracks crosses the edge before the fade in either di
   tick(16);
   canvas.events.blur();
   for (const [key,outside,destination, startPoint] of [
-    ['ArrowLeft',-30,'walk'], ['ArrowRight',669,'dusk'],
+    ['ArrowLeft',-30,'walk'], ['ArrowUp',608,'dusk'],
     ['ArrowLeft',-30,'landingDusk',[236,273]], ['ArrowRight',670,'dusk',[430,263]]
   ]) {
     if (startPoint) {
       canvas.events.click(pointAt(...startPoint));
       tick(160);
+    }
+    if (env.pose.scene === 'walk') {
+      canvas.events.keydown({key:'ArrowRight',preventDefault(){}});
+      tick(80);
+      canvas.events.blur();
+      assert.equal(env.pose.x,624);
+      assert.equal(get('#scene-fade').hidden,true);
     }
     canvas.events.keydown({key,preventDefault(){}});
     for (let i=0; i<200 && get('#scene-fade').hidden; i++) {
@@ -553,6 +591,21 @@ test('walking out along the tracks crosses the edge before the fade in either di
     for (let i=0; i<55; i++) tick();
     assert.equal(env.pose.scene,destination);
   }
+});
+
+test('clicking the distant forest lane follows the bend, including after a reload', () => {
+  const {canvas, pointAt, tick, env} = play('walk');
+  canvas.events.click(pointAt(446,143));
+  for (let i=0; i<180 && env.pose.y>195; i++) tick();
+  assert.equal(env.pose.scene,'walk');
+  assert.ok(env.pose.x>610 && env.pose.y<=195);
+  const saved = {scene:'walkDay', at:[env.pose.x,env.pose.y], flags:['bootsOn'], trail:'yardTrail'};
+  const resumed = play(undefined,false,{getItem:() => JSON.stringify(saved)});
+  resumed.tick(12);
+  assert.ok(resumed.env.pose.y<saved.at[1]);
+  resumed.tick(100);
+  assert.equal(resumed.env.pose.scene,'yard');
+  assert.ok(resumed.env.pose.flags.includes('bootsOn'));
 });
 
 test('the two visible yard paths lead to the forest and the ferry in both directions', () => {

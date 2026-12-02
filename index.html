@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallows Hill</title>
   <link rel="stylesheet" href="fonts/typefaces.css?v=0.1.5">
-  <link rel="stylesheet" href="style.css?v=0.1.5">
-  <script defer src="locales/en.js?v=0.1.5"></script>
-  <script defer src="locales/da.js?v=0.1.5"></script>
+  <link rel="stylesheet" href="style.css?v=0.1.9">
+  <script defer src="locales/en.js?v=0.1.9"></script>
+  <script defer src="locales/da.js?v=0.1.9"></script>
   <script defer src="story.js?v=0.1.5"></script>
   <script defer src="session.js?v=0.1.5"></script>
-  <script defer src="room.js?v=0.1.5"></script>
+  <script defer src="room.js?v=0.1.11"></script>
   <script defer src="ambience.js?v=0.1.5"></script>
   <script defer src="text-editor.js?v=0.1.5"></script>
   <script defer src="scene-texts.js?v=0.1.5"></script>
   <script defer src="scene-editor.js?v=0.1.5"></script>
-  <script defer src="game.js?v=0.1.5"></script>
+  <script defer src="game.js?v=0.1.9"></script>
 </head>
 <body>
   <main id="opening" aria-labelledby="game-title">
@@ -47,6 +47,7 @@
           <g id="distant-inn"><path d="m528 90 6-5h13l6 5-2 4-21 1z" fill="#596663"/><path d="M540 90h3v3h-3z" fill="#f2ce92"/></g>
         </svg>
         <div id="world">
+          <canvas id="forest-river" width="640" height="290" aria-hidden="true" hidden></canvas>
           <canvas id="room" tabindex="0" width="640" height="290" role="img"></canvas>
           <div id="objects" role="group"></div>
         </div>
@@ -73,7 +74,8 @@
         <svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
           <path d="m7 2 4 1 4-1-2 5c1 3 6 6 6 11 0 3-4 4-8 4s-8-1-8-4c0-5 5-8 6-11z M7 7h8m-2 1 4 3m-8 3-2 4"/>
         </svg><span id="things-label"></span>
-      </button><select id="test-scene" hidden></select><button id="sound" aria-pressed="false" hidden></button><button id="restart"></button></footer>
+      </button><select id="test-scene" hidden></select>
+      <button id="sound" aria-pressed="false" hidden></button><button id="restart"></button></footer>
     <details id="scene-editor" hidden open>
       <summary></summary>
       <div class="edit-toolbar"><button id="save" type="button" disabled></button><span id="draft-status" role="status"></span></div>

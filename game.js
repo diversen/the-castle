@@ -2,6 +2,7 @@
 (() => {
   const $ = selector => document.querySelector(selector);
   const canvas = $('#room'), ctx = canvas.getContext('2d');
+  const river = $('#forest-river'), riverContext = river.getContext('2d');
   let copy;
   const sky = $('#sky'), lowClouds = $('#low-clouds'), highClouds = $('#high-clouds');
   const sound = $('#sound');
@@ -20,6 +21,7 @@
 
 
   let scene, player, activeObject, pending, hovered, pointer, lastTime;
+  let trailSteps = [];
   let frameRequest, onArrival;
   let flags = new Set();
   const histories = new Map();
@@ -32,6 +34,7 @@
   const arrows = new Set();
   const directions = { ArrowRight:[1,0], ArrowLeft:[-1,0], ArrowDown:[0,1], ArrowUp:[0,-1] };
   const keyboardSpeed = 72, clickSpeed = 98;
+  const walkTop = 213;
   function outdoors() { return outdoorScene(scene); }
   function subjects() { return lodgingSubjects(scene, flags); }
   function boundsOf(id) {
@@ -91,6 +94,7 @@
   function refresh() {
     InnAmbience.setRoom(scene);
     canvas.dataset.scene = scene;
+    river.hidden = !onForestRoad(scene);
     sky.dataset.scene = scene;
     sky.style.display = outdoors() && scene !== 'cold' && scene !== 'lost' ? '' : 'none';
     canvas.dataset.innLight = outdoors() ? '' : scene === 'evening' ? 'night' : scene === 'morning' ? 'day' : scene;
@@ -143,8 +147,8 @@
   function updateCamera(force = false, travellerMoved = false) {
     const area = outdoors() ? scene : 'inn';
     const reframe = area !== cameraRoom;
-    const inYard = scene === 'dusk' || scene === 'yard';
-    zoom = isEnding(scene) ? 1 : inYard ? 1.06 : 1.14;
+    const wideView = scene === 'dusk' || scene === 'yard' || atLanding(scene);
+    zoom = isEnding(scene) ? 1 : wideView ? 1.06 : 1.14;
     const width = viewWidth / zoom, height = viewHeight / zoom;
     // The traveller can turn and take a few steps before either edge of the camera follows.
     const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -156,8 +160,8 @@
     const aimY = player.y - height * anchor;
     const followY = reframe ? aimY : clamp(cameraY, aimY - height * margin, aimY + height * margin);
     const x = clamp(followX, 0, canvas.width - width);
-    // Both branches of the fork stay visible even when arriving on the upper path.
-    const y = inYard ? canvas.height - height : clamp(followY, 0, canvas.height - height);
+    // Frame the full walking depth at the fork and ferry so the bank stays level against the skyline.
+    const y = wideView ? canvas.height - height : clamp(followY, 0, canvas.height - height);
     const cameraChanged = force || reframe || x !== cameraX || y !== cameraY;
     if (!cameraChanged && !travellerMoved) return;
     if (carryingCandle(scene, flags)) {
@@ -276,6 +280,22 @@
     const [sx,sy] = trail.stand, [ex,ey] = trail.trailEnd;
     return sy + (ey-sy) * (x-sx) / (ex-sx);
   }
+  function trailPoints(trail) {
+    return [trail.stand, ...(trail.bends ?? []), trail.trailEnd];
+  }
+  function nearestOnTrail(point, points) {
+    let nearest;
+    for (let i = 1; i < points.length; i++) {
+      const [x,y] = points[i-1];
+      const dx = points[i][0] - x, dy = points[i][1] - y;
+      const along = ((point.x-x)*dx + (point.y-y)*dy) / (dx*dx + dy*dy);
+      const t = Math.max(0, Math.min(1, along));
+      const at = [x + t*dx, y + t*dy];
+      const distance = Math.hypot(point.x-at[0], point.y-at[1]);
+      if (!nearest || distance < nearest.distance) nearest = {at, next:i, distance};
+    }
+    return nearest;
+  }
   function approach(id, whenReached) {
     if (doorwayFade || !subjects().includes(id)) return;
     arrows.clear();
@@ -288,10 +308,10 @@
     if (stand) {
       [player.targetX, player.targetY] = stand;
       if (object.trailEnd) {
-        const endX = object.trailEnd[0];
-        const left = Math.min(stand[0],endX), right = Math.max(stand[0],endX);
-        player.targetX = Math.max(left, Math.min(right, player.x));
-        player.targetY = trailHeight(object, player.targetX);
+        const points = trailPoints(object);
+        const join = nearestOnTrail(player, points);
+        [player.targetX, player.targetY] = join.at;
+        trailSteps = points.slice(join.next);
       }
       canvas.focus({preventScroll:true});
     } else {
@@ -304,8 +324,8 @@
   function arrive() {
     const id = pending;
     const object = lodgingObjects[id];
-    if (object.trailEnd && player.targetX !== object.trailEnd[0]) {
-      [player.targetX, player.targetY] = object.trailEnd;
+    if (object.trailEnd && trailSteps.length) {
+      [player.targetX, player.targetY] = trailSteps.shift();
       return;
     }
     pending = null;
@@ -367,6 +387,11 @@
   }
   function objectAt(p) {
     return subjects().find(id => {
+      const trail = lodgingObjects[id];
+      if (trail.distantPath) {
+        const points = trailPoints(trail).concat(trail.distantPath);
+        return nearestOnTrail(p, points).distance <= 10;
+      }
       const [x,y,w,h] = boundsOf(id);
       return p.x >= x && p.x <= x+w && p.y >= y && p.y <= y+h;
     });
@@ -375,7 +400,7 @@
   function walk(x,y) {
     pending = null;
     player.targetX = Math.max(16, Math.min(viewWidth - 16, x));
-    player.targetY = Math.max(213, Math.min(280,y));
+    player.targetY = Math.max(walkTop, Math.min(280,y));
   }
   function updateHover() {
     hovered = pointer && objectAt(worldPoint(pointer));
@@ -554,7 +579,11 @@
         vertical += directions[key][1];
       }
       walk(player.x + horizontal * 16, player.y + vertical * 16);
-      if ((horizontal < 0 && player.x <= 17) || (horizontal > 0 && player.x >= viewWidth-17)) {
+      if (onForestRoad(scene)) {
+        // Walking up at the mouth of the bend picks up the ruts beyond the free-walking area.
+        const [turnX] = lodgingObjects.yardTrail.trailEnd;
+        if (vertical < 0 && player.y <= walkTop+1 && Math.abs(player.x-turnX) <= 42) approach('yardTrail');
+      } else if ((horizontal < 0 && player.x <= 17) || (horizontal > 0 && player.x >= viewWidth-17)) {
         const trail = subjects().find(id => {
           const object = lodgingObjects[id];
           return object.trailEnd && Math.sign(object.trailEnd[0] - player.x) === horizontal &&
@@ -564,8 +593,7 @@
       }
     }
     const dx = player.targetX-player.x, dy = player.targetY-player.y, distance = Math.hypot(dx,dy);
-    const trailEnd = lodgingObjects[pending]?.trailEnd;
-    const joiningTrail = trailEnd && player.targetX !== trailEnd[0];
+    const joiningTrail = lodgingObjects[pending]?.trailEnd && trailSteps.length > 0;
     if (distance > 0.1) {
       // Slow down over the last few pixels so the final step settles at the target.
       const brakingSpeed = joiningTrail ? clickSpeed : Math.sqrt(2 * 480 * distance);
@@ -595,12 +623,21 @@
       const highPeriod = driftPeriod * 2;
       highClouds.setAttribute('transform', 'translate(' + (time % highPeriod / highPeriod * viewWidth) + ' 0)');
     }
+    if (!river.hidden) drawRiverCurrent(riverContext, time);
     drawLodgingScene(ctx, scene, flags, player, time);
     if (hovered) {
       ctx.strokeStyle = '#e4c986';
       ctx.setLineDash([3,4]);
-      const [x,y,w,h] = boundsOf(hovered);
-      ctx.strokeRect(x,y,w,h);
+      const trail = lodgingObjects[hovered];
+      if (trail.distantPath) {
+        ctx.beginPath();
+        ctx.moveTo(...trail.stand);
+        for (const point of trailPoints(trail).slice(1).concat(trail.distantPath)) ctx.lineTo(...point);
+        ctx.stroke();
+      } else {
+        const [x,y,w,h] = boundsOf(hovered);
+        ctx.strokeRect(x,y,w,h);
+      }
       ctx.setLineDash([]);
     }
     frameRequest = requestAnimationFrame(frame);

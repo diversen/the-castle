@@ -1,13 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
   <defs>
     <pattern id="cut" width="21" height="10" patternUnits="userSpaceOnUse"><path d="m-3 10 19-9m-5 11 15-7" fill="none" stroke="#202e31" stroke-width=".9"/></pattern>
-    <pattern id="snow" width="83" height="23" patternUnits="userSpaceOnUse"><path d="m2 9 20-2m16 12 26-4m5-12 11-1" fill="none" stroke="#788c87" opacity=".65" stroke-width=".8"/></pattern>
     <pattern id="timber" width="91" height="17" patternUnits="userSpaceOnUse"><path d="m0 16 91-2m-72-9 30-1m9 7 22-3" fill="none" stroke="#95a095" stroke-width=".8"/></pattern>
     <path id="roof" d="m357 104 50-64 134-31 99 38v39l-96-40-133 34-38 41z"/>
     <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
   </defs>
   <path d="M0 151q88-37 161-39l71 4 88-10 92 16 228-4v172H0z" fill="#b7c1af"/>
   <path d="m0 171 103-34 91-15-75 24zm211-25 65-17 86-8-56 13z" fill="#8c9e96"/>
+  <!-- Thin snow over the rise; a deeper pocket behind the willow. -->
+  <path fill="#d0d5c3" d="M-5 163 Q37 142 76 139 Q54 141 35 152 L43 150 17 158Z
+    M103 137 Q122 129 139 131 T175 126 Q160 134 144 134 L150 135 Q127 132 103 137Z
+    M201 127 Q228 119 255 121 Q236 124 220 124Z"/>
   <!-- The last strip of open water in the marsh, between the road and the hills. -->
   <path d="m194 148 32-7 37-3 20-6 28-2-26 4-18 7-37 2-29 7z" fill="#687e7d"/>
   <path d="m212 146 18-5 27-2m16-3 12-4 15-1" fill="none" stroke="#d5d9c6" stroke-width="1.3"/>
@@ -29,7 +32,38 @@
   </g>
 
   <path d="M0 202l98-13 91-26 90-7 131 5 230-16v145H0z" fill="#cad0bd"/>
-  <path d="M0 202l98-13 91-26 90-7 131 5 230-16v145H0z" fill="url(#snow)"/>
+  <!-- Snow banks up along the fence and walls. The centre of the yard is worn flat. -->
+  <g fill="#adbbaf">
+    <path d="M57 193 Q83 183 103 183 T153 175 Q134 184 112 186 L123 186
+      Q111 189 98 187 Q81 187 57 193Z M175 179 Q197 167 215 167 T257 161
+      Q245 168 224 170 Q203 169 188 176Z"/>
+    <path d="M-5 232 Q19 221 45 222 T82 218 Q68 226 49 225 L55 227
+      Q37 224 24 228 L-5 237Z M106 235 Q133 223 160 225 Q147 226 136 230Z"/>
+    <path d="M215 214 Q232 207 249 205 T272 200 Q268 207 253 209 L259 209
+      Q246 212 235 210Z M319 219 Q342 207 367 207 T407 202 Q394 211 369 211
+      L379 212 Q354 211 341 216Z"/>
+    <path d="M523 228 Q543 218 563 216 T603 211 Q624 210 646 201 V207
+      Q629 214 606 215 L616 216 Q588 215 568 220Z"/>
+    <path d="M167 277 Q196 259 226 257 T279 249 Q261 258 238 260 L246 261
+      Q219 259 195 270Z M389 266 Q412 256 438 257 Q462 259 485 251
+      Q472 262 448 261 Q422 259 406 264Z M561 281 Q610 257 647 255 V259
+      Q619 259 595 272 L606 265Z"/>
+  </g>
+  <g fill="#e0e2cf">
+    <path d="M71 187 Q90 180 106 181 L133 178 Q123 182 109 183Z
+      M184 172 Q203 163 225 164 L236 163 Q226 167 211 166Z"/>
+    <path d="M-5 227 Q18 217 43 219 L61 219 Q47 222 33 221Z
+      M229 207 Q244 200 262 200 Q251 204 245 204Z
+      M328 213 Q348 203 367 205 L387 203 Q376 207 361 207Z"/>
+    <path d="M540 220 Q567 209 596 210 L612 208 Q598 213 581 212Z
+      M177 268 Q204 251 227 254 L251 251 Q240 255 225 255Z
+      M406 259 Q426 253 442 255 Q432 257 422 256Z"/>
+  </g>
+  <path fill="none" stroke="#899c90" stroke-width=".75" stroke-linecap="round"
+    d="M92 188 101 186 M101 189 107 188 M199 172 208 169 M16 230 Q23 226 33 226
+       M26 230 31 228 M244 211 251 209 M344 215 354 211 M351 215 357 213
+       M573 219 582 217 M591 216 600 215 M207 265 217 261 M223 261 230 260
+       M425 260 433 259 M609 266 620 261"/>
   <!-- The higher footpath follows the willow bank. The deeper cart ruts fall towards the river. -->
   <path d="M-8 193q85 2 165 12 38 5 88 22l55 9-51-3q-57-14-96-19Q74 204-8 207z" fill="#b0bdad"/>
   <path d="M-8 195q68 0 142 10l53 9-65-7-80-7-50-1z" fill="#84968a"/>
@@ -62,6 +96,8 @@
   <path d="m376 100 34-47 135-32 95 39v144l-119 14-141-14z" fill="url(#timber)"/>
   <use href="#roof" fill="#35464a"/><use href="#roof" fill="url(#cut)"/>
   <path d="m354 106 51-71L542 4l98 38v8L541 15 410 43l-47 64zm50-32 29-27 61-15-55 20z" fill="#c1c8b6"/>
+  <path fill="#dadfcd" d="M364 96 406 36 449 27 412 39 395 58 398 51Z
+    M475 23 542 5 569 16 542 10 524 15 529 12Z M415 64 434 48 456 43 437 50Z"/>
   <path d="m370 109 39-38 136-33 95 38v10l-97-38-128 33-37 40z" fill="#27373b"/>
   <path d="m382 113 7-6 4 99-8-1zm151-54 10-3-6 156-9 3zm69 16 8 3-6 125-8 2z" fill="#344849"/>
   <path d="m467 110 48-7 3 110-50 2z" fill="#223237"/><path d="m472 113 39-5 1 102-37 1z" fill="#645e4c"/>

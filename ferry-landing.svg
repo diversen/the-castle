@@ -3,12 +3,15 @@
     <path id="channel" d="M-6 146 Q53 138 97 131 T180 127 Q232 131 270 126
       T375 115 Q438 110 486 111 T582 107 Q614 106 646 100 V137 L390 186 -6 218Z"/>
     <clipPath id="water"><use href="#channel"/></clipPath>
-    <pattern id="snow" patternUnits="userSpaceOnUse" width="62" height="23"><path d="m3 15 14-3m14 9 22-4m-11-13 11-2" fill="none" stroke="#abb7ab" stroke-width=".8"/></pattern>
     <pattern id="cuts" patternUnits="userSpaceOnUse" width="12" height="8"><path d="m-2 8 13-7m-2 9 8-5" stroke="#384a48" fill="none" stroke-width=".8"/></pattern>
     <path id="print" d="m-5-2 4-2 5 1 1 3-5 2-4-1zm-4 2 3-1 1 3-3 1z"/>
   </defs>
   <!-- The open channel curves round a low bank on the far side. -->
   <path d="M0 121q138-18 241-12t235-13l164 4v190H0z" fill="#bac6b7"/>
+  <!-- Low, nearly level drifts on the far shore catch a little sky light. -->
+  <path fill="#ced4c6" d="M-5 138 Q40 126 86 126 Q69 130 48 129Z
+    M117 121 Q148 114 185 116 T239 113 Q221 119 189 118 L198 119Z
+    M305 114 Q355 104 393 106 Q369 109 349 108Z M477 104 Q508 99 539 101 L516 104Z"/>
   <use href="#channel" fill="#809592"/>
   <g clip-path="url(#water)">
     <!-- A thin ice shelf along the far bank breaks into tongues over the current. -->
@@ -62,7 +65,40 @@
   <!-- The near shore, bootmarks and piles all move with the camera. -->
   <path d="m0 205 89-17 64 2 90-18 85-5 99-23 115-12 98-24v182H0z" fill="#8e9f96"/>
   <path d="m0 215 80-19 75 1 82-17 95-5 96-24 116-12 96-25v176H0z" fill="#d4d8c8"/>
-  <path d="m0 215 80-19 75 1 82-17 95-5 96-24 116-12 96-25v176H0z" fill="url(#snow)"/>
+  <!-- The snow shelf curls over the bank. Shorter ridges gather behind the piles. -->
+  <g fill="#b3c1b6">
+    <path d="M-5 226 Q25 211 60 207 T104 200 Q92 208 74 209 L81 210
+      Q64 213 47 212 Q19 217 -5 230Z M119 206 Q147 201 171 201
+      Q156 205 138 204Z"/>
+    <path d="M175 199 Q200 186 222 185 T272 180 Q258 187 237 188 L244 189
+      Q223 190 213 189Z M295 182 Q321 177 343 174 Q332 179 315 180Z"/>
+    <path d="M366 177 Q395 159 420 158 Q436 159 451 152 Q442 161 427 162
+      L435 162 Q423 165 411 163 Q390 166 366 177Z M551 151 Q588 142 611 132
+      L646 125 V128 Q623 132 610 138 Q584 147 570 147Z"/>
+    <path d="M81 242 Q108 223 142 224 T193 216 Q180 226 152 228 L161 229
+      Q136 227 116 233Z M238 218 Q259 205 282 203 T318 198
+      Q308 205 286 206 Q264 207 252 215Z"/>
+    <path d="M361 210 Q382 197 406 198 Q394 201 387 202Z M549 197
+      Q568 181 595 181 T646 170 V174 Q629 184 601 184 L608 185 Q583 184 566 193Z"/>
+    <path d="M-5 280 Q33 259 64 259 Q91 261 117 249 Q98 264 73 264 L82 265
+      Q47 261 23 274Z M209 264 Q251 244 275 246 T329 238 Q313 249 285 250
+      Q258 247 232 259Z M439 275 Q465 261 486 262 Q473 266 459 267Z"/>
+  </g>
+  <g fill="#e1e4d4">
+    <path d="M-4 219 Q25 205 55 205 L76 201 Q65 207 49 207Z M178 193
+      Q198 181 224 182 L243 180 Q233 184 218 184Z M380 168 Q402 154 424 156
+      L436 153 Q430 159 415 158Z M585 139 Q613 127 638 124 L618 131Z"/>
+    <path d="M90 234 Q113 218 141 221 L166 220 Q153 225 138 223Z
+      M248 210 Q265 199 284 201 L299 198 Q290 204 279 203Z M563 188
+      Q580 176 600 178 L622 175 Q609 180 593 180Z"/>
+    <path d="M10 268 Q36 254 62 256 L84 255 Q72 260 58 258Z
+      M222 255 Q251 239 274 243 L296 242 Q285 246 269 245Z"/>
+  </g>
+  <path fill="none" stroke="#8c9f96" stroke-width=".75" stroke-linecap="round"
+    d="M36 215 Q46 211 55 211 M46 215 53 213 M212 189 222 187 M316 180 326 178
+       M400 166 408 163 M408 166 414 164 M594 141 603 137 M117 232 129 228
+       M126 232 132 230 M273 207 283 205 M577 188 586 184 M589 186 597 184
+       M42 266 53 263 M254 252 265 249 M265 252 271 250"/>
   <!-- Cart wheels turn on the bank by the planks and climb back towards the inn. -->
   <path d="M338 211q49-2 117 15t197 29v4q-115-9-197-29t-117-17z
            M340 220q54 0 116 22t196 30v5q-117-8-196-31t-116-24z" fill="#9eafa3"/>

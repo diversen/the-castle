@@ -1,6 +1,55 @@
 // Actors and changing details are drawn over the engraved scene backdrops.
 const walkingStepLength = 32;
 
+// Sample the centre and half-width of the open channel, in world coordinates.
+// Distance is measured in channel widths so the same wave narrows into the distance.
+const riverSections = [
+  [-4,152,7], [42,141,7], [96,135,6.6], [150,133,6], [205,134,6],
+  [237,133,5.5], [277,127,5.4], [316,120,5], [347,117,4.7],
+  [374,112,4.3], [399,106,3.8], [430,101,3], [465,101.4,2.7],
+  [505,105,2.4], [547,106,2.4], [572,105,2.2], [606,99.9,1.9], [644,97.3,1.8]
+];
+const riverStrip = [];
+let riverDistance = 0;
+for (let i = 1; i < riverSections.length; i++) {
+  const [x0,y0,w0] = riverSections[i-1];
+  const [x1,y1,w1] = riverSections[i];
+  const steps = Math.ceil((x1-x0)/2);
+  for (let j = 0; j < steps; j++) {
+    const t = j/steps;
+    const width = w0 + (w1-w0)*t;
+    riverStrip.push({x:x0+(x1-x0)*t, y:y0+(y1-y0)*t, width, distance:riverDistance});
+    riverDistance += (x1-x0)/steps / width;
+  }
+}
+
+function drawRiverCurrent(ctx, time) {
+  ctx.clearRect(0,90,640,75);
+  const drift = time / 510;
+  function ribbon(edge, color) {
+    ctx.beginPath();
+    for (const section of riverStrip) ctx.lineTo(section.x, section[edge]);
+    for (let i = riverStrip.length-1; i >= 0; i--) {
+      const section = riverStrip[i];
+      ctx.lineTo(section.x, section.spine);
+    }
+    ctx.closePath();
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+  for (const section of riverStrip) {
+    const angle = (section.distance + drift)*.36;
+    const swell = Math.sin(angle + .45*Math.sin(angle*.5));
+    const height = .2 + .18*swell + .05*Math.sin(2*angle+.8);
+    section.spine = section.y + section.width*height;
+    // Let each ripple taper into open water between crests.
+    section.trough = section.spine - section.width*.58*Math.max(0, swell);
+    section.crest = section.spine - section.width*.52*Math.max(0, swell-.16);
+  }
+  ribbon('trough', '#6b8582');
+  ribbon('crest', '#b9c9be');
+}
+
 function drawLodgingScene(ctx, scene, flags, player, time) {
   const flamePhase = time * .005;
   const lightInHand = carryingCandle(scene, flags);

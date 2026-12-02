@@ -1,20 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
   <defs>
-    <pattern id="marks" width="93" height="28" patternUnits="userSpaceOnUse"><path d="m4 8 21-3m8 15 16-2m13-9 25-4" stroke="#a2afa5" fill="none" stroke-width=".9"/></pattern>
     <g id="reed" fill="none" stroke="#68756c" stroke-width="1.6"><path d="m0 0-4-17-7-13m11 30 2-17 6-20M1-4l6-10 8-6"/><path d="m8-36 4-6m-22 13-4-5" stroke-width="3"/></g>
     <path id="boot" d="m-5 2 3-4 5-1 2 1-2 4-5 2zm-2 3 3-1 2 2-4 2z" fill="#899a91"/>
     <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="3" stitchTiles="stitch"/></filter>
   </defs>
   <path d="m0 124 77-12 94 7 72-9 69 2 58-10 129-3 71-12 70 3v200H0z" fill="#bac4b7"/>
   <path d="m0 164 93-17 119-5 110-18 120-11-95 18-123 21-131 3zm302 16 81-21 128-14 129-22v9l-142 25-96 7z" fill="#9caca3"/>
+  <path fill="#d0d6c6" d="M-5 158 Q53 143 96 143 L134 143 Q106 147 84 146Z
+    M250 132 Q277 124 305 125 L341 119 Q323 126 302 127Z M440 142
+    Q478 132 508 133 T552 128 Q535 136 511 136Z M562 114 Q596 104 625 106 L600 110Z"/>
   <!-- Open water and the prow are glimpsed through the reeds at the fork. -->
   <path d="m296 167 44-14 38-4 40-9 49-4-71 16-52 6z" fill="#798e89"/>
   <path d="m348 155 21-8 24-3-6 7-23 4z" fill="#47554e"/>
   <path d="m360 151 28-6-5 3-20 5z" fill="#ad9e7e"/>
   <g><use href="#reed" x="61" y="176"/><use href="#reed" transform="translate(80 171) scale(.72)"/><use href="#reed" x="355" y="170"/><use href="#reed" transform="translate(368 170) scale(.57)"/><use href="#reed" x="501" y="162"/></g>
   <path d="M0 215 112 192l109-4 104-14 113 2 98-16 104-11v141H0z" fill="#d2d5c3"/>
-  <path d="m0 252 109-20 144-13 110-3 116-14 161-8-132 13-140 16-117 1-132 15zm161 15 118-20 151-11 124-3-115 9-152 11z" fill="#b1beb4"/>
-  <path d="M0 211 640 158v132H0z" fill="url(#marks)"/>
+  <!-- Long low folds over open ground, split where the wind scours the footpath. -->
+  <g fill="#b1beb4">
+    <path d="M-5 237 Q32 217 75 218 T130 207 Q113 219 84 221 L94 222
+      Q72 224 54 222 Q27 225 -5 241Z M145 211 Q168 203 186 203 Q170 208 156 208Z"/>
+    <path d="M193 225 Q216 211 235 210 T277 204 Q265 212 244 213 L250 214
+      Q228 214 211 221Z M337 193 Q364 180 389 180 Q376 184 362 186Z"/>
+    <path d="M398 205 Q427 186 464 186 Q490 188 510 176 Q494 190 470 190
+      L479 192 Q448 188 428 198Z M530 173 Q554 161 575 162 T628 153
+      Q608 164 583 165 Q558 164 542 171Z"/>
+    <path d="M-5 274 Q37 254 70 255 Q92 257 113 247 Q99 259 77 259 L87 261
+      Q57 258 35 267 L44 262Z M131 263 Q169 242 208 243 T267 236
+      Q248 246 217 247 L227 248 Q193 245 170 254Z"/>
+    <path d="M293 268 Q323 253 352 251 T415 244 Q391 253 367 254 L376 255
+      Q340 253 319 263Z M456 274 Q484 258 512 259 Q541 262 568 251
+      Q547 266 520 264 L529 266 Q493 261 473 271Z"/>
+    <path d="M545 212 Q571 199 604 197 T646 189 V193 Q630 201 610 201
+      L618 202 Q588 200 567 207Z M568 292 Q603 272 646 268 V275
+      Q619 275 599 285 L608 279Z"/>
+  </g>
+  <g fill="#e1e3d2">
+    <path d="M8 226 Q36 211 68 215 L94 213 Q80 218 63 217Z M204 217
+      Q224 205 242 207 L261 204 Q252 210 237 209Z M415 194 Q438 179 466 183
+      L487 181 Q478 186 460 185Z M548 166 Q565 157 583 159 Q575 162 564 161Z"/>
+    <path d="M3 265 Q35 249 65 252 L89 250 Q76 256 60 254Z M144 254
+      Q174 237 205 240 L233 239 Q218 244 200 242Z M308 259 Q338 245 366 248 L385 246
+      Q375 251 359 250Z M471 265 Q493 252 515 256 T550 255 Q537 260 516 259Z
+      M562 203 Q586 192 610 194 L630 190 Q618 197 604 196Z"/>
+  </g>
+  <path fill="none" stroke="#889b90" stroke-width=".75" stroke-linecap="round"
+    d="M45 224 Q54 221 66 221 M54 225 61 223 M218 218 227 215 M360 186 369 183
+       M435 194 445 190 M446 193 452 191 M581 165 590 164 M42 263 55 259
+       M172 253 184 249 M182 253 189 250 M348 255 360 253 M492 266 503 263
+       M503 266 509 264 M587 202 596 200 M612 279 622 275"/>
   <!-- The inn road reaches the shelter from the right. The bootprints branch off towards the water. -->
   <path d="M244 219q94-6 202 3t205 12v4q-99-4-206-12t-201-6z
            M246 234q88-5 199 4t206 14v4q-101-5-207-14t-198-7z" fill="#99aa9e"/>
