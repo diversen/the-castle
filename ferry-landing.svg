@@ -3,17 +3,30 @@
     <pattern id="ice" patternUnits="userSpaceOnUse" width="81" height="17"><path d="m2 5 18-1m12 9 24-2m10-8 12-1" fill="none" stroke="#c0c9ba" stroke-width="1"/></pattern>
     <pattern id="snow" patternUnits="userSpaceOnUse" width="62" height="23"><path d="m3 15 14-3m14 9 22-4m-11-13 11-2" fill="none" stroke="#abb7ab" stroke-width=".8"/></pattern>
     <pattern id="cuts" patternUnits="userSpaceOnUse" width="12" height="8"><path d="m-2 8 13-7m-2 9 8-5" stroke="#384a48" fill="none" stroke-width=".8"/></pattern>
+    <path id="print" d="m-5-2 4-2 5 1 1 3-5 2-4-1zm-4 2 3-1 1 3-3 1z"/>
   </defs>
   <!-- The open channel curves round a low bank on the far side. -->
   <path d="M0 121q138-18 241-12t235-13l164 4v190H0z" fill="#bac6b7"/>
   <path d="m0 145 131-18 118 1 149-14 184-5 58-7v28l-183 42L0 216z" fill="#667e7e"/>
   <path d="m0 150 129-18 118 1 149-14 184-5 60-7v23l-183 42L0 216z" fill="url(#ice)"/>
   <path d="m0 151 125-16 52 1-71 8-67 11zm270-17 99-13 73-3-54 6-71 9z" fill="#c0cdc0"/>
-  <!-- The near shore, wheel ruts and piles all move with the camera. -->
+  <!-- The near shore, bootmarks and piles all move with the camera. -->
   <path d="m0 205 89-17 64 2 90-18 85-5 99-23 115-12 98-24v182H0z" fill="#8e9f96"/>
   <path d="m0 215 80-19 75 1 82-17 95-5 96-24 116-12 96-25v176H0z" fill="#d4d8c8"/>
   <path d="m0 215 80-19 75 1 82-17 95-5 96-24 116-12 96-25v176H0z" fill="url(#snow)"/>
-  <path d="m640 269-135-21-99-22-75-11 78 8 105 21 126 18zm0-21-133-18-81-18-97-9 99 6 81 17 131 17z" fill="#a5b2a8"/>
+  <!-- Cart wheels turn on the bank by the planks and climb back towards the inn. -->
+  <path d="M338 211q49-2 117 15t197 29v4q-115-9-197-29t-117-17z
+           M340 220q54 0 116 22t196 30v5q-117-8-196-31t-116-24z" fill="#9eafa3"/>
+  <path d="m460 233 62 12 28 3-37-4zm76 30 88 9-44-3z" fill="#e1e2d0"/>
+  <g fill="#98a99d">
+    <use href="#print" x="355" y="215"/><use href="#print" x="374" y="224"/>
+    <use href="#print" x="395" y="222"/><use href="#print" x="414" y="231"/>
+    <use href="#print" x="435" y="229"/><use href="#print" x="454" y="238"/>
+    <use href="#print" x="475" y="235"/><use href="#print" x="494" y="244"/>
+    <use href="#print" x="515" y="242"/><use href="#print" x="535" y="251"/>
+    <use href="#print" x="556" y="249"/><use href="#print" x="576" y="258"/>
+    <use href="#print" x="598" y="256"/><use href="#print" x="618" y="265"/><use href="#print" x="640" y="263"/>
+  </g>
   <path d="m126 156 8-2 3 39-7 3zm114-18 7-2 2 44-8 2z" fill="#56635c"/>
   <path d="m125 155 10-2v3l-9 2zm114-18 10-2v3l-10 2z" fill="#dde0cf"/>
   <path d="m89 176 80-10 69-9 41-13-11 18-39 10-115 15z" fill="#534f42" stroke="#364643" stroke-width="2"/>

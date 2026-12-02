@@ -42,6 +42,32 @@ class DialogueSaveTest(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), self.source.replace(b"'A question.'", b'"One"')
                          .replace(b'"An answer."', b'"Two"'))
 
+    def test_scene_fields_only_replace_the_selected_literal_and_language(self):
+        source = (
+            "  places:{\n    walk:['Road', 'Snow'], yard:[\"Yard\", \"Snow\"]\n  },\n"
+            "  winterTitle:'Winter',\n  subjects:{road:'Road'},\n"
+            "  condition:{hungry:'Hungry'},\n  items:{bell:'Whistle'}\n"
+        )
+        self.path.write_text(source)
+        danish = self.root / 'locales/da.js'
+        danish.write_text(source)
+        expected = source
+        for group, key, base in [('places', 'walk.description', 'Snow'), ('places', 'yard.title', 'Yard'),
+                                 ('opening', 'winterTitle', 'Winter'), ('subjects', 'road', 'Road'),
+                                 ('condition', 'hungry', 'Hungry'), ('items', 'bell', 'Whistle')]:
+            edit = dict(lang='da', group=group, id=key, base=base, value='Ny ' + key)
+            save_dialogue(self.root, edit)
+            with self.assertRaises(Conflict):
+                save_dialogue(self.root, edit | {'value': 'Ældre kladde'})
+            literal = json.dumps(edit['value'])
+            if group == 'subjects':
+                expected = expected.replace("road:'Road'", 'road:' + literal)
+            else:
+                token = json.dumps(base) if key == 'yard.title' else repr(base)
+                expected = expected.replace(token, literal, 1)
+            self.assertEqual(danish.read_text(), expected)
+        self.assertEqual(self.path.read_text(), source)
+
     def test_invalid_edits_leave_source_intact(self):
         for changes in ({'value': ' '}, {'id': 'missing'}, {'lang': 'other'}, {'group': 'places'}):
             with self.subTest(changes=changes), self.assertRaises(ValueError):

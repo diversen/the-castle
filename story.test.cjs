@@ -45,7 +45,7 @@ test('all checkpoint interactions, story branches and transitions have English t
     const flags=new Set(initial);
     for (const target of subjects(scene,flags)) {
       assert.ok(objects[target] && copy.subjects[target],target);
-      const route = context.trailRoute(scene, target, flags);
+      const route = context.trailRoute(scene, target);
       assert.ok(route ? passages[route] : dialogue[encounter(scene,target,flags)],target);
     }
   }
@@ -70,4 +70,44 @@ test('a retired offer in the transcript still grants the bed when restoring a se
   assert.ok(restored.flags.includes('bedReady'));
   assert.deepEqual([...restored.panel], ['bed','firstSleep']);
   assert.deepEqual(restored.histories[0][1].map(entry => entry.line), ['offer']);
+});
+
+test('the scene editor includes conditional choices and assigns arrivals to their destination', () => {
+  const context = vm.createContext({});
+  for (const file of ['locales/en.js','story.js','scene-texts.js','text-editor.js']) {
+    vm.runInContext(fs.readFileSync(require.resolve('./' + file),'utf8'), context);
+  }
+  const catalog = vm.runInContext('indexSceneTexts(Object.values(lodgingStarts))', context);
+  const sceneHas = (scene, entry) => [...catalog.get(scene).values()].some(entries => entries.has(entry));
+  for (const [scene, entry] of [
+    ['walk','places/walk.description'], ['walk','lines/roadHarvest'], ['walkDay','lines/dayWindow'], ['dusk','lines/perchedRaven'],
+    ['evening','lines/benchGranted'], ['dream','lines/sameRoom'], ['morning','lines/daybreak'],
+    ['morning','lines/ringReturned'], ['landing','lines/roadFaint'], ['landing','actions/offerFare'], ['landing','actions/payRing'], ['landingDusk','lines/failingLight'],
+    ['pigstyDay','lines/pigAnswers'], ['ferried','places/ferried.description']
+  ]) assert.ok(sceneHas(scene, entry), scene + '/' + entry);
+  assert.equal(sceneHas('dream','lines/daybreak'), false);
+  assert.equal(sceneHas('dusk','lines/birdClue'), false);
+  for (const sections of catalog.values()) for (const entries of sections.values()) {
+    for (const entry of entries) {
+      assert.doesNotMatch(entry, /^(opening|condition|items)\//);
+      assert.ok(!['lines/inBag','lines/emptyPocket','lines/ringAlone','actions/ringBell','subjects/things','subjects/traveller'].includes(entry), entry);
+      assert.equal(typeof context.localeText('en', ...entry.split('/')), 'string', entry);
+    }
+  }
+});
+
+test('a saved visit to the old shelter keeps the shelter conversation, inventory and route home', () => {
+  const context = vm.createContext({});
+  for (const file of ['locales/en.js','story.js','session.js']) {
+    vm.runInContext(fs.readFileSync(require.resolve('./' + file),'utf8'), context);
+  }
+  const saved = {scene:'marsh', at:[252,226], flags:['bootsOn','coin','ate'], panel:['windbreak','underRoof'],
+    histories:[['marsh/windbreak',[{line:'roadSteady'},{action:'takeCover'},{line:'underRoof'}]],
+               ['landing/ferryman',[{line:'ferryReady'}]]]};
+  const restored = context.normalizeSession(saved, 640);
+  assert.equal(restored.scene,'landing');
+  assert.deepEqual([...restored.panel], ['windbreak','underRoof']);
+  assert.deepEqual([...restored.flags], saved.flags);
+  assert.deepEqual(new Map(restored.histories).get('landing/windbreak'), saved.histories[0][1]);
+  assert.equal(context.normalizeSession({...saved, panel:null, trail:'innSignpost'}, 640).trail,'wayBack');
 });

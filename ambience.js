@@ -125,7 +125,7 @@ globalThis.InnAmbience = (() => {
   }
 
   function syncRoomSounds() {
-    syncLoop(ferryWater, room === 'landing');
+    syncLoop(ferryWater, atLanding(room));
     syncLoop(pigs, room === 'pigsty' || room === 'pigstyDay');
     syncLoop(loft, room === 'loft' || room === 'loftDay');
   }

@@ -30,13 +30,17 @@
 
   <path d="M0 202l98-13 91-26 90-7 131 5 230-16v145H0z" fill="#cad0bd"/>
   <path d="M0 202l98-13 91-26 90-7 131 5 230-16v145H0z" fill="url(#snow)"/>
-  <path d="m0 251 198-45 109-18 120-6-93 12-134 22zm95 31 170-46 118-23-93 28z" fill="#a6b5a9"/>
-  <!-- Roadside house, jetty, peg-hung sign and a deeply recessed door. -->
-  <!-- Old wheel ruts. A lip of snow catches the light on the lower edge of each groove. -->
-  <path d="M-8 226q48 1 91 9t108 10q-62 5-111-5T-8 231z M-8 243q53-1 100 8t101 5q-47 9-105-1T-8 249z" fill="#93a49b"/>
-  <path d="M-8 231q48 0 86 7l-42-4-44-1zm0 18q47-3 83 3l-48-2-35 1zm103 6 44 4 39-1-35 3z" fill="#e0e1ce"/>
-  <path d="m16 237 20 1m22 4 13 2m24 1 23 3m12 4 15 1" stroke="#a4b1a5" fill="none"/>
-  <g fill="none" stroke="#6d786c" stroke-width="1.3"><path d="m12 221-3-16-5-9m9 23 3-18 4-6m4 25-2-14-4-6m10 19 3-12 6-6"/><path d="m3 196 3 5m13-6-2 4m19 3-3 3" stroke-width="2.7"/></g>
+  <!-- The higher footpath follows the willow bank. The deeper cart ruts fall towards the river. -->
+  <path d="M-8 193q85 2 165 12 38 5 88 22l55 9-51-3q-57-14-96-19Q74 204-8 207z" fill="#b0bdad"/>
+  <path d="M-8 195q68 0 142 10l53 9-65-7-80-7-50-1z" fill="#84968a"/>
+  <path d="m-8 205 65 1 36 4-50-2-51 1zm142 5 45 4 25 7-35-6z" fill="#e1e2cf"/>
+  <g fill="#88998e">
+    <path d="m4 200 6-1 2 2-6 2zm19 4 6-2 2 2-6 2zm23-3 6-1 2 2-6 2zm20 6 6-2 3 2-7 2zm25-2 8-1 1 2-7 2zm21 6 7-1 2 2-7 2zm23-1 8-1 1 2-6 2zm23 7 9-1 2 2-8 2zm29 0 7 1 1 2-7 1z"/>
+  </g>
+  <path d="M-10 262q91-10 158-20t131-10q-63 2-131 14T-10 268z
+           M-10 281q101-12 165-24t127-20q-66 10-127 24T-10 287z" fill="#879b91"/>
+  <path d="m-9 268 78-9 44-6-52 10-70 8zm13 17 76-10 35-7-48 12-63 9zm134-37 61-10 26-2-58 11z" fill="#e3e3d0"/>
+  <g fill="none" stroke="#68796d" stroke-width="1.3"><path d="m25 257-2-16-5-8m8 24 3-13 5-6m5 17-2-15 2-8m44 19-4-10-4-4m9 13 3-15 4-4"/><path d="m17 232-3-5m19 11 3-5m4-2 2-6m49 6 4-5" stroke-width="2.6"/></g>
   <!-- A low board stable backs onto the inn. The latch faces the yard. -->
   <path d="M265 200l103-11 34 12-82 9-66-1z" fill="#a3afa2"/>
   <path d="m263 128 108-19 15 3-2 79-112 12-9-4z" fill="#596057"/>

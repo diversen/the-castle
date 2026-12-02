@@ -99,10 +99,6 @@
     $('#place').textContent = copy.places[scene][0];
     $('#winter-title').hidden = !firstWalk;
     $('#winter-title').textContent = copy.winterTitle;
-    const shortcut = $('#inn-shortcut');
-    shortcut.hidden = scene !== 'walk' || !flags.has('knowsRoad');
-    shortcut.textContent = copy.actions.goToWindow;
-    shortcut.dataset.action = 'goToWindow';
     const note = copy.places[scene][1];
     const ended = isEnding(scene);
     world.inert = ended;
@@ -142,11 +138,13 @@
       return button;
     }));
     updateCamera(true);
+    window.sceneTextEditor?.show(scene, copy, flags, applySavedText, histories);
   }
   function updateCamera(force = false, travellerMoved = false) {
     const area = outdoors() ? scene : 'inn';
     const reframe = area !== cameraRoom;
-    zoom = isEnding(scene) ? 1 : 1.14;
+    const inYard = scene === 'dusk' || scene === 'yard';
+    zoom = isEnding(scene) ? 1 : inYard ? 1.06 : 1.14;
     const width = viewWidth / zoom, height = viewHeight / zoom;
     // The traveller can turn and take a few steps before either edge of the camera follows.
     const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -158,7 +156,8 @@
     const aimY = player.y - height * anchor;
     const followY = reframe ? aimY : clamp(cameraY, aimY - height * margin, aimY + height * margin);
     const x = clamp(followX, 0, canvas.width - width);
-    const y = clamp(followY, 0, canvas.height - height);
+    // Both branches of the fork stay visible even when arriving on the upper path.
+    const y = inYard ? canvas.height - height : clamp(followY, 0, canvas.height - height);
     const cameraChanged = force || reframe || x !== cameraX || y !== cameraY;
     if (!cameraChanged && !travellerMoved) return;
     if (carryingCandle(scene, flags)) {
@@ -186,8 +185,6 @@
     }
     updateHover();
   }
-
-  $('#inn-shortcut').onclick = () => approach('yardTrail');
 
   $('#things').onclick = () => {
     if (doorwayFade || isEnding(scene)) return;
@@ -218,6 +215,7 @@
     if (showItems) {
       list.replaceChildren(...heldItems(flags).map(item => {
         const li = document.createElement('li');
+        li.dataset.item = item;
         li.textContent = copy.items[item];
         return li;
       }));
@@ -312,7 +310,7 @@
     }
     pending = null;
     if (object.trailEnd) {
-      const route = trailRoute(scene, id, flags);
+      const route = trailRoute(scene, id);
       return beginPassage(lodgingPassages[route]);
     }
     if (id === 'gallows' || id === 'raven' || id === 'hearth') player.view = 'back';
@@ -382,7 +380,7 @@
   function updateHover() {
     hovered = pointer && objectAt(worldPoint(pointer));
     canvas.style.cursor = hovered ? 'pointer' : 'default';
-    canvas.title = hovered && !lodgingObjects[hovered].trailEnd ? copy.subjects[hovered] : '';
+    canvas.title = hovered ? copy.subjects[hovered] : '';
   }
   canvas.addEventListener('pointermove', event => {
     pointer = position(event);
@@ -427,7 +425,7 @@
   canvas.addEventListener('blur', stopKeyboard);
   window.addEventListener('blur', stopKeyboard);
   document.addEventListener('keydown', event => {
-    if (event.target === sceneMenu) return;
+    if (event.target === sceneMenu || event.target?.closest?.('#scene-editor')) return;
     if (event.key === 'Escape' && $('#info').open) {
       $('#info').open = false;
       $('#info summary').focus();
@@ -441,23 +439,42 @@
   const debugMode = $('#debug-mode');
   const canTestScenes = location.hostname === 'localhost' && ['http:', 'https:'].includes(location.protocol);
   $('.mode-option').hidden = !canTestScenes;
-  const localEditor = ['http:', 'https:'].includes(location.protocol) &&
-    ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const localEditor = localTextEditorHost();
   $('#editor-link').hidden = !localEditor;
-  if (location.protocol === 'http:' && ['localhost','127.0.0.1'].includes(location.hostname) && 'BroadcastChannel' in window) {
-    const channel = new BroadcastChannel('gallows-dialogue');
-    channel.onmessage = ({data}) => {
-      const {lang, group, id, value} = data ?? {};
-      if (!['da','en'].includes(lang) || !['lines','actions'].includes(group) ||
-          !Object.hasOwn(lodgingLocales[lang][group], id) || typeof value !== 'string') return;
-      lodgingLocales[lang][group][id] = value;
-      if (copy?.lang !== lang) return;
+  function applySavedText(data) {
+    const {lang, group, id, value} = data ?? {};
+    if (!['da','en'].includes(lang) || typeof value !== 'string' || typeof localeText(lang, group, id) !== 'string') return;
+    setLocaleText(lang, group, id, value);
+    window.sceneTextEditor?.updateField(data);
+    if (copy?.lang !== lang || !scene) return;
+    if (group === 'lines' || group === 'actions') {
       const attribute = group === 'lines' ? 'data-line-text' : 'data-action';
       for (const label of document.querySelectorAll('[' + attribute + '="' + id + '"]')) label.textContent = value;
       if (group === 'actions') for (const button of document.querySelectorAll('[data-choice="' + id + '"]')) {
         button.lastChild.textContent = value;
       }
-    };
+    } else if (group === 'places' && id === scene + '.title') {
+      $('#place').textContent = $('#ending-title').textContent = value;
+    } else if (group === 'places' && id === scene + '.description') {
+      $('#line').textContent = value;
+      canvas.setAttribute('aria-label', value);
+      if (isEnding(scene) && scene !== 'cold') $('#ending-text').textContent = value;
+    } else if (group === 'opening') {
+      $('#winter-title').textContent = value;
+    } else if (group === 'subjects') {
+      if (id === activeObject) $('#subject').textContent = value;
+      if (id === 'things') $('#things-label').textContent = value;
+      for (const button of $('#objects').children) if (button.dataset.object === id) button.textContent = value;
+      updateHover();
+    } else if (group === 'condition' && activeObject === 'traveller' && id === hungerThought(scene, flags)) {
+      $('#body-thought').textContent = value;
+    } else if (group === 'items') {
+      for (const item of $('#item-list').children) if (item.dataset.item === id) item.textContent = value;
+    }
+  }
+  if (localEditor && 'BroadcastChannel' in window) {
+    const channel = new BroadcastChannel('gallows-dialogue');
+    channel.onmessage = ({data}) => applySavedText(data);
   }
   function setLanguage(lang) {
     copy = Object.hasOwn(lodgingLocales, lang) ? lodgingLocales[lang] : lodgingLocales.en;
@@ -489,12 +506,13 @@
     sceneMenu.value = '';
   }
 
-  function startScene([location, at, initialFlags] = lodgingStarts.walk) {
+  function startScene([location, at, initialFlags] = lodgingStarts.walk, savedHistories = []) {
     doorwayFade = null;
     fadeLayer.hidden = true;
     viewport.inert = false;
     pending = null;
     histories.clear();
+    for (const [key, entries] of savedHistories) histories.set(key, entries);
     flags = new Set(initialFlags);
     closePanel();
     cameraRoom = null;
@@ -572,7 +590,7 @@
     }
     updateCamera(false, distance > 0.1);
     if (sky.style.display !== 'none') {
-      const driftPeriod = onMarsh(scene) || scene === 'across' ? 185_000 : 210_000;
+      const driftPeriod = atLanding(scene) || scene === 'across' ? 185_000 : 210_000;
       lowClouds.setAttribute('transform', 'translate(' + (time % driftPeriod / driftPeriod * viewWidth) + ' 0)');
       const highPeriod = driftPeriod * 2;
       highClouds.setAttribute('transform', 'translate(' + (time % highPeriod / highPeriod * viewWidth) + ' 0)');
@@ -617,13 +635,12 @@
     sceneMenu.hidden = !debugMode.checked;
     $('#opening').hidden = true;
     $('#game').hidden = false;
-    startScene(resume && [resume.scene, resume.at, resume.flags]);
+    startScene(resume && [resume.scene, resume.at, resume.flags], resume?.histories);
     focusScene();
     if (resume) {
       player.facing = resume.facing;
       player.view = resume.view;
       updateCamera(true);
-      for (const [key, entries] of resume.histories) histories.set(key, entries);
       if (resume.panel) openPanel(...resume.panel);
       if (resume.trail) approach(resume.trail);
     }

@@ -2,7 +2,7 @@
 
 ## Scene 1 · A Cold Walk
 
-*The road through the marsh, evening.*
+*The edge of the oak wood, evening.*
 
 *One cold winter, many years ago.*
 
@@ -20,7 +20,7 @@ You’ve reached the patch of light from the gable window. You can see the snow 
 
 One of your stockings has been wet since noon. At the inn door the smell of supper comes right through the keyhole.
 
-**A detour to the reed cutters’ shelter.** You can turn back and follow the road out into the marsh, now or later this evening. After a while it grows too dark to see the stakes. The ferry is tied up for the night. From the shelter you can still see the inn window. Your own tracks show you the way back.
+**A detour to the reed cutters’ shelter.** The upper path runs past the willow and back to the wood. The cart ruts lead down to the ferry, where the reed cutters keep their shelter. After a while it grows too dark to see the stakes. The ferry is tied up for the night. From the shelter you can still see the inn window. Your own tracks show you the way back.
 
 ## Scene 3 · A Place by the Fire
 
@@ -112,11 +112,11 @@ When you come down with the ring, she’s bending over the fire with her back to
 
 ## Scene 9 · The Tracks by the Shelter
 
-*The reed cutters’ shelter by the marsh road, daylight.*
+*The reed cutters’ shelter at the ferry landing, daylight.*
 
-As soon as you leave the inn in the morning, you can follow the wheel ruts to the shelter. At the corner, bootprints turn off towards the river. If you’ve eaten, the walk has warmed you up. You can brush the snow off the bench and sit down. If you’ve come out here on an empty stomach, you have to lean against the post until you get your breath back.
+From the inn yard, the lower wheel ruts lead straight to the ferry landing. The reed cutters keep a shelter on the bank. If you’ve eaten, the walk has warmed you up. You can brush the snow off the bench and sit down. If you’ve come out here on an empty stomach, you have to lean against the post until you get your breath back.
 
-To reach the ferry, you can follow the bootprints. You can also walk back to the inn. If you stay out of the wind under the turf roof, after a while you hear a bell. A reed cutter shifts over a little on his sledge. You can ride back with him.
+Bootprints lead from the shelter to the planks. To return to the inn, retrace the wheel ruts up the hill. Under the turf roof you can hear a loose reed rasping overhead.
 
 ## Scene 10 · The Ferry Fare
 
@@ -126,7 +126,7 @@ The ferryman sits on the landing plank with a mitten pulled over his knee, stitc
 
 - **Pay with the coin the innkeeper gave you.** You put the coin in his hand. You can tell him how you got it. Then he puts down his mitten. “You found her ring up in that dark loft?” You nod. “I borrowed a candle. I’d still be up there looking otherwise.”
 - **Show him the gold ring.** “Will you take me across for this?” He turns the ring between his fingers. “Why, yes. It’s a good deal more than the fare, though.” He holds his hand open. You can **let him keep the ring and step aboard** or **take it back**. If you pay with the ring, he slips it into his pocket and holds out his hand to help you.
-- **Follow the path back.** The path leads up to the shelter. From there you can walk back to the inn, even if you came down here with empty pockets.
+- **Follow the path back.** The road leads back up to the inn, even if you came down here with empty pockets.
 
 Once you’ve paid, he draws the boat in. “Mind the ice on the plank.” He holds the boat steady while you step aboard.
 

@@ -34,7 +34,7 @@ Ved rørskærernes skur kunne kræfterne mærkes sådan:
 | --- | --- |
 | 4–6 | Han har fået varmen af at gå og kan straks følge sporene mod færgen. |
 | 2–3 | Han må støtte sig til stolpen, da han rejser sig. Han kan godt fortsætte til fods. |
-| 0–1 | Han må først i læ. Har han mad med, kan han spise. Ellers kan han vente på rørskærerens slæde og køre med tilbage til kroen. |
+| 0–1 | Han må først i læ. Har han mad med, kan han spise. Efter et hvil kan han følge hjulsporene tilbage op til kroen. |
 
 ### Udstråling og tillid
 

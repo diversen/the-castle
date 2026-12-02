@@ -2,7 +2,7 @@
 
 ## 1. scene · En kold vandring
 
-*Vejen gennem mosen, aften.*
+*I udkanten af egeskoven, aften.*
 
 *En kold vinter for mange år siden.*
 
@@ -20,7 +20,7 @@ Du er nået helt ind i lyset fra gavlvinduet. Du kan se sneen på dine støvler.
 
 Din ene strømpe har været våd siden middag. Ved krodøren kan du lugte aftensmaden helt ud gennem nøglehullet.
 
-**Afstikker til rørskærernes skur.** Du kan også vende om og følge vejen ud i mosen, nu eller senere på aftenen. Efterhånden bliver det for mørkt at se stagerne. Færgen er bundet for natten. Fra skuret kan du stadig se krovinduet. Dine egne spor viser vej tilbage.
+**Afstikker til rørskærernes skur.** Den øvre sti går forbi pilen og tilbage til skovbrynet. Hjulsporene går ned til færgen, hvor rørskærernes skur står på brinken. Efterhånden bliver det for mørkt at se stagerne. Færgen er bundet for natten. Fra skuret kan du stadig se krovinduet. Dine egne spor viser vej tilbage.
 
 ## 3. scene · En plads ved ilden
 
@@ -112,11 +112,11 @@ Da du kommer ned med ringen, står hun bøjet over ilden med ryggen til dig.
 
 ## 9. scene · Sporene ved skuret
 
-*Rørskærernes skur ved mosevejen, dagslys.*
+*Rørskærernes skur ved færgestedet, dagslys.*
 
-Så snart du kommer ud fra kroen om morgenen, kan du følge hjulsporene hen til skuret. Ved hjørnet drejer et par støvlespor ned mod åen. Har du spist, har turen givet dig varmen. Du kan børste sneen af bænken og sætte dig. Er du gået herud på tom mave, må du læne dig mod stolpen, til du får vejret igen.
+Fra krogården fører de nederste hjulspor lige ned til færgestedet. Rørskærernes skur står på brinken. Har du spist, har turen givet dig varmen. Du kan børste sneen af bænken og sætte dig. Er du gået herud på tom mave, må du læne dig mod stolpen, til du får vejret igen.
 
-Vil du ned til færgen, kan du følge støvlesporene. Du kan også gå tilbage til kroen. Bliver du siddende i læ under tørvetaget, hører du efter en tid en bjælde. En rørskærer rykker lidt til siden på slæden. Du kan køre med tilbage.
+Fra skuret kan du se landgangsbrættet. Vil du hjem til kroen, følger du hjulsporene op ad bakken. Under tørvetaget kan du høre et løst tagrør skrabe mod taget.
 
 ## 10. scene · Betaling for overfarten
 
@@ -126,7 +126,7 @@ Færgemanden sidder på landgangsbrættet med vanten over knæet og syr et hul i
 
 - **Betal med findelønnen.** Du lægger mønten i hans hånd. Du kan fortælle, hvordan du fik den. Så lægger han vanten fra sig. »Kunne du finde hendes ring oppe på det mørke loft?« Du nikker. »Jeg lånte et lys. Ellers havde jeg vel gået deroppe endnu.«
 - **Vis ham guldringen.** »Vil du sætte mig over for den her?« Han vender ringen mellem fingrene. »Ja, det vil jeg da. Så dyr er turen nu heller ikke.« Han holder hånden åben. Du kan **lade ham beholde ringen og gå om bord** eller **tage den tilbage**. Betaler du med ringen, stikker han den i lommen og rækker dig hånden.
-- **Følg stien tilbage.** Stien går op til skuret. Derfra kan du gå tilbage til kroen, også hvis du kom herned med tomme lommer.
+- **Følg stien tilbage.** Vejen går tilbage op til kroen, også hvis du kom herned med tomme lommer.
 
 Når du har betalt, trækker han båden ind. »Pas på, der er is på brættet.« Han holder båden stille, mens du går om bord.
 

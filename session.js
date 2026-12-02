@@ -10,6 +10,13 @@ function normalizeSession(saved, viewWidth) {
     scene = 'evening';
     panel = null;
   }
+  // The old stop at the reed cutters' shelter is now part of the ferry landing.
+  if (scene === 'marsh' || scene === 'marshDusk') {
+    scene = scene === 'marsh' ? 'landing' : 'landingDusk';
+    at = lodgingObjects.windbreak.stand;
+    if (panel?.[1] === 'lastShelter') panel = ['windbreak', lodgingEncounter(scene, 'windbreak', flags)];
+    trail = trail === 'innSignpost' ? 'wayBack' : null;
+  }
   if (!Object.hasOwn(copy.places, scene)) return;
   if (scene === 'yard' || scene === 'dusk') {
     // A save from the wider yard may be beyond the inn.
@@ -19,13 +26,11 @@ function normalizeSession(saved, viewWidth) {
     panel = ['traveller', lodgingEncounter(scene, 'traveller', flags)];
   }
   if (['cold','lost','across'].includes(scene)) {
-    scene = flags.has('bootsOn') || flags.has('breakfast') ? 'marsh' : 'marshDusk';
+    scene = flags.has('bootsOn') || flags.has('breakfast') ? 'landing' : 'landingDusk';
     at = lodgingObjects.windbreak.stand;
     panel = ['windbreak', lodgingEncounter(scene, 'windbreak', flags)];
     trail = null;
     flags.delete('triedToStand');
-  } else if (onMarsh(scene) && panel?.[1] === 'lastShelter') {
-    panel = ['windbreak', lodgingEncounter(scene, 'windbreak', flags)];
   }
 
   // Keep access for travellers already searching the loft in daylight.
@@ -63,10 +68,12 @@ function normalizeSession(saved, viewWidth) {
 
   const histories = new Map();
   for (const history of savedHistories) {
-    if (!Array.isArray(history) || !Array.isArray(history[1])) continue;
-    const [key, entries] = history;
-    histories.set(key, entries.filter(entry => entry && (entry.action
-      ? Object.hasOwn(copy.actions, entry.action) : Object.hasOwn(lodgingDialogue, entry.line))));
+    if (!Array.isArray(history) || typeof history[0] !== 'string' || !Array.isArray(history[1])) continue;
+    const [path, entries] = history;
+    const key = path.replace(/^marsh\//, 'landing/').replace(/^marshDusk\//, 'landingDusk/');
+    const retained = entries.filter(entry => entry && (entry.action
+      ? Object.hasOwn(copy.actions, entry.action) : Object.hasOwn(lodgingDialogue, entry.line)));
+    histories.set(key, histories.has(key) ? histories.get(key).concat(retained) : retained);
   }
   const subjects = lodgingSubjects(scene, flags);
   let [id, line] = Array.isArray(panel) ? panel : [];

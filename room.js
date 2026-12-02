@@ -435,20 +435,6 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
       rect(12,-35,5,4,'#b9a389');
       ctx.restore();
     }
-    if (onMarsh(scene)) {
-      // The toe points away from the inn, with the heel a little deeper in the snow.
-      for (let i=0; i<11; i++) {
-        const x = 466 + i*18;
-        const y = 232 + i*.85 + (i%2 ? 3 : -3);
-        ctx.save();
-        ctx.translate(x,y);
-        ctx.rotate(i%2 ? .13 : -.08);
-        shape([[-7,0],[-6,-2],[-3,-3],[1,-2],[1,1],[-3,2],[-6,2]],'#97a69b');
-        shape([[3,-2],[6,-2],[6,1],[3,2]],'#89998f');
-        shape([[-7,1],[-4,2],[1,1],[0,2],[-5,3]],'#e2e3d2');
-        ctx.restore();
-      }
-    }
     drawPlayer();
     return;
   }

@@ -1,7 +1,7 @@
 // Each expanded branch carries its own game state so siblings can be explored independently.
 function editorEncounter(state, subject, explicitLine) {
   const {scene, flags} = state;
-  const route = trailRoute(scene, subject, flags);
+  const route = trailRoute(scene, subject);
   if (route) return editorPassage(state, route);
   const line = explicitLine ?? (subject === 'things' ? (heldItems(flags).length ? 'inBag' : 'emptyPocket') : lodgingEncounter(scene, subject, flags));
   const thoughts = new Set(state.thoughts);
@@ -38,129 +38,21 @@ function editorFollow(state, effect) {
   const $ = id => document.getElementById(id);
   const ui = lodgingLocales.da;
   const languages = ['en','da'];
-  const storageKey = 'gallows-dialogue-drafts:' + location.pathname;
-  const drafts = {en:{lines:{},actions:{}}, da:{lines:{},actions:{}}};
-  const saving = new Set(), errors = new Map();
-  let canSave = false, channel, selected;
-  let storageAvailable = true;
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey));
-    for (const lang of languages) for (const group of ['lines','actions']) {
-      for (const [id, edit] of Object.entries(stored?.[lang]?.[group] ?? {})) {
-        if (Object.hasOwn(lodgingLocales[lang][group], id) && typeof edit?.value === 'string' &&
-            typeof edit.base === 'string' && edit.value !== lodgingLocales[lang][group][id]) drafts[lang][group][id] = edit;
+  let selected;
+  const el = editorElement;
+  const {textFor, edit} = createTextEditor({
+    languages, groups:['lines','actions'], getLabels:() => ui.editing,
+    storageKey:'gallows-dialogue-drafts:' + location.pathname,
+    onInput(lang, group, id) {
+      if (lang === $('language').value) for (const button of $('tree').querySelectorAll('.card')) {
+        if (button.dataset.group === group && button.dataset.id === id) button.lastElementChild.textContent = textFor(lang, group, id);
       }
-    }
-  } catch { storageAvailable = false; }
-
-  function el(tag, text, className) {
-    const element = document.createElement(tag);
-    if (text !== undefined) element.textContent = text;
-    if (className) element.className = className;
-    return element;
-  }
-  function textFor(lang, group, id) {
-    return drafts[lang][group][id]?.value ?? lodgingLocales[lang][group][id];
-  }
-  function updateCards(lang, group, id) {
-    if (lang !== $('language').value) return;
-    for (const button of $('tree').querySelectorAll('.card')) {
-      if (button.dataset.group === group && button.dataset.id === id) button.lastElementChild.textContent = textFor(lang, group, id);
-    }
-  }
-  function persistDraft(lang, group, id) {
-    try {
-      const stored = JSON.parse(localStorage.getItem(storageKey)) ?? {};
-      stored[lang] ??= {};
-      stored[lang][group] ??= {};
-      stored[lang][group][id] = drafts[lang][group][id];
-      localStorage.setItem(storageKey, JSON.stringify(stored));
-      storageAvailable = true;
-    }
-    catch { storageAvailable = false; }
-  }
-  async function save({lang, group, id, key, base, value}) {
-    const edits = drafts[lang][group];
-    try {
-      const response = await fetch('/api/dialogue', {
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({lang, group, id, base, value})
-      });
-      const result = await response.json();
-      if (response.status === 409) {
-        errors.set(key, {lang, group, id, current:result.current});
-        return;
+      if (selected?.group === group && selected.id === id && $(lang).value !== textFor(lang, group, id)) {
+        $(lang).value = textFor(lang, group, id);
       }
-      if (!response.ok || !result.saved) throw Error(result.error || 'Serveren kunne ikke gemme teksten.');
-      lodgingLocales[lang][group][id] = value;
-      if (edits[id].value === value) delete edits[id];
-      else edits[id].base = value;
-      persistDraft(lang, group, id);
-      channel?.postMessage({lang, group, id, value});
-    } catch (error) {
-      if (edits[id].value === value) {
-        const message = error instanceof TypeError ? 'Kunne ikke få forbindelse til serveren.' : error.message;
-        errors.set(key, {lang, group, id, message});
-      }
-    } finally {
-      saving.delete(key);
-      updateStatus();
-    }
-  }
-  function updateStatus() {
-    let count = 0;
-    for (const lang of languages) for (const edits of Object.values(drafts[lang])) {
-      count += Object.keys(edits).length;
-    }
-    const conflicts = [...errors.values()].filter(error => error.current !== undefined);
-    $('save').disabled = !canSave || saving.size > 0 || count === conflicts.length;
-    let status = canSave ? 'Alle ændringer er gemt.' : 'Læsevisning.';
-    if (count) status = count + (count === 1 ? ' ugemt ændring.' : ' ugemte ændringer.');
-    if (saving.size) status = 'Gemmer…';
-    $('draft-status').textContent = status + (count && !storageAvailable ? ' Hold fanen åben.' : '');
-    $('save-errors').replaceChildren();
-    for (const [key, {lang, group, id, current, message}] of errors) {
-      const conflict = current !== undefined;
-      const note = el('p', lang + ' · ' + id + ' — ' + (conflict ? 'Teksten i filen er ændret: ' + current : message));
-      $('save-errors').append(note);
-      if (!conflict) continue;
-      const useDraft = el('button', 'Behold min kladde');
-      useDraft.onclick = () => {
-        lodgingLocales[lang][group][id] = current;
-        drafts[lang][group][id].base = current;
-        errors.delete(key);
-        persistDraft(lang, group, id);
-        updateStatus();
-      };
-      const useDisk = el('button', 'Brug teksten fra filen');
-      useDisk.onclick = () => {
-        lodgingLocales[lang][group][id] = current;
-        delete drafts[lang][group][id];
-        errors.delete(key);
-        persistDraft(lang, group, id);
-        updateCards(lang, group, id);
-        if (selected?.group === group && selected.id === id) $(lang).value = current;
-        updateStatus();
-      };
-      $('save-errors').append(useDraft, useDisk);
-    }
-  }
-
-  $('save').onclick = async () => {
-    if (!canSave || saving.size) return;
-    const pending = [];
-    for (const lang of languages) for (const [group, edits] of Object.entries(drafts[lang])) {
-      for (const [id, edit] of Object.entries(edits)) {
-        const key = [lang, group, id].join('/');
-        if (errors.get(key)?.current !== undefined) continue;
-        errors.delete(key);
-        pending.push({lang, group, id, key, ...edit});
-        saving.add(key);
-      }
-    }
-    updateStatus();
-    for (const edit of pending) await save(edit);
-  };
+    },
+    onReady() { for (const lang of languages) $(lang).readOnly = false; }
+  });
   function select(group, id, focus = false) {
     selected = id ? {group, id} : null;
     $('entry-name').textContent = id ? (group === 'actions' ? 'Spillerens valg' : ui.speakers[lodgingDialogue[id][0]]) + ' · ' + id : 'Vælg en tekst i træet.';
@@ -187,14 +79,7 @@ function editorFollow(state, effect) {
   for (const lang of languages) $(lang).oninput = () => {
     const {group, id} = selected;
     const value = $(lang).value;
-    const base = lodgingLocales[lang][group][id];
-    const key = [lang, group, id].join('/');
-    if (value === base && !saving.has(key) && !errors.has(key)) delete drafts[lang][group][id];
-    else drafts[lang][group][id] = {base:drafts[lang][group][id]?.base ?? base, value};
-    if (errors.get(key)?.current === undefined) errors.delete(key);
-    persistDraft(lang, group, id);
-    updateStatus();
-    updateCards(lang, group, id);
+    edit(lang, group, id, value);
   };
 
   function fold(label, build) {
@@ -303,18 +188,4 @@ function editorFollow(state, effect) {
   };
 
   changeStart();
-  updateStatus();
-  async function connectEditor() {
-    if (location.protocol !== 'http:' || !['localhost','127.0.0.1'].includes(location.hostname)) return;
-    try {
-      const response = await fetch('/api/dialogue', {cache:'no-store'});
-      if (!response.ok || (await response.json()).autosave !== true) return;
-    } catch { return; }
-    canSave = true;
-    if ('BroadcastChannel' in window) channel = new BroadcastChannel('gallows-dialogue');
-    for (const lang of languages) $(lang).readOnly = false;
-    $('save-help').hidden = true;
-    updateStatus();
-  }
-  connectEditor();
 })();

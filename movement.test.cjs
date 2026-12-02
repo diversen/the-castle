@@ -36,7 +36,7 @@ function play(start, reducedMotion = false, sessionStorage, url = 'http://localh
     matchMedia: () => ({matches: reducedMotion}), requestAnimationFrame: callback => { frame = callback; return 1; },
     cancelAnimationFrame: () => { frame = undefined; }
   });
-  for (const file of ['locales/en.js','locales/da.js','story.js','session.js','room.js','ambience.js','game.js']) {
+  for (const file of ['locales/en.js','locales/da.js','story.js','session.js','room.js','ambience.js','text-editor.js','game.js']) {
     vm.runInContext(readFileSync(require.resolve('./' + file), 'utf8'), env);
   }
   // Observe the coordinates fed to the renderer while driving the normal game controls.
@@ -275,10 +275,10 @@ test('the yard and marsh pan with the traveller and hold their framing during di
     for (let i=0; i<12; i++) tick();
     const left = camera();
     assert.ok(left.x < initial.x);
-    canvas.events.click(pointAt(450,269));
+    canvas.events.click(pointAt(420,265));
     for (let i=0; i<140; i++) tick();
     assert.ok(camera().x > left.x);
-    assert.ok(Math.abs(env.pose.x-450)<.1);
+    assert.ok(Math.abs(env.pose.x-420)<.1);
     const reading = camera();
     canvas.events.click(pointAt(env.pose.x,env.pose.y-40));
     for (let i=0; i<20; i++) tick();
@@ -472,22 +472,19 @@ for (const [supper, foodFirst] of [['broth',false],['broth',true],['breakfastOnl
     assert.equal(env.pose.scene, 'morning');
     assert.equal(lastLine(), supper === 'none' ? 'morningCoffee' : 'breakfastCleared');
     inspect('exit'); choose('stepOut');
-    inspect('roadSign'); inspect('windbreak');
+    inspect('roadSign'); assert.equal(env.pose.scene, 'walkDay');
+    inspect('village'); assert.equal(lastLine(), 'dayWindow');
+    inspect('yardTrail'); inspect('ferryPath');
+    assert.equal(env.pose.scene, 'landing');
+    inspect('windbreak');
     assert.equal(lastLine(), supper === 'none' ? 'roadFaint' : 'roadSteady');
-    choose('takeCover'); choose('returnBySledge');
-    assert.equal(env.pose.scene, 'yard');
-    inspect('roadSign'); inspect('innSignpost');
-    assert.equal(env.pose.scene, 'yard');
+    assert.deepEqual(get('#choices').children.map(b => b.children[1]), [copy.actions.takeCover, copy.back]);
+    choose('takeCover'); assert.equal(lastLine(), 'underRoof');
+    assert.deepEqual(get('#choices').children.map(b => b.children[1]), [copy.back]);
+    inspect('wayBack'); assert.equal(env.pose.scene, 'yard');
     assert.equal(get('.dialogue').hidden, true);
-    inspect('roadSign'); inspect('windbreak');
-    const available = ['takeCover'];
-    if (supper === 'none') available.push('turnBackForFood');
-    available.push('lookForFerry');
-    assert.deepEqual(get('#choices').children.map(b => b.children[1]), [...available.map(id => copy.actions[id]),copy.back]);
-    choose('lookForFerry');
-    assert.equal(lastLine(),'riverFork');
-    choose('visitFerry');
-    assert.equal(env.pose.scene,'landing');
+    inspect('ferryPath'); assert.equal(env.pose.scene, 'landing');
+
   });
 }
 
@@ -528,19 +525,24 @@ test('the keeper welcomes travellers resuming the retired guest encounter', () =
 
 test('walking out along the tracks crosses the edge before the fade in either direction', () => {
   const {get, tick, env, canvas, pointAt} = play('arrival');
-  canvas.events.click(pointAt(80,274));
-  for (let i=0; i<100; i++) tick();
+  canvas.events.click(pointAt(220,236));
+  tick(100);
   canvas.events.keydown({key:'ArrowLeft',preventDefault(){}});
-  for (let i=0; i<120; i++) tick();
+  tick(120);
   assert.equal(env.pose.scene,'dusk');
   assert.equal(env.pose.x,16);
   canvas.events.blur();
   canvas.events.keydown({key:'ArrowUp',preventDefault(){}});
-  for (let i=0; i<12; i++) tick();
+  tick(16);
   canvas.events.blur();
-  for (const [key,outside,destination] of [
-    ['ArrowLeft',-30,'walk'], ['ArrowRight',669,'dusk']
+  for (const [key,outside,destination, startPoint] of [
+    ['ArrowLeft',-30,'walk'], ['ArrowRight',669,'dusk'],
+    ['ArrowLeft',-30,'landingDusk',[236,273]], ['ArrowRight',670,'dusk',[430,263]]
   ]) {
+    if (startPoint) {
+      canvas.events.click(pointAt(...startPoint));
+      tick(160);
+    }
     canvas.events.keydown({key,preventDefault(){}});
     for (let i=0; i<200 && get('#scene-fade').hidden; i++) {
       tick();
@@ -553,42 +555,33 @@ test('walking out along the tracks crosses the edge before the fade in either di
   }
 });
 
-test('at dusk the traveller can follow his tracks from the shelter back to supper', () => {
-  const {get, env, inspect, choose} = play('arrival');
-  function interact(object, line, action) {
-    inspect(object);
-    assert.equal(get('#transcript').children.at(-1).dataset.line, line);
-    choose(action);
+test('the two visible yard paths lead to the forest and the ferry in both directions', () => {
+  for (const [start, forest, landing] of [['arrival','walk','landingDusk'], ['yard','walkDay','landing']]) {
+    const {get, env, inspect, canvas, pointAt, tick} = play(start);
+    const yard = env.pose.scene;
+    canvas.events.click(pointAt(105,209)); tick(340);
+    assert.equal(env.pose.scene,forest);
+    assert.deepEqual(get('#objects').children.filter(b => b.dataset.trail !== undefined).map(b => b.dataset.object), ['yardTrail']);
+    inspect('yardTrail');
+    assert.equal(env.pose.scene,yard);
+    canvas.events.click(pointAt(128,255)); tick(340);
+    assert.equal(env.pose.scene,landing);
+    assert.equal(get('#objects').children.some(b => b.dataset.object === 'ferryman'), landing === 'landing');
+    inspect('windbreak');
+    assert.equal(get('#transcript').children.at(-1).dataset.line, landing === 'landing' ? 'roadFaint' : 'failingLight');
+    inspect('wayBack');
+    assert.equal(env.pose.scene,yard);
+    assert.ok(env.pose.y > 245);
   }
-  inspect('roadSign');
-  inspect('roadSign');
-  inspect('ferryPath');
-  assert.equal(get('#transcript').children.at(-1).dataset.line,'riverAtDusk');
-  assert.deepEqual(get('#choices').children.map(b => b.children[1]),[env.lodgingLocales.en.back]);
-  inspect('windbreak');
-  assert.deepEqual(get('#choices').children.map(b => b.children[1]), [
-    env.lodgingLocales.en.actions.turnBackForFood, env.lodgingLocales.en.back
-  ]);
-  interact('windbreak','failingLight','turnBackForFood');
-  inspect('yardTrail');
-  assert.equal(env.pose.scene,'dusk');
-  interact('innDoor','enterInn','enter');
-  assert.equal(env.pose.scene,'evening');
-  interact('exit','eveningExit','stepOut');
-  inspect('roadSign');
-  inspect('roadSign');
-  inspect('innSignpost');
-  inspect('yardTrail');
-  assert.equal(env.pose.scene,'dusk');
 });
 
 test('old marsh endings and the former crossing choice resume at the shelter', () => {
   for (const [oldScene, flags, scene, line, actions] of [
-    ['across',['ate'],'marshDusk','eveningStakes',['followTracksBack']],
-    ['lost',[],'marshDusk','failingLight',['turnBackForFood']],
-    ['cold',['bootsOn','bell'],'marsh','roadFaint',['takeCover','turnBackForFood','lookForFerry']],
-    ['across',['bootsOn','crust'],'marsh','roadCrust',['takeCover','lookForFerry']],
-    ['marshDusk',[],'marshDusk','failingLight',['turnBackForFood']]
+    ['across',['ate'],'landingDusk','eveningStakes',[]],
+    ['lost',[],'landingDusk','failingLight',[]],
+    ['cold',['bootsOn','bell'],'landing','roadFaint',['takeCover']],
+    ['across',['bootsOn','crust'],'landing','roadCrust',['takeCover']],
+    ['marshDusk',[],'landingDusk','failingLight',[]]
   ]) {
     const saved = {scene:oldScene, at:[252,226], flags, panel:['windbreak','lastShelter']};
     const {env,get} = play(undefined,false,{getItem:() => JSON.stringify(saved)});
@@ -623,12 +616,11 @@ test('the whistle gives the raven a voice, the ring earns one fare, and the bag 
   items(); game.choose('ringBell'); assert.equal(line(),'ringAlone');
   game.inspect('exit'); game.choose('stepOut');
   assert.ok(!game.get('#objects').children.some(button => button.dataset.object === 'distantFerry'));
-  game.inspect('roadSign'); game.inspect('windbreak'); game.choose('lookForFerry');
-  assert.equal(line(),'riverFork'); game.choose('visitFerry'); game.inspect('ferryman');
+  game.inspect('ferryPath');
+  assert.equal(game.env.pose.scene,'landing'); game.inspect('ferryman');
   assert.equal(line(),'ferryPrice');
-  game.inspect('wayBack'); game.choose('returnFromFerry');
-  assert.equal(game.env.pose.scene,'marsh');
-  game.inspect('innSignpost'); assert.equal(game.env.pose.scene,'yard');
+  game.inspect('wayBack');
+  assert.equal(game.env.pose.scene,'yard');
   game.inspect('styEntrance'); game.choose('enterSty'); items(); game.choose('ringBell'); game.choose('listenPig'); game.choose('askPig');
   assert.equal(line(),'pigAnswers');
   assert.ok(!game.env.pose.flags.includes('heardClue'));
@@ -667,7 +659,7 @@ test('the whistle gives the raven a voice, the ring earns one fare, and the bag 
   game.inspect('keeper'); assert.equal(line(),'morningCoffee');
   game.inspect('exit'); game.choose('stepOut');
   items(); game.choose('ringBell'); game.choose('listenBird'); assert.equal(line(),'birdThanks');
-  game.inspect('roadSign'); game.inspect('ferryPath'); game.choose('visitFerry'); items(); game.choose('offerFare'); game.choose('payFare');
+  game.inspect('ferryPath'); items(); game.choose('offerFare'); game.choose('payFare');
   reload(); assert.equal(line(),'farePaid');
   game.choose('tellFinder'); game.choose('tellCandle'); game.choose('boardBoat');
   assert.equal(game.env.pose.scene,'ferried');
@@ -698,22 +690,23 @@ test('resuming an old open ladder passage cannot bypass the new conversation', (
   }
 });
 
-test('the traveller can take the road to the inn immediately', () => {
+test('leaving the wood for the first time leads only to the inn', () => {
   const game = play();
   game.get('#begin').onclick();
-  game.canvas.events.click(game.pointAt(500,220));
-  for (let i=0; i<340; i++) game.tick();
+  game.canvas.events.click(game.pointAt(100,245)); game.tick(340);
+  assert.equal(game.env.pose.scene,'walk');
+  game.canvas.events.click(game.pointAt(500,220)); game.tick(340);
   assert.equal(game.env.pose.scene,'dusk');
 });
 
-test('the winter road offers one optional thought and remembers the way back to the door', () => {
+test('the gable window is an observation and the road always leads to the yard', () => {
   const game = play('walk');
   const copy = game.env.lodgingLocales.en;
   const line = () => game.get('#transcript').children.at(-1).dataset.line;
   game.inspect('village', 0);
   assert.equal(line(),'farWindow');
   const before = [game.env.pose.x,game.env.pose.y];
-  assert.equal(game.get('#inn-shortcut').hidden,true);
+  assert.deepEqual(game.get('#choices').children.map(b => b.children[1]),[copy.back]);
   game.canvas.events.click(game.pointAt(game.env.pose.x,game.env.pose.y-40));
   assert.equal(line(),'roadHarvest');
   assert.equal(game.get('#transcript').children.length,1);
@@ -723,12 +716,15 @@ test('the winter road offers one optional thought and remembers the way back to 
   game.tick(340);
   assert.deepEqual([game.env.pose.x,game.env.pose.y],before);
   game.get('#close-scene').onclick();
-  game.inspect('village'); game.choose('walkToInn');
+  game.inspect('yardTrail');
   assert.equal(game.env.pose.scene,'dusk');
   game.inspect('roadSign');
   assert.equal(game.env.pose.scene,'walk');
-  assert.equal(game.get('#inn-shortcut').hidden,false);
-  game.get('#inn-shortcut').onclick(); game.tick(340);
+  assert.equal(game.get('#winter-title').hidden,true);
+  game.inspect('yardTrail');
+  assert.equal(game.env.pose.scene,'dusk');
+  assert.equal(game.get('.dialogue').hidden,true);
+  game.inspect('innDoor');
   assert.equal(line(),'enterInn');
   assert.equal(game.env.pose.x,491);
 });
@@ -750,30 +746,27 @@ test('the ring can come home from the ferry and pays exactly once if handed over
     game.env.window.events.pagehide();
     game = play(undefined,false,storage);
   }
-  function reachFerry() {
-    game.inspect('roadSign'); game.inspect('ferryPath'); game.choose('visitFerry');
-  }
   game.inspect('keeper'); game.choose('keepRing');
   assert.equal(game.env.pose.scene,'yard');
   assert.ok(game.env.pose.flags.includes('brooch'));
-  reachFerry();
+  game.inspect('ferryPath');
   game.get('#things').onclick(); game.choose('showRing');
-  reload(); game.choose('reclaimRing'); game.choose('returnFromFerry');
-  assert.equal(game.env.pose.scene,'marsh');
-  game.inspect('innSignpost'); game.inspect('innDoor'); game.choose('enter');
+  reload(); game.choose('reclaimRing'); game.inspect('wayBack');
+  assert.equal(game.env.pose.scene,'yard');
+  game.inspect('innDoor'); game.choose('enter');
   game.inspect('keeper');
   assert.ok(game.get('#choices').children.some(b => b.children[1] === copy.actions.giveBrooch));
   assert.ok(!game.env.pose.flags.includes('coin'));
   game.inspect('exit'); game.choose('stepOut');
-  reachFerry(); game.inspect('ferryman'); game.choose('showRing'); game.choose('payRing');
+  game.inspect('ferryPath'); game.inspect('ferryman'); game.choose('showRing'); game.choose('payRing');
   reload();
   assert.ok(!game.env.pose.flags.includes('brooch'));
-  game.inspect('wayBack'); game.choose('returnFromFerry');
-  game.inspect('innSignpost'); game.inspect('innDoor'); game.choose('enter');
+  game.inspect('wayBack');
+  game.inspect('innDoor'); game.choose('enter');
   game.inspect('candle'); game.choose('takeCandle'); game.inspect('ladder'); game.choose('climb'); game.inspect('boardGap');
   assert.equal(game.get('#transcript').children.at(-1).dataset.line,'clearGap');
   game.inspect('hatch'); game.choose('descend'); game.inspect('candle'); game.choose('replaceCandle');
-  game.inspect('exit'); game.choose('stepOut'); reachFerry(); game.inspect('ferryman');
+  game.inspect('exit'); game.choose('stepOut'); game.inspect('ferryPath'); game.inspect('ferryman');
   assert.deepEqual(game.get('#choices').children.map(b => b.children[1]),[copy.actions.boardBoat,copy.back]);
   game.choose('boardBoat');
   assert.equal(game.env.pose.scene,'ferried');

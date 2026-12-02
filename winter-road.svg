@@ -3,16 +3,27 @@
     <pattern id="snow" width="83" height="19" patternUnits="userSpaceOnUse"><path d="m3 12 26-3m16 8 19-2m5-12 17-2" fill="none" stroke="#758681" stroke-width=".8"/></pattern>
     <g id="house"><path d="m0 0 8-7 15 1 5 5-2 8-25 1z" fill="#465454"/><path d="m-2 1 9-10 17 2 7 6-22-2-8 6z" fill="#82908c"/><path d="m9-3 18 2v8L9 8z" fill="#56635c"/></g>
     <g id="reeds" fill="none" stroke="#566861"><path d="m0 0-4-16-5-8m10 24 2-19 3-8m-4 27 8-13 4-3"/><path d="m-9-24-2-5m15 4 2-6" stroke-width="2"/></g>
+    <g id="oak">
+      <path d="m-17 1 12-6 1-27-5-19-14-13-7-17-14-9 17 7 9 16 9 5-4-19 4-13-1-18 5 17-3 16 8 20 9-15 12-8 7-20 1 15-6 10-11 9-10 22 2 28 11 8-12-3-6 3-5-4z"/>
+      <path d="m-29-79-2-13-10-12m28 45-16-7-9-13m34 0 7-13 1-14m19 29 13-6 9-12m-7 9 13 1" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="m-3-5 3-21-3-22m5-7 8-14m-21 7-7-12" fill="none" stroke="#aab4a5" stroke-width="1.2"/>
+    </g>
   </defs>
   <path d="M0 134 80 120l76 2 81-12 97 4 65-7 94 4 66-12 81-3v195H0z" fill="#92a099"/>
   <g><use href="#house" transform="translate(465 102) scale(.7)"/><use href="#house" transform="translate(449 105) scale(.85)"/><use href="#house" transform="translate(429 105)"/><use href="#house" transform="translate(404 110) scale(1.1)"/></g>
-  <path d="m403 120 1-10-4-6 2-6-5-6 3 7-3 5-5-6-2-7 1 8 7 9 3 6-1 7z" fill="#414e4d"/>
+  <path d="m394 119 3-7-2-7-5-6 1-5 3 4 3 2-2-9 2 3 2 8 4-7 1-7 1 8-3 8 7-4 4-6-2 7-9 6-3 10z" fill="#3e4d49"/>
   <path d="m410 110 4-1v5l-4 1z" fill="#f4cc82"/>
   <path d="m0 144 108-13 110 2 79-9 84-6-75 11-84 9-126 3L0 156z" fill="#627976"/>
   <path d="m0 150 78-12 51-1-42 4zm167-15 54-1 73-9-67 12z" fill="#d0d3c5"/>
   <path d="M0 166q122-28 207-22t197-18q65-11 105-12l131-3v179H0z" fill="#b6c1b4"/>
   <path d="M0 166q122-28 207-22t197-18q65-11 105-12l131-3v179H0z" fill="url(#snow)"/>
-  <path d="M-12 253q128-22 242-27t229-26q88-14 193-16v10q-103-2-199 13t-219 25q-124 6-246 30zm-2 26q128-31 252-41t229-27q94-14 188-16v6q-95-1-184 13t-228 32Q107 259-14 290z" fill="#889b93"/>
-  <path d="m0 259 88-17 60-6-49 8zm267-30 61-7 68-7-55 9z" fill="#d5d7c9"/>
+  <!-- The road emerges from the oaks and bends towards the willow and the inn. -->
+  <path d="M81 194q39 5 72 26t101 17q101-7 202-25t198-17v5q-92 0-196 18t-203 24q-66 4-104-17t-70-29z
+           M79 203q44 9 72 29t107 19q109-6 201-25t195-17v6q-98-1-195 18t-201 23q-76 2-111-21t-68-30z" fill="#889b93"/>
+  <path d="m164 237 29 11 30 3-29-1zm104 4 58-5 26-4-49 9zm162 2 81-13 38-3-69 12z" fill="#d5d7c9"/>
+  <path d="M-8 115q50 14 95 39l59 34-51-12-57-22-46-9z" fill="#7d8c82"/>
+  <g fill="#77867e" color="#77867e"><use href="#oak" transform="translate(129 178) scale(.40)"/><use href="#oak" transform="translate(101 174) scale(.52)"/><use href="#oak" transform="translate(75 176) scale(.66)"/></g>
+  <g fill="#506058" color="#506058"><use href="#oak" transform="translate(72 195) scale(.86)"/><use href="#oak" transform="translate(39 206) scale(1.11)"/><use href="#oak" transform="translate(2 216) scale(1.43)"/></g>
+  <path d="m-8 217 29-8 21-1 33-11 27-1-28 6-25 11-27 4-30 6z" fill="#d4d8c8"/>
   <use href="#reeds" x="60" y="159"/><use href="#reeds" transform="translate(86 151) scale(.7)"/><use href="#reeds" transform="translate(203 145) scale(.54)"/>
 </svg>

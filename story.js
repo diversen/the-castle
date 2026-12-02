@@ -6,15 +6,14 @@ const lodgingObjects = {
   sign: { bounds:[398,121,45,40], stand:[420,228] },
   raven: { bounds:[145,49,36,27] },
   boardGap: { bounds:[452,188,54,25], stand:[479,221] },
-  ferryPath: { bounds:[250,142,146,89], stand:[280,224] },
+  ferryPath: { bounds:[0,239,190,43], stand:[190,247], trailEnd:[-30,275], routes:{dusk:'downToFerryDusk', yard:'downToFerry'} },
   ferryman: { bounds:[295,125,54,83], stand:[354,218] },
-  wayBack: { bounds:[449,220,175,53], stand:[492,248] },
+  wayBack: { bounds:[455,226,185,51], stand:[455,237], trailEnd:[670,266], routes:{landingDusk:'upFromFerryDusk', landing:'upFromFerry'} },
   gallows: { bounds:[125,24,89,106] },
   village: { bounds:[389,83,115,39] },
-  yardTrail: { bounds:[448,194,192,55], stand:[455,227], trailEnd:[669,208], routes:{walk:'eveningYard'} },
-  roadSign: { bounds:[0,218,192,47], stand:[192,250], trailEnd:[-30,234], routes:{dusk:'roadFromYard', walk:'eveningMarsh', yard:'marshRoad'} },
-  innSignpost: { bounds:[458,217,182,40], stand:[458,232], trailEnd:[670,242], routes:{marshDusk:'roadFromShelter', marsh:'innYard'} },
-  windbreak: { bounds:[140,118,112,80], stand:[252,226] },
+  yardTrail: { bounds:[448,194,192,55], stand:[455,227], trailEnd:[669,208], routes:{walk:'eveningYard', walkDay:'innYard'} },
+  roadSign: { bounds:[0,183,190,46], stand:[190,215], trailEnd:[-30,199], routes:{dusk:'roadFromYard', yard:'roadFromYardDay'} },
+  windbreak: { bounds:[430,113,130,89], stand:[482,215] },
   keeper: { bounds:[401,104,35,49], stand:[388,225] },
   candle: { bounds:[376,129,25,34], stand:[366,220] },
   ladder: { bounds:[548,16,56,163], stand:[559,230] },
@@ -42,34 +41,30 @@ const lodgingStarts = {
   bellYard: ['yard', [420,240], ['bedReady','bootsOn','bell']],
   loft: ['morning', [388,225], ['bedReady','bootsOn','bell','heardClue']],
   ringAtInn: ['morning', [558,228], ['bedReady','bootsOn','bell','heardClue','loftPermission','brooch']],
-  roadHungry: ['marsh', [308,229], ['bedReady','bootsOn']],
-  roadFed: ['marsh', [308,229], ['bedReady','bootsOn','ate']],
+  roadHungry: ['landing', [482,215], ['bedReady','bootsOn']],
+  roadFed: ['landing', [482,215], ['bedReady','bootsOn','ate']],
   landing: ['landing', [468,245], ['bedReady','bootsOn','bell','returnedBrooch','coin']]
 };
 
 function deathEnding(scene) { return scene === 'lost'; }
 function isEnding(scene) { return deathEnding(scene) || scene === 'cold' || scene === 'across' || scene === 'ferried'; }
-function onMarsh(scene) { return scene === 'marsh' || scene === 'marshDusk'; }
+function onForestRoad(scene) { return scene === 'walk' || scene === 'walkDay'; }
+function atLanding(scene) { return scene === 'landing' || scene === 'landingDusk'; }
 function outdoorScene(scene) {
-  return scene === 'walk' || scene === 'dusk' || scene === 'yard' || onMarsh(scene) || scene === 'landing' || isEnding(scene);
+  return onForestRoad(scene) || scene === 'dusk' || scene === 'yard' || atLanding(scene) || isEnding(scene);
 }
 
-function trailRoute(scene, subject, flags) {
-  if (subject === 'yardTrail' && flags.has('knowsRoad')) return 'straightToDoor';
+function trailRoute(scene, subject) {
   return lodgingObjects[subject]?.routes?.[scene];
 }
 
 function lodgingSubjects(scene, flags) {
   if (isEnding(scene)) return [];
-  if (scene === 'walk') {
-    const objects = ['traveller','village','yardTrail'];
-    if (flags.has('knowsRoad')) objects.push('roadSign');
-    return objects;
-  }
-  if (scene === 'landing') return ['traveller','ferryman','wayBack'];
-  if (onMarsh(scene)) return ['traveller','windbreak','ferryPath','innSignpost'];
+  if (onForestRoad(scene)) return ['traveller','village','yardTrail'];
+  if (scene === 'landingDusk') return ['traveller','windbreak','wayBack'];
+  if (scene === 'landing') return ['traveller','ferryman','windbreak','wayBack'];
   if (scene === 'dusk' || scene === 'yard') {
-    return ['traveller','innDoor','styEntrance','sign','raven','gallows','roadSign'];
+    return ['traveller','innDoor','styEntrance','sign','raven','gallows','roadSign','ferryPath'];
   }
   if (scene === 'dream') return ['traveller','bed','exit','hearth','table'];
   if (scene === 'loftDay') return ['traveller','hatch','boardGap','foldedLinen'];
@@ -105,8 +100,8 @@ function marshCondition(flags) {
 }
 
 function hungerThought(scene, flags) {
-  if (onMarsh(scene) && marshCondition(flags) === 'roadFaint') return 'roadEmpty';
-  const morning = scene === 'morning' || scene === 'yard' || scene === 'marsh' || scene === 'pigstyDay' || scene === 'loftDay' || scene === 'landing';
+  if (atLanding(scene) && marshCondition(flags) === 'roadFaint') return 'roadEmpty';
+  const morning = scene === 'walkDay' || scene === 'morning' || scene === 'yard' || scene === 'pigstyDay' || scene === 'loftDay' || scene === 'landing';
   if (flags.has('breakfast')) return flags.has('ate') ? 'twoMeals' : 'morningBread';
   if (flags.has('ate')) return morning ? 'restedOnBroth' : 'warmWithBroth';
   if (flags.has('crust')) return morning ? 'oneCrustSinceYesterday' : 'ryeStillOnTeeth';
@@ -115,10 +110,10 @@ function hungerThought(scene, flags) {
 
 function lodgingEncounter(scene, id, flags) {
   switch (id) {
-    case 'village': return 'farWindow';
+    case 'village': return scene === 'walkDay' ? 'dayWindow' : 'farWindow';
     case 'traveller':
-      if (scene === 'walk') return 'roadHarvest';
-      if (onMarsh(scene)) return 'roadBreath';
+      if (onForestRoad(scene)) return 'roadHarvest';
+      if (scene === 'landingDusk') return 'roadBreath';
       if (scene === 'pigstyDay' || (scene === 'pigsty' && flags.has('ate'))) return 'quietStyThought';
       if (scene === 'pigsty') {
         if (flags.has('pigsFed')) return 'styAtPeace';
@@ -132,16 +127,14 @@ function lodgingEncounter(scene, id, flags) {
       if (scene === 'morning') return 'warmCup';
       return 'morningAir';
     case 'boardGap': return flags.has('brooch') || flags.has('returnedBrooch') || flags.has('paidByRing') ? 'clearGap' : 'boardDust';
-    case 'ferryPath': return scene === 'marsh' ? 'riverFork' : 'riverAtDusk';
     case 'ferryman':
       if (flags.has('paidByCoin') || flags.has('paidByRing')) return 'boatWaiting';
       return flags.has('coin') ? 'ferryReady' : 'ferryPrice';
-    case 'wayBack': return 'pathHome';
     case 'innDoor': return scene === 'yard' ? 'dayDoor' : 'enterInn';
     case 'gallows': return 'hill';
     case 'sign': return 'paintedSign';
     case 'windbreak':
-      if (scene === 'marshDusk') return marshCondition(flags) === 'roadFaint' ? 'failingLight' : 'eveningStakes';
+      if (scene === 'landingDusk') return marshCondition(flags) === 'roadFaint' ? 'failingLight' : 'eveningStakes';
       return marshCondition(flags);
     case 'raven': return scene === 'yard' ? 'morningRaven' : 'perchedRaven';
     case 'keeper':
@@ -203,12 +196,11 @@ function lodgingEncounter(scene, id, flags) {
 }
 
 const wake = {to:'wake'};
-const backToInn = {approach:'innSignpost'};
 const agreeToFeedPigs = {mark:'agreedToFeedPigs',next:'styDirections'};
 const boardBoat = {to:'ferryCrossing'};
 const lodgingDialogue = {
   roadHarvest:['player',{}],
-  farWindow:['narrator',{}],
+  farWindow:['narrator',{}], dayWindow:['narrator',{}],
   emptyPocket:['narrator',{}], inBag:['narrator',{}],
   ashHandle:['narrator',{searchAsh:{mark:'bell',next:'pocketBell'}}],
   pocketBell:['narrator',{}], sweptAsh:['narrator',{}], ringAlone:['narrator',{}],
@@ -228,21 +220,19 @@ const lodgingDialogue = {
   ringKept:['narrator',{}],
   pinReward:['keeper',{takeCoin:{mark:'coin',next:'farePocket'}}],
   farePocket:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
-  riverAtDusk:['narrator',{}],
-  riverFork:['narrator',{visitFerry:{to:'downToFerry'}}],
   ferryReady:['boatman',{payFare:{unmark:'coin',mark:'paidByCoin',next:'farePaid'}}],
   farePaid:['narrator',{tellFinder:{next:'finderTale'},boardBoat}],
   finderTale:['boatman',{tellCandle:{next:'boatWaiting'}}], boatWaiting:['narrator',{boardBoat}],
   ringOffer:['boatman',{payRing:{unmark:'brooch',mark:'paidByRing',next:'ringFare'},reclaimRing:{next:'ringBack'}}],
-  ringBack:['narrator',{returnFromFerry:{deliverTo:'wayBack',to:'backToFork'}}], ringFare:['boatman',{boardBoat}],
-  ferryPrice:['boatman',{}], pathHome:['narrator',{returnFromFerry:{to:'backToFork'}}],
-  failingLight:['player',{turnBackForFood:backToInn}],
-  eveningStakes:['player',{followTracksBack:backToInn}],
+  ringBack:['narrator',{}], ringFare:['boatman',{boardBoat}],
+  ferryPrice:['boatman',{}],
+  failingLight:['player',{}],
+  eveningStakes:['player',{}],
   roadBreath:['player',{}],
   roadSteady:['narrator',{takeCover:{next:'underRoof'}}],
   roadCrust:['player',{takeCover:{next:'underRoof'}}],
-  roadFaint:['player',{takeCover:{next:'underRoof'},turnBackForFood:backToInn}],
-  underRoof:['narrator',{returnBySledge:{to:'innYard'}}],
+  roadFaint:['player',{takeCover:{next:'underRoof'}}],
+  underRoof:['narrator',{}],
   soreFeet:['player',{thinkOfSupper:{next:'spoonOnHook'},traceRoad:{next:'lastFerry'}}],
   thawingHands:['player',{offerWork:{next:'woodAsh'},findAPlace:{next:'benchEnd'}}],
   givenWord:['player',{weighPromise:{next:'smallVoice'},thinkOfSleep:{next:'doorAtHome'}}],
@@ -306,14 +296,14 @@ const lodgingDialogue = {
 
 const lodgingPassages = {
   upstairsDay:{scene:'loftDay',at:[132,222]}, downstairsDay:{scene:'morning',at:[558,228]},
-  backToFork:{scene:'marsh',at:[282,225]}, downToFerry:{scene:'landing',at:[468,245]}, ferryCrossing:{scene:'ferried',at:[78,230]},
+  downToFerry:{scene:'landing',at:[468,245]}, ferryCrossing:{scene:'ferried',at:[78,230]},
   roadFromYard:{scene:'walk',at:[569,217],mark:'knowsRoad'},
-  roadFromShelter:{scene:'walk',at:[93,237],mark:'knowsRoad'},
-  straightToDoor:{scene:'dusk',at:[98,231],approach:'innDoor'},
+  roadFromYardDay:{scene:'walkDay',at:[569,217]},
+  downToFerryDusk:{scene:'landingDusk',at:[468,245]},
   ringDownstairs:{scene:'morning',at:[558,228],read:['ladder','ringDown']},
   keepOnStep:{scene:'yard',at:[484,231],read:['innDoor','ringKept']},
-  eveningMarsh:{scene:'marshDusk',at:[496,229]}, eveningYard:{scene:'dusk',at:[98,231]},
-  marshRoad:{scene:'marsh',at:[496,229]}, innYard:{scene:'yard',at:[98,231]},
+  eveningYard:{scene:'dusk',at:[98,209]}, innYard:{scene:'yard',at:[98,209]},
+  upFromFerryDusk:{scene:'dusk',at:[98,259]}, upFromFerry:{scene:'yard',at:[98,259]},
   snowByMorning:{scene:'lost',at:[462,219]},
   intoSty:{scene:'pigsty',at:[111,226]}, outOfSty:{scene:'dusk',at:[300,222]},
   intoStyDay:{scene:'pigstyDay',at:[111,226]}, outOfStyDay:{scene:'yard',at:[300,222]},
@@ -352,9 +342,6 @@ function encounterChoices(scene, id, line, flags) {
     }
     if (line === 'ringAlone' && scene === 'pigstyDay') choices.listenPig = {next:'pigSpeaks'};
   }
-  if (scene === 'walk' && id === 'village') {
-    choices.walkToInn = {approach:'yardTrail'};
-  }
   if (scene === 'loftDay' && line === 'belowDay' && flags.has('brooch') && !flags.has('keptRing')) {
     choices.descend = {unmark:'candle',to:'ringDownstairs'};
   }
@@ -369,9 +356,6 @@ function encounterChoices(scene, id, line, flags) {
   if (scene === 'landing' && flags.has('brooch') && (line === 'ferryPrice' || line === 'inBag')) {
     choices.showRing = {next:'ringOffer'};
     if (id === 'things') choices.showRing.deliverTo = 'ferryman';
-  }
-  if (scene === 'marsh' && id === 'windbreak' && ['roadSteady','roadCrust','roadFaint'].includes(line)) {
-    choices.lookForFerry = {approach:'ferryPath'};
   }
   if (scene === 'morning' && id === 'keeper' && flags.has('heardClue') &&
       !flags.has('loftPermission') && !flags.has('returnedBrooch') &&
