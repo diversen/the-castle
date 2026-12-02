@@ -39,33 +39,33 @@ globalThis.InnAmbience = (() => {
     footstepBuffer = makeFootstep();
     // One call from the NPS Grand Teton field recording, trimmed and filtered.
     // https://www.nps.gov/subjects/sound/sounds-common-raven.htm
-    raven = new Audio('audio/raven.wav?v=0.1.5');
+    raven = new Audio('audio/raven.wav?v=0.1.25');
     // Notes from neild101’s tin whistle (CC0), edited into the traveller’s tune.
     // https://freesound.org/people/neild101/sounds/255835/
-    whistle = new Audio('audio/whistle.wav?v=2');
+    whistle = new Audio('audio/whistle.wav?v=0.1.25');
     whistle.volume = .45;
     // Fireplace Burning by AugustSandberg (CC0), edited into a 37-second loop.
     // https://freesound.org/people/AugustSandberg/sounds/508844/
-    hearth = new Audio('audio/hearth.mp3?v=0.1.5');
+    hearth = new Audio('audio/hearth.mp3?v=0.1.25');
     hearth.loop = true;
     // Winter wind in conifers, recorded by TRP (CC0). Filtered and crossfaded for looping.
     // https://freesound.org/people/TRP/sounds/575245/
-    winterWind = new Audio('audio/winter-wind.ogg?v=0.1.5');
+    winterWind = new Audio('audio/winter-wind.ogg?v=0.1.25');
     winterWind.loop = true;
     winterWind.volume = 0;
     winterWind.onplaying = winterWind.onerror = () => setRoom(room);
     // Gentle river waves, recorded by TRP (CC0), levelled and crossfaded for looping.
     // https://freesound.org/people/TRP/sounds/577323/
-    ferryWater = new Audio('audio/ferry-water.ogg?v=0.1.5');
+    ferryWater = new Audio('audio/ferry-water.ogg?v=0.1.25');
     ferryWater.loop = true;
     ferryWater.volume = .38;
     // Two pigs recorded by bruno.auzet (CC0), filtered to quiet the birds and insects.
     // https://freesound.org/people/bruno.auzet/sounds/692838/
-    pigs = new Audio('audio/pigsty.ogg?v=0.1.5');
+    pigs = new Audio('audio/pigsty.ogg?v=0.1.25');
     pigs.loop = true;
     pigs.volume = .42;
     // The same CC0 winter wind, muffled under the roof, with soft wood and crockery taps.
-    loft = new Audio('audio/loft.ogg?v=0.1.5');
+    loft = new Audio('audio/loft.ogg?v=0.1.25');
     loft.loop = true;
     loft.volume = .105;
     const rate = context.sampleRate;

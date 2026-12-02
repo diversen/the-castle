@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
   <defs>
-    <path id="inn-roof" d="m463 25 103 20 74 61-96-6Z"/>
+    <path id="inn-roof" d="M473 36h173v61H536Z"/>
     <clipPath id="shingle-edge"><use href="#inn-roof"/></clipPath>
     <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
   </defs>
@@ -76,57 +76,60 @@
   <g fill="none" stroke="#68796d" stroke-width="1.3"><path d="m25 257-2-16-5-8m8 24 3-13 5-6m5 17-2-15 2-8m44 19-4-10-4-4m9 13 3-15 4-4"/><path d="m17 232-3-5m19 11 3-5m4-2 2-6m49 6 4-5" stroke-width="2.6"/></g>
   <!-- The inn gable hides the far end of the stable. Its door still faces the yard. -->
   <g transform="translate(-20 -44) scale(1.2)">
-    <path fill="#a5b1a3" d="m224 193 100-5 33 12-55 7-51-3Z"/>
-    <path fill="#596156" d="m229 133 15-32 19 32v70l-34-10Z"/>
-    <path fill="#787a68" d="m262 132 85-5v70l-85 6Z"/>
-    <path fill="#4a564d" d="m231 140 4-4v56l-4-1Z m15-10 4 2v64l-4-1Z
-      M263 133l5-1v68l-5 1Z M330 131l4-1v66l-4 .5Z M342 130l5-.4v67l-5 .3Z"/>
-    <path fill="#9a9981" d="m237 145 1.5-.5v24l-1.5 12Z m16-5 2 .3-.6 46-1.2-14Z
-      M271 144l2-.5-.4 41-1.6 9Z M337 145l1.5-.4-.4 31-1.2 9Z"/>
-    <path fill="#46534e" d="m221 135 20-37 84-5 29 37-93 7-19-32-16 32Z"/>
-    <path fill="#99a596" d="m242 98 83-6 28 37-12-9-17-22-70 5-9 4Z"/>
-    <path fill="#cfd5c4" d="m221 135 20-39 84-5 3 4-47 4-17 3-20 1-13 22 2-9Z"/>
-    <path fill="#7b887b" d="m254 107 34-3 6 6-16-3-15 2 7 11Z m45 4 23-2 14 15-12-8-16 1Z"/>
-    <path fill="none" stroke="#313f3d" stroke-width="1" d="m256 115 18-1-3-5m4 5 17-1-3-4m5 4 17-1-4-6m1 16 17-1-4-5m-57 9 21-1-4-6m6 6 17-1-3-4"/>
-    <path fill="#39463f" d="m222 134 20-34 20 32 91-6 1 5-94 7-18-31-16 30Z"/>
-    <path fill="#444f45" d="m229 135 31 5v4l-31-6Z m33 62 85-6v6l-85 6Z"/>
-    <path fill="#36413a" d="m276 132 48-3v69l-48 3Z"/>
-    <path fill="#827b62" d="m280 135 40-3v64l-40 3Z"/>
-    <path fill="none" stroke="#555849" stroke-width="1.2" d="M288 135v62m11-63v62m10-63v62"/>
-    <path fill="#495144" d="m281 143 38-3v5l-38 3Z m0 44 38-3v5l-38 3Z m2-1 33-41v6l-31 40Z"/>
+    <!-- Beyond the narrow verge the roof and board wall run behind the inn. -->
+    <path fill="#a5b1a3" d="m222 201 104-6 28 4 2 6-84 3-44-3Z"/>
+    <path fill="#747764" d="M229 130h120v70H229Z"/>
+    <path fill="#555f52" d="m225 129 4 3v68l-4-2Z"/>
+    <path fill="#4a564d" d="M229 132h4v67h-4Z M267 132h4v68h-4Z M332 132h5v68h-5Z"/>
+    <path fill="#949280" d="m237 141 2-1-.4 43-1.6 9Z m22-5 2 .3-.6 46-1.2-14Z
+      M273 145l1.5-.5-.4 36-1.2 9Z M342 140l1.6-.4-.4 37-1.2 9Z"/>
+    <path fill="#48564e" d="m221 131 15-35 121 1 11 35Z"/>
+    <path fill="#879486" d="m228 127 11-27 29-.3-7 3-19 1-7 15Z m49-17 19-4 22 .4-9 2-17 1Z
+      m38 10 14-6 19 .5-11 3-11 1Z"/>
+    <path fill="#cfd5c4" d="m221 131 13-38 123 1 2 4-37 .5-18 2-33-2-31 1-8 16 1-8Z"/>
+    <path fill="none" stroke="#33433d" stroke-width="1" d="m239 109 18-.5 3-6m-2 6 18 .5 2-6m7 6 24-.5 2-6m8 6 18 .5 2-5
+      m-105 17 20-.5 3-7m-2 7 19 .5 2-5m6 5 18-1 2-6m8 6 21 1 2-6"/>
+    <path fill="#39463f" d="m221 130 146 .5v5L220 135Z"/>
+    <path fill="#444f45" d="M229 195h120v5H229Z"/>
+    <path fill="#36413a" d="M276 130h48v70h-48Z"/>
+    <path fill="#827b62" d="M280 134h40v63h-40Z"/>
+    <path fill="none" stroke="#555849" stroke-width="1.2" d="M288 135v61m11-61v61m10-61v61"/>
+    <path fill="#495144" d="M281 142h38v5h-38Z m0 44h38v5h-38Z m2 0 34-40v7l-30 35Z"/>
     <path fill="#b9ac8b" d="m310 158 8-.5v2.5l-8 .5Z"/>
-    <path fill="#303e38" d="m237 143 14 4v15l-14-4Z"/><path fill="#88907d" d="m242 144 2 .6v15l-2-.6Z"/>
+    <path fill="#303e38" d="M240 144h19v16h-19Z"/><path fill="#88907d" d="M246 144h2v16h-2Z m7 0h1.5v16H253Z"/>
     <path fill="#d9ddca" d="m259 201 16-2 2 2-13 3-13-1Z m66-4 23-2 5 2-25 3Z"/>
     <path fill="#91a196" d="m286 204 6-1-3 2-5 1zm13 0 6-1-2 2-6 1zm-8 5 7-1-2 2-6 1zm16 0 7-1-3 2-6 1z"/>
   </g>
 
-  <!-- The inn faces the yard squarely. The side eave, sill and ridge recede to the right. -->
+  <!-- A shallow cross gable marks the entrance. The rest of the front extends past the frame. -->
   <path fill="#a6a690" d="M385 99 464 28 544 99V213H385Z"/>
-  <path fill="#838d7c" d="m544 99 88 6v94l-88 14Z"/>
+  <path fill="#a0a18a" d="M538 92h108v121H538Z"/>
   <path fill="#939984" d="m390 102 73-64 70 62-22-12-48-43-61 57Z
     M393 183l15-3 13 3-9 3-20 2Z m50-25 16-4-5 4-13 3Z"/>
-  <path fill="#717d6e" d="m548 104 83 5v6l-28-3-7 1-48-5Z m5 75 28-2 13 2-27 4Z"/>
+  <path fill="#8d9581" d="M546 98h100v8l-29-1-12 2-18-1-15 2-26-3Z m9 80 26-2 14 2-28 4Z"/>
   <path fill="#49574f" d="M385 96h6v116h-6Z M539 96h6v117h-6Z M443 83h5v126h-5Z
     M391 114h72v5h-72Z m0 68 51-53v9l-51 55Z M515 110l23-26v9l-16 18Z
     M461 37h5v48h-5Z M412 80h102l6 5H406Z
-    M545 119l86 3v4l-86-2Z M608 106l5 .4v95l-5 1Z m6 67 15-22v9l-15 22Z"/>
+    M545 115h101v5H545Z M608 96h6v116h-6Z m6 76 32-37v9l-32 37Z"/>
   <path fill="none" stroke="#8c937f" stroke-width="1" d="m389 122 .2 44m5 15 31-32m20-46v26m98-1v54m69-41v34"/>
-  <path fill="#596459" d="M385 199h81v14h-81Z m129 0h30l88-11v11l-88 14h-30Z"/>
+  <path fill="#596459" d="M385 199h81v14h-81Z m129 0h132v14H514Z"/>
   <path fill="#929783" d="m389 201 12-1 4 4-3 4-14-1Z m18 0 15-.5 3 4-4 3-15-.5Z
     m20 4 12-3 4 3-2 5-14-1Z m17-4 16 .3 3 4-4 2-15 .5Z m75 1 17-1 2 4-4 4h-16Z
-    m29 .5 15-3 3 3-2 4-16 2Z m21-3 15-3 4 4-3 3-17 2Z m21-2 17-3 3 3-3 4-17 2Z m23-4 14-2v5l-14 3Z"/>
-  <!-- The shingle courses follow the long side of the pitched roof. -->
+    M548 202l16-1 4 4-4 4-16-1Z m22-1 14 1 3 4-4 3-14-.4Z m21 3 17-3 3 3-3 5-18 1Z m25-2 17-.5 3 4-5 3-15-1Z"/>
+  <!-- The snow and courses of split shingles run parallel to the yard. -->
   <use href="#inn-roof" fill="#465652"/>
   <g clip-path="url(#shingle-edge)">
-    <path fill="#738174" d="m481 34 36 7 13 15-18-12-23-4Z m32 28 31 4 12 12-15-8-22-4Z
-      m45-14 27 15 12 14-16-13-14-5Z m15 36 34 4 12 10-17-7-21-3Z"/>
-    <path fill="none" stroke="#33443f" stroke-width="1.1" d="m488 46 22 4-6-8m8 8 21 4-6-7m8 8 20 3-5-7m8 8 19 4-5-6
-      m-67 3 23 3-6-7m8 7 21 3-6-7m8 8 21 3-5-7m7 7 20 3-5-6
-      m-68 1 24 3-6-8m7 9 20 2-5-6m7 6 21 3-6-7m9 7 20 2-5-6"/>
+    <path fill="#788477" d="m491 44 31-4 40 1-14 3-32-.3-17 4Z M537 64l24-5 24 1-9 2-22 1Z
+      M592 47l25-5 25 .5-14 3-22 1Z M610 83l18-6 18 1-12 2Z"/>
+    <g fill="none" stroke="#34453f" stroke-width="1.1">
+      <path d="m488 52 24 .5 2-7m-1 7 26-.3 1-6m9 6 19 .5 2-7m8 7 26-.4 2-6m5 6 26 .5 2-7
+        m-131 21 22 .3 2-7m-1 7 23-.6 2-6m5 6 21 1 2-7m8 7 26-.4 1-6m3 6 25 .7
+        m-121 13 20 .5 2-7m3 7 21-.4 2-6m7 7 23-.5 2-6m5 6 25 1"/>
+    </g>
   </g>
-  <path fill="#c9d0be" d="m375 100 87-78 105 20 73 60-22-13-54-43-63-11 13 5-39-8-11-3-60 55 6-9-29 26Z"/>
-  <path fill="#dae0cd" d="m389 89 73-67 36 7-34-3-28 25 4-7Z M557 42l10 1 37 31-25-18 6 3Z"/>
-  <path fill="#33433d" d="m376 100 88-77 82 73 94 7v5l-97-6-79-72-83 75Z"/>
+  <path fill="#c9d0be" d="M375 100l87-78 16 12h168v7l-39-1-15 2-39-2-24 2-46-2-19-11-60 55 6-9-29 26Z"/>
+  <path fill="#dae0cd" d="m389 89 73-67 13 10-12-5-27 24 4-7Z M485 35l82-.5-28 3-27-1Z"/>
+  <path fill="#33433d" d="m376 100 88-77 82 72h100v6H543l-79-71-83 75Z"/>
   <g transform="translate(130 -9)">
     <path fill="#45514e" d="m380 44 12-2 5 2 .5 28-5 5-12-2Z"/>
     <path fill="#828679" d="m381 46 10-1 .7 29-10.4-1.6Z"/>
@@ -142,9 +145,9 @@
   <path fill="#3c4840" d="M404 88h28v23h-28Z"/><path fill="#e1bf80" d="M407 91h22v17h-22Z"/>
   <path fill="#5a5b4a" d="M416 91h2v17h-2Z M407 98h22v2h-22Z"/>
   <path fill="#555f51" d="M402 110h32l-1 3h-31Z"/>
-  <path fill="#39483e" d="m559 129 36 1v34l-36 3Z"/><path fill="#dbb97c" d="m562 132 30 .6v28.5l-30 2.3Z"/>
-  <path fill="#53594a" d="m576 132 2 .1v30l-2 .2Z m-14 14 30-.6v2l-30 .7Z"/>
-  <path fill="#596351" d="m556 167 41-3-1 3-40 4Z"/>
+  <path fill="#39483e" d="M559 128h36v39h-36Z"/><path fill="#dbb97c" d="M562 132h30v31h-30Z"/>
+  <path fill="#53594a" d="M576 132h2v31h-2Z M562 146h30v2h-30Z"/>
+  <path fill="#596351" d="M556 166h42l-2 4h-40Z"/>
   <path fill="#35443d" d="M466 108h52v105h-52Z M462 104h60v6h-60Z"/>
   <path fill="#766d56" d="M472 112h40v98h-40Z"/>
   <path fill="#505242" d="M477 117h30v36h-30Z M477 165h30v39h-30Z"/>

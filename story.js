@@ -2,12 +2,12 @@
 // bell and brooch are the saved inventory keys for the whistle and gold ring.
 const lodgingObjects = {
   traveller: { bounds:({x,y}) => [Math.round(x)-16, Math.round(y)-80, 32, 80] },
-  innDoor: { bounds:[463,101,66,114], stand:[491,230] },
+  innDoor: { passage:true, bounds:[463,101,66,114], stand:[491,230] },
   sign: { bounds:[398,121,45,40], stand:[420,228] },
-  raven: { bounds:[145,49,36,27] },
+  raven: { speaker:'bird', bounds:[145,49,36,27] },
   boardGap: { bounds:[452,188,54,25], stand:[479,221] },
   ferryPath: { bounds:[0,239,190,43], stand:[190,247], trailEnd:[-30,275], routes:{dusk:'downToFerryDusk', yard:'downToFerry'} },
-  ferryman: { bounds:[295,125,54,83], stand:[354,218] },
+  ferryman: { speaker:'boatman', bounds:[295,125,54,83], stand:[354,218] },
   wayBack: { bounds:[455,226,185,51], stand:[455,237], trailEnd:[670,266], routes:{landingDusk:'upFromFerryDusk', landing:'upFromFerry'} },
   gallows: { bounds:[125,24,89,106] },
   village: { bounds:[389,83,115,39] },
@@ -19,17 +19,17 @@ const lodgingObjects = {
   },
   roadSign: { bounds:[0,183,190,46], stand:[190,215], trailEnd:[-30,199], routes:{dusk:'roadFromYard', yard:'roadFromYardDay'} },
   windbreak: { bounds:[430,113,130,89], stand:[482,215] },
-  keeper: { bounds:[401,104,35,49], stand:[388,225] },
+  keeper: { speaker:'keeper', bounds:[401,104,35,49], stand:[388,225] },
   candle: { bounds:[376,129,25,34], stand:[366,220] },
-  ladder: { bounds:[548,16,56,163], stand:[559,230] },
-  styEntrance: { bounds:[311,111,58,87], stand:[340,218] },
-  styDoor: { bounds:[64,83,65,128], stand:[111,226] },
+  ladder: { passage:true, bounds:[548,16,56,163], stand:[559,230] },
+  styEntrance: { passage:true, bounds:[311,111,58,87], stand:[340,218] },
+  styDoor: { passage:true, bounds:[64,83,65,128], stand:[111,226] },
   mashPail: { bounds:[151,173,29,39], stand:[182,224] },
   trough: { bounds:[365,141,157,64], stand:[389,224] },
-  hatch: { bounds:[50,173,94,43], stand:[132,222] },
+  hatch: { passage:true, bounds:[50,173,94,43], stand:[132,222] },
   foldedLinen: { bounds:[407,147,76,28], stand:[423,221] },
   bed: { bounds:[506,179,110,49], stand:[523,234] },
-  exit: { bounds:[5,96,48,109], stand:[41,222] },
+  exit: { passage:true, bounds:[5,96,48,109], stand:[41,222] },
   hearth: { bounds:[182,94,61,103], stand:[221,220] },
   table: { bounds:[432,149,73,58], stand:[462,223] }
 };
@@ -57,6 +57,16 @@ function onForestRoad(scene) { return scene === 'walk' || scene === 'walkDay'; }
 function atLanding(scene) { return scene === 'landing' || scene === 'landingDusk'; }
 function outdoorScene(scene) {
   return onForestRoad(scene) || scene === 'dusk' || scene === 'yard' || atLanding(scene) || isEnding(scene);
+}
+
+// A conversation follows its speaker across rooms. The pig speaks through the trough encounter.
+function conversationKey(scene, id) {
+  const speaker = scene === 'pigstyDay' && id === 'trough' ? 'pig' : lodgingObjects[id]?.speaker;
+  return speaker && 'talk/' + speaker;
+}
+
+function isKeeperRewardEntry(entry) {
+  return entry.line === 'pinReward' || entry.action === 'takeCoin' || entry.line === 'farePocket';
 }
 
 function trailRoute(scene, subject) {
@@ -209,11 +219,11 @@ const lodgingDialogue = {
   emptyPocket:['narrator',{}], inBag:['narrator',{}],
   ashHandle:['narrator',{searchAsh:{mark:'bell',next:'pocketBell'}}],
   pocketBell:['narrator',{}], sweptAsh:['narrator',{}], ringAlone:['narrator',{}],
-  pigSpeaks:['pig',{askPig:{next:'pigAnswers'}}], pigAnswers:['pig',{}],
-  birdSpeaks:['bird',{askWhat:{next:'birdShiny'}}],
-  birdShiny:['bird',{askBird:{mark:'heardClue',next:'birdClue'}}],
+  pigSpeaks:['pig',{askPig:{topic:true,next:'pigAnswers'}}], pigAnswers:['pig',{}],
+  birdSpeaks:['bird',{askWhat:{topic:true,next:'birdShiny'}}],
+  birdShiny:['bird',{askBird:{topic:true,mark:'heardClue',next:'birdClue'}}],
   birdClue:['bird',{}], birdThanks:['bird',{}],
-  pinLost:['keeper',{askToLook:{mark:'loftPermission',next:'loftWelcome'}}],
+  pinLost:['keeper',{askToLook:{topic:true,mark:'loftPermission',next:'loftWelcome'}}],
   loftWelcome:['keeper',{}], privateLoft:['narrator',{}], askBeforeClimbing:['player',{}],
   dayRungs:['narrator',{climb:{to:'upstairsDay'}}], belowDay:['narrator',{descend:{to:'downstairsDay'}}],
   dayLoftThought:['player',{}],
@@ -226,7 +236,7 @@ const lodgingDialogue = {
   pinReward:['keeper',{takeCoin:{mark:'coin',next:'farePocket'}}],
   farePocket:['narrator',{stepOut:{mark:'bootsOn',to:'yard'}}],
   ferryReady:['boatman',{payFare:{unmark:'coin',mark:'paidByCoin',next:'farePaid'}}],
-  farePaid:['narrator',{tellFinder:{next:'finderTale'},boardBoat}],
+  farePaid:['narrator',{tellFinder:{topic:true,next:'finderTale'},boardBoat}],
   finderTale:['boatman',{tellCandle:{next:'boatWaiting'}}], boatWaiting:['narrator',{boardBoat}],
   ringOffer:['boatman',{payRing:{unmark:'brooch',mark:'paidByRing',next:'ringFare'},reclaimRing:{next:'ringBack'}}],
   ringBack:['narrator',{}], ringFare:['boatman',{boardBoat}],
@@ -324,7 +334,7 @@ function heldItems(flags) {
   return ['bell','brooch','coin','candle','hasPail'].filter(item => flags.has(item));
 }
 
-function encounterChoices(scene, id, line, flags) {
+function encounterChoices(scene, id, line, flags, history = []) {
   // After the keeper answers about the bench, carry on with the job or meal.
   const topic = ['benchPromised','benchGranted'].includes(line) ? lodgingEncounter(scene,id,flags) : line;
   const choices = {...lodgingDialogue[topic][1]};
@@ -344,8 +354,12 @@ function encounterChoices(scene, id, line, flags) {
     if (line === 'morningRaven' || line === 'morningTrough') choices.ringBell = {next:'ringAlone'};
     if (line === 'ringAlone' && scene === 'yard') {
       choices.listenBird = {next:flags.has('returnedBrooch') ? 'birdThanks' : 'birdSpeaks'};
+      if (id === 'things') choices.listenBird.deliverTo = 'raven';
     }
-    if (line === 'ringAlone' && scene === 'pigstyDay') choices.listenPig = {next:'pigSpeaks'};
+    if (line === 'ringAlone' && scene === 'pigstyDay') {
+      choices.listenPig = {next:'pigSpeaks'};
+      if (id === 'things') choices.listenPig.deliverTo = 'trough';
+    }
   }
   if (scene === 'loftDay' && line === 'belowDay' && flags.has('brooch') && !flags.has('keptRing')) {
     choices.descend = {unmark:'candle',to:'ringDownstairs'};
@@ -365,7 +379,18 @@ function encounterChoices(scene, id, line, flags) {
   if (scene === 'morning' && id === 'keeper' && flags.has('heardClue') &&
       !flags.has('loftPermission') && !flags.has('returnedBrooch') &&
       ['morningCoffee','afterBreakfast','breakfastCleared','breadPlate'].includes(line)) {
-    choices.askKeeperPin = {next:'pinLost'};
+    choices.askKeeperPin = {topic:true,next:'pinLost'};
+  }
+  if (id === 'ferryman' && line === 'boatWaiting' && flags.has('paidByCoin') &&
+      history.some(entry => entry.line === 'farePaid') && !history.some(entry => entry.action === 'tellCandle')) {
+    choices.tellFinder = lodgingDialogue.farePaid[1].tellFinder;
+  }
+  // An answered question can still lead to an unasked follow-up after the player returns.
+  for (const [action, effect] of Object.entries(choices)) {
+    if (effect.topic && history.some(entry => entry.line === effect.next)) {
+      delete choices[action];
+      Object.assign(choices, encounterChoices(scene, id, effect.next, flags, history));
+    }
   }
   return choices;
 }

@@ -25,6 +25,7 @@
   let frameRequest, onArrival;
   let flags = new Set();
   const histories = new Map();
+  let visit = [];
   let currentLine;
   const saveKey = 'borrowed-shadow.v1:' + location.pathname;
   const viewport = $('.scene-art'), world = $('#world'), fadeLayer = $('#scene-fade');
@@ -43,9 +44,20 @@
     return typeof bounds === 'function' ? bounds(player) : bounds;
   }
   function historyFor(id) {
-    const key = scene + '/' + id;
+    if (lodgingObjects[id]?.passage) return visit;
+    const key = conversationKey(scene, id) ?? scene + '/' + id;
     if (!histories.has(key)) histories.set(key, []);
     return histories.get(key);
+  }
+  function recordEntry(id, entry) {
+    const source = scene + '/' + id;
+    historyFor(id).push(conversationKey(scene, id) ? {...entry, source} : entry);
+    if (id === 'exit' && isKeeperRewardEntry(entry)) {
+      const keeper = historyFor('keeper');
+      if (!keeper.some(e => entry.line ? e.line === entry.line : e.action === entry.action)) {
+        keeper.push({...entry, source});
+      }
+    }
   }
   function renderEntry({line, action}) {
     const kind = action ? 'player' : lodgingDialogue[line][0];
@@ -65,6 +77,7 @@
     return entry;
   }
   function closePanel() {
+    visit = [];
     activeObject = null;
     $('#things').setAttribute('aria-expanded', 'false');
     $('.dialogue').hidden = true;
@@ -231,8 +244,12 @@
     const bodyThought = $('#body-thought');
     bodyThought.hidden = id !== 'traveller';
     bodyThought.textContent = bodyThought.hidden ? '' : copy.condition[hungerThought(scene, flags)];
-    const alreadyShown = initialThought ? history.some(entry => entry.line === line) : history.at(-1)?.line === line;
-    if (!alreadyShown) history.push({line});
+    const conversation = conversationKey(scene, id);
+    const lastEntry = history.at(-1);
+    const alreadyShown = initialThought || (conversation && !lastEntry?.action)
+      ? history.some(entry => entry.line === line)
+      : lastEntry?.line === line;
+    if (!alreadyShown) recordEntry(id, {line});
     $('#transcript').replaceChildren(...history.map(renderEntry));
     currentLine = line;
     const group = $('#choices');
@@ -245,11 +262,17 @@
       button.addEventListener('click', callback);
       group.append(button);
     }
-    const choices = encounterChoices(scene, id, initialThought ?? line, flags);
+    const choices = encounterChoices(scene, id, initialThought ?? line, flags, conversation ? history : []);
     for (const [action, effect] of Object.entries(choices)) {
       if (initialThought && effect.next && history.some(entry => entry.line === effect.next)) continue;
       function perform(subject) {
-        historyFor(subject).push({action});
+        // Keep repeatable interactions available without copying the same exchange into the log.
+        const log = historyFor(subject);
+        const repeated = effect.next && log.some((entry, i) =>
+          entry.line === effect.next && log[i - 1]?.action === action);
+        if (!conversationKey(scene, subject) || (!repeated && !effect.approach && !effect.to)) {
+          recordEntry(subject, {action});
+        }
         if ((action === 'ringBell' || action === 'tryBell') && audible && !document.hidden) InnAmbience.playWhistle();
         if (effect.mark || effect.unmark) {
           if (effect.mark) flags.add(effect.mark);
@@ -652,7 +675,9 @@
         scene: destination?.scene ?? scene, at: destination?.at ?? [player.x, player.y],
         facing: destination ? 1 : player.facing, view: destination ? 'side' : player.view,
         trail: !destination && lodgingObjects[pending]?.trailEnd ? pending : undefined,
-        flags: [...flags], histories: [...histories], panel, lang: copy.lang, audible, debugMode: !sceneMenu.hidden
+        flags: [...flags], histories: [...histories], panel,
+        visit: !destination && lodgingObjects[activeObject]?.passage ? visit : undefined,
+        lang: copy.lang, audible, debugMode: !sceneMenu.hidden
       }));
     } catch { /* The game can also run with browser storage disabled. */ }
   }
@@ -678,7 +703,10 @@
       player.facing = resume.facing;
       player.view = resume.view;
       updateCamera(true);
-      if (resume.panel) openPanel(...resume.panel);
+      if (resume.panel) {
+        visit = resume.visit;
+        openPanel(...resume.panel);
+      }
       if (resume.trail) approach(resume.trail);
     }
     audible = !sound.hidden && (resume?.audible ?? true);

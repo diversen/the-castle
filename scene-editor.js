@@ -38,9 +38,9 @@ if (localTextEditorHost()) window.sceneTextEditor = (() => {
     // Older saved games can contain passages that no longer appear on a new playthrough.
     const sections = catalog.get(scene);
     for (const [path, entries] of histories) {
-      const [place, subject] = path.split('/');
-      if (place !== scene || !sections.has(subject)) continue;
-      for (const {action, line} of entries) {
+      for (const {action, line, source} of entries) {
+        const [place, subject] = (typeof source === 'string' ? source : path).split('/');
+        if (place !== scene || !sections.has(subject)) continue;
         const group = action ? 'actions' : 'lines', id = action || line;
         if (isSceneText(group, id)) sections.get(subject).add(group + '/' + id);
       }

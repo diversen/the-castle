@@ -111,3 +111,23 @@ test('a saved visit to the old shelter keeps the shelter conversation, inventory
   assert.deepEqual(new Map(restored.histories).get('landing/windbreak'), saved.histories[0][1]);
   assert.equal(context.normalizeSession({...saved, panel:null, trail:'innSignpost'}, 640).trail,'wayBack');
 });
+
+test('older doorway and inventory exchanges can be reread with the character', () => {
+  const context = vm.createContext({});
+  for (const file of ['locales/en.js','story.js','session.js']) {
+    vm.runInContext(fs.readFileSync(require.resolve('./' + file),'utf8'),context);
+  }
+  const saved = {scene:'yard',at:[160,222],flags:['bell','coin'],panel:['things','birdShiny'],histories:[
+    ['evening/keeper',[{line:'offer'},{action:'askFood'},{line:'paymentQuestion'}]],
+    ['morning/keeper',[{line:'ringOnFinger'}]],
+    ['morning/exit',[{line:'openDoor'},{action:'stepOut'},{line:'pinReward'},{action:'takeCoin'},{line:'farePocket'},{action:'stepOut'}]],
+    ['yard/things',[{line:'ringAlone'},{action:'listenBird'},{line:'birdSpeaks'},{action:'askWhat'},{line:'birdShiny'}]]
+  ]};
+  const restored = context.normalizeSession(saved,640);
+  assert.deepEqual([...restored.panel], ['raven','birdShiny']);
+  const logs = new Map(restored.histories);
+  assert.deepEqual(logs.get('talk/keeper').map(e => e.line || e.action),
+    ['offer','askFood','paymentQuestion','ringOnFinger','pinReward','takeCoin','farePocket']);
+  assert.deepEqual(logs.get('talk/bird').map(e => e.line || e.action), ['listenBird','birdSpeaks','askWhat','birdShiny']);
+  assert.deepEqual(context.normalizeSession(restored,640).histories,restored.histories);
+});

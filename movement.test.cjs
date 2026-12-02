@@ -182,6 +182,23 @@ test('scene animation runs at startup and when resuming an older paused game', (
   }
 });
 
+test('a passage shows one visit across repeated crossings and a reload of an older game', () => {
+  let saved = JSON.stringify({scene:'evening', at:[41,222], flags:[], panel:['exit','eveningExit'],
+    histories:[['evening/exit', [{line:'eveningExit'},{action:'stepOut'},{line:'eveningExit'}]]]});
+  const storage = {getItem:()=>saved, setItem:(_, value)=>{ saved = value; }};
+  let game = play(undefined,false,storage);
+  for (let visit = 0; visit < 3; visit++) {
+    assert.deepEqual(game.get('#transcript').children.map(e => e.dataset.line), ['eveningExit']);
+    game.choose('stepOut');
+    game.inspect('innDoor');
+    assert.deepEqual(game.get('#transcript').children.map(e => e.dataset.line), ['enterInn']);
+    game.choose('enter');
+    game.inspect('exit');
+    game.env.window.events.pagehide();
+    game = play(undefined,false,storage);
+  }
+});
+
 test('reloading the tab restores the failed attempt to lift the dream whistle', () => {
   const data = new Map();
   const storage = {setItem: (key, value) => data.set(key, value), getItem: key => data.get(key) ?? null};
@@ -676,9 +693,17 @@ test('the whistle gives the raven a voice, the ring earns one fare, and the bag 
   assert.equal(game.env.pose.scene,'yard');
   game.inspect('styEntrance'); game.choose('enterSty'); items(); game.choose('ringBell'); game.choose('listenPig'); game.choose('askPig');
   assert.equal(line(),'pigAnswers');
+  game.inspect('trough');
+  assert.ok(game.get('#transcript').children.some(e => e.dataset.line === 'pigAnswers'));
+  game.choose('ringBell'); game.choose('listenPig');
+  assert.ok(!game.get('#choices').children.some(b => b.dataset.choice === 'askPig'));
   assert.ok(!game.env.pose.flags.includes('heardClue'));
   game.inspect('styDoor'); game.choose('stepOut'); items(); game.choose('ringBell'); game.choose('listenBird'); game.choose('askWhat');
-  assert.ok(!game.env.pose.flags.includes('heardClue')); game.choose('askBird');
+  assert.ok(!game.env.pose.flags.includes('heardClue'));
+  reload();
+  game.inspect('raven'); game.choose('ringBell'); game.choose('listenBird');
+  assert.ok(!game.get('#choices').children.some(b => b.dataset.choice === 'askWhat'));
+  game.choose('askBird');
   assert.equal(line(),'birdClue');
   reload(); assert.equal(line(),'birdClue');
   game.inspect('innDoor'); game.choose('enter');
@@ -688,7 +713,10 @@ test('the whistle gives the raven a voice, the ring earns one fare, and the bag 
   game.inspect('ladder'); assert.equal(line(),'askBeforeClimbing');
   assert.deepEqual(game.get('#choices').children.map(b => b.children[1]), [copy.back]);
   game.inspect('candle'); game.choose('replaceCandle');
-  game.inspect('keeper'); game.choose('askKeeperPin'); game.choose('askToLook');
+  game.inspect('keeper');
+  assert.ok(!game.get('#choices').children.some(b => b.dataset.choice === 'askKeeperPin'));
+  assert.equal(game.get('#transcript').children.filter(e => e.dataset.line === 'pinLost').length,1);
+  game.choose('askToLook');
   assert.equal(line(),'loftWelcome');
   reload();
   game.inspect('ladder'); assert.equal(line(),'darkRungs');
@@ -709,8 +737,16 @@ test('the whistle gives the raven a voice, the ring earns one fare, and the bag 
   reload();
   assert.ok(!game.env.pose.flags.includes('coin'));
   game.choose('goToYardDoor'); assert.equal(line(),'pinReward'); game.choose('takeCoin');
-  game.inspect('keeper'); assert.equal(line(),'morningCoffee');
-  game.inspect('exit'); game.choose('stepOut');
+  reload();
+  assert.deepEqual(game.get('#transcript').children.map(e => e.dataset.line), ['pinReward',undefined,'farePocket']);
+  game.inspect('keeper');
+  const log = game.get('#transcript').children;
+  assert.equal(log.filter(e => e.dataset.line === 'pinReward').length,1);
+  assert.ok(log.some(e => e.children[1].dataset.action === 'takeCoin'));
+  assert.ok(game.get('#choices').children.some(b => b.dataset.choice === 'cutBread'));
+  game.inspect('exit');
+  assert.equal(game.get('#transcript').children.length,1);
+  game.choose('stepOut');
   items(); game.choose('ringBell'); game.choose('listenBird'); assert.equal(line(),'birdThanks');
   game.inspect('ferryPath'); items(); game.choose('offerFare'); game.choose('payFare');
   reload(); assert.equal(line(),'farePaid');
