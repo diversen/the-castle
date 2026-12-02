@@ -1,15 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
   <defs>
-    <pattern id="ice" patternUnits="userSpaceOnUse" width="81" height="17"><path d="m2 5 18-1m12 9 24-2m10-8 12-1" fill="none" stroke="#c0c9ba" stroke-width="1"/></pattern>
+    <path id="channel" d="M-6 146 Q53 138 97 131 T180 127 Q232 131 270 126
+      T375 115 Q438 110 486 111 T582 107 Q614 106 646 100 V137 L390 186 -6 218Z"/>
+    <clipPath id="water"><use href="#channel"/></clipPath>
     <pattern id="snow" patternUnits="userSpaceOnUse" width="62" height="23"><path d="m3 15 14-3m14 9 22-4m-11-13 11-2" fill="none" stroke="#abb7ab" stroke-width=".8"/></pattern>
     <pattern id="cuts" patternUnits="userSpaceOnUse" width="12" height="8"><path d="m-2 8 13-7m-2 9 8-5" stroke="#384a48" fill="none" stroke-width=".8"/></pattern>
     <path id="print" d="m-5-2 4-2 5 1 1 3-5 2-4-1zm-4 2 3-1 1 3-3 1z"/>
   </defs>
   <!-- The open channel curves round a low bank on the far side. -->
   <path d="M0 121q138-18 241-12t235-13l164 4v190H0z" fill="#bac6b7"/>
-  <path d="m0 145 131-18 118 1 149-14 184-5 58-7v28l-183 42L0 216z" fill="#667e7e"/>
-  <path d="m0 150 129-18 118 1 149-14 184-5 60-7v23l-183 42L0 216z" fill="url(#ice)"/>
-  <path d="m0 151 125-16 52 1-71 8-67 11zm270-17 99-13 73-3-54 6-71 9z" fill="#c0cdc0"/>
+  <use href="#channel" fill="#809592"/>
+  <g clip-path="url(#water)">
+    <!-- A thin ice shelf along the far bank breaks into tongues over the current. -->
+    <path fill="#bac8bd" d="M-6 141 131 119 229 125 397 107 551 103 646 96 V103
+      L602 109 582 110 589 108 547 114 516 114 501 116 466 115 442 118 454 115
+      Q413 117 384 122 L357 123 367 120 320 127 306 127 278 132 259 132
+      Q230 135 205 133 L183 134 193 132 161 132 127 135 111 135 117 133
+      Q73 138 46 145 L20 148 28 145 -6 152Z"/>
+
+    <!-- Long folds of reflected sky narrow where the river turns. -->
+    <g fill="#647f7e">
+      <path d="M-6 163 Q37 161 69 151 T136 139 Q111 143 96 151
+        Q121 144 148 144 Q105 150 78 160 T-6 175Z"/>
+      <path d="M84 164 Q123 147 165 147 T242 140 Q221 148 193 149
+        L206 150 Q178 154 151 152 T84 164Z"/>
+      <path d="M193 158 Q235 149 264 138 Q282 132 322 130
+        Q294 133 278 141 T238 152 Q255 146 262 141 Q236 151 193 158Z"/>
+      <path d="M304 144 Q337 130 371 127 T434 120 Q418 127 387 129
+        L398 130 Q369 133 351 132 T304 144Z"/>
+      <path d="M410 139 Q450 129 473 121 Q494 116 520 117
+        Q496 119 485 125 T453 133Z M524 125 Q553 115 578 115 T637 106
+        Q611 117 580 118 T524 125Z"/>
+      <path d="M-6 196 Q31 186 63 187 T129 180 Q103 192 75 191
+        Q91 193 104 191 Q78 198 46 193 Q26 191-6 203Z"/>
+    </g>
+    <g fill="#a5b8b0">
+      <path d="M-6 157 Q33 155 63 146 Q44 155 17 158Z M109 144 Q137 134 174 136
+        L198 136 Q178 139 157 138 T109 144Z"/>
+      <path d="M142 158 Q174 152 198 154 Q175 154 159 159Z M225 144
+        Q255 137 266 132 Q258 139 237 143Z"/>
+      <path d="M284 143 Q315 131 347 128 Q320 134 303 140Z M369 138
+        Q394 132 417 131 Q399 135 381 137Z M476 124 Q496 118 516 119
+        L499 121Z"/>
+      <path d="M-6 182 Q22 176 41 176 T85 168 Q62 180 38 179 T-6 186Z"/>
+    </g>
+
+    <!-- Broken pen lines curl into the slack water beside the hull. -->
+    <g fill="none" stroke="#526e6f" stroke-width=".8" stroke-linecap="round">
+      <path d="M-5 169 Q38 165 65 156 M49 163 Q66 159 82 153 M97 153 112 149"/>
+      <path d="M119 155 Q144 146 168 149 M150 151 Q168 149 184 151"/>
+      <path d="M52 181 Q76 182 91 175 Q104 170 113 172 M64 184 Q85 184 96 178"/>
+      <path d="M210 155 Q238 148 253 141 M244 147 258 140 M273 140 Q288 134 302 133"/>
+      <path d="M318 139 Q339 131 357 130 M377 131 390 130 M453 130 Q471 125 483 120"/>
+    </g>
+    <g fill="none" stroke="#c0cdc3" stroke-width=".85" stroke-linecap="round">
+      <path d="M10 154 36 150 M55 146 Q77 140 92 139 M129 141 146 138"/>
+      <path d="M25 181 Q48 182 68 174 M83 169 Q97 163 112 163 M130 159 142 156"/>
+      <path d="M198 144 Q214 144 229 139 M301 138 316 133 M427 123 444 120"/>
+    </g>
+  </g>
   <!-- The near shore, bootmarks and piles all move with the camera. -->
   <path d="m0 205 89-17 64 2 90-18 85-5 99-23 115-12 98-24v182H0z" fill="#8e9f96"/>
   <path d="m0 215 80-19 75 1 82-17 95-5 96-24 116-12 96-25v176H0z" fill="#d4d8c8"/>
@@ -29,10 +78,37 @@
   </g>
   <path d="m126 156 8-2 3 39-7 3zm114-18 7-2 2 44-8 2z" fill="#56635c"/>
   <path d="m125 155 10-2v3l-9 2zm114-18 10-2v3l-10 2z" fill="#dde0cf"/>
-  <path d="m89 176 80-10 69-9 41-13-11 18-39 10-115 15z" fill="#534f42" stroke="#364643" stroke-width="2"/>
-  <path d="m90 175 26 2 118-15 43-17-39 11-74 8z" fill="#a59879"/>
-  <path d="m110 177 132-18 26-10-33 14-118 17z" fill="#414741"/>
-  <path d="m119 182 96-13m-74 12 106-17" stroke="#928c74" fill="none"/>
+  <!-- The ferry lies broadside, with an open well between the thwarts. -->
+  <path fill="#343e39" d="M86 166 Q102 170 125 165 Q141 161 166 157
+    L221 149 Q250 146 275 135 L281 132 Q277 148 263 160
+    Q242 170 208 175 L143 186 Q116 190 100 185 Q91 180 86 166Z"/>
+  <path fill="#7e7861" d="M91 169 Q104 171 128 166 Q150 159 176 156
+    L227 149 Q252 146 274 137 Q264 146 244 152
+    L143 170 Q111 177 99 175Z"/>
+  <path fill="#4a4b40" d="M101 172 Q120 172 146 165 L231 151 Q252 148 266 142
+    Q260 151 238 158 Q183 170 134 177 Q112 180 103 176Z"/>
+  <path fill="#6c6854" d="M118 175 Q141 169 169 165 L235 153 253 148
+    241 155 Q188 167 141 175 L125 178Z"/>
+  <!-- Light catches the seats and the worn edges of the overlapping strakes. -->
+  <path fill="#343e39" d="m130 166 6-2 15 9-7 3z m77-13 6-1 14 7-7 3z"/>
+  <path fill="#aea084" d="m129 165 7-2 15 9-7 2z m77-13 7-1 14 7-7 2z"/>
+  <path fill="#736b55" d="M89 169 Q103 181 131 176 Q182 169 230 158
+    Q261 151 277 137 Q274 148 261 158 Q238 169 207 173
+    L144 184 Q118 188 102 183 Q94 179 89 169Z"/>
+  <path fill="#555448" d="M95 177 Q110 187 134 183 Q188 176 237 163
+    Q258 157 270 148 Q262 160 245 165 Q211 176 147 185 Q117 190 102 184Z"/>
+  <path fill="#beb092" d="M87 166 Q101 178 122 176 Q178 170 229 157
+    Q259 150 280 133 Q265 149 241 156 Q184 172 127 178 Q102 182 90 172Z"/>
+  <path fill="none" stroke="#b1a387" stroke-width=".75" stroke-linecap="round"
+    d="M100 178 Q109 182 120 181 M126 181 Q148 179 168 174 M217 165 Q250 158 262 151
+       M144 183 159 180 M251 161 258 157"/>
+  <path fill="none" stroke="#42473e" stroke-width=".8"
+    d="m94 173 5 7m-2-6 6 8m-3-7 5 6 M269 149 Q274 144 277 137"/>
+  <!-- Two turns of hemp round the stern pile, with slack down to the boat. -->
+  <path d="M134 160 Q125 175 99 172 M126 159 135 157 M126 162 135 160"
+    fill="none" stroke="#4a4b3e" stroke-width="2" stroke-linecap="round"/>
+  <path d="M133 160 Q121 174 100 171.5 M126 158.5 134 157 M127 161.5 134 160"
+    fill="none" stroke="#bbaf91" stroke-width=".8" stroke-linecap="round"/>
   <!-- Two stout planks make a landing above the shelf of ice. -->
   <path d="m183 171 18-5 158 28-13 11-160-29z" fill="#5e5848" stroke="#424b43" stroke-width="2"/>
   <path d="m183 169 17-5 158 28-13 7z" fill="#aa9d7c"/>
