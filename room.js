@@ -244,6 +244,11 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
            [28,-24],[21,-16],[15,-13],[-5,-12],[-23,-15]],hide);
     shape([[-32,-29],[-23,-39],[-8,-43],[6,-42],[-12,-38],[-22,-34]],pale ? '#c8b49a' : '#918a74');
     shape([[-31,-24],[-17,-16],[5,-15],[17,-19],[13,-13],[2,-12],[-7,-14],[-17,-13],[-28,-17]],shade);
+    // Short, tapered bristles turn with the haunch and gather at the shoulder.
+    shape([[-28,-29],[-25,-35],[-21,-37],[-24,-34]],shade);
+    shape([[-26,-26],[-23,-32],[-20,-34],[-23,-30]],shade);
+    shape([[6,-36],[12,-34],[16,-30],[11,-33]],shade);
+    shape([[8,-33],[13,-31],[17,-27],[12,-30]],shade);
     shape([[-28,-22],[-18,-19],[-21,-10],[-25,-4],[-24,-1],[-30,-1],[-28,-8]],hide);
     shape([[12,-21],[20,-20],[19,-12],[15,-6],[16,-2],[10,-1],[11,-9]],hide);
     shape([[-30,-3],[-24,-4],[-24,-1],[-31,0]],'#47463f');
@@ -410,6 +415,28 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     ctx.restore();
   }
 
+  function chimneySmoke(x, y, scale, phase) {
+    // The smoke lifts straight out of the pot before the wind carries it to the right.
+    const curl = Math.sin(time * .0012 + phase);
+    const tip = Math.sin(time * .0012 + phase - 1.4);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(scale, scale);
+    ctx.beginPath();
+    ctx.moveTo(-.8, 0);
+    ctx.bezierCurveTo(-1, -5, 1 + curl, -8, 6, -10 + curl);
+    ctx.bezierCurveTo(10, -12 + curl, 13, -11 + tip, 20 + tip, -16 + tip);
+    ctx.strokeStyle = 'rgba(86, 97, 94, .42)';
+    ctx.lineWidth = .55;
+    ctx.stroke();
+    ctx.bezierCurveTo(14, -14 + tip, 11, -9 + curl, 7, -8 + curl);
+    ctx.bezierCurveTo(3 + curl, -7, .8, -3, .8, 0);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(204, 207, 192, .64)';
+    ctx.fill();
+    ctx.restore();
+  }
+
   ctx.clearRect(0,0,640,290);
   if (scene === 'cold') {
     const fallen = flags.has('triedToStand');
@@ -446,13 +473,36 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
   if (isEnding(scene)) return;
   if (scene === 'pigsty' || scene === 'pigstyDay') {
     const fed = scene === 'pigstyDay' || flags.has('pigsFed');
+    if (scene === 'pigstyDay') {
+      // Narrow patches of morning light fall across the bedding below the slats.
+      for (const x of [291,316,339]) {
+        shape([[x,191],[x+10,190],[x-3,207],[x-8,207],[x-17,211]],'#d6cba43f');
+      }
+    }
     swine(358,188,.93,1,true,fed);
     swine(501,184,.81,-1,false,fed);
+    // The closed hurdle is in front of the pigs. The trough projects into the aisle.
+    shape([[291,168],[351,166],[351,172],[291,175]],'#595746');
+    shape([[291,189],[351,186],[351,193],[291,196]],'#595746');
+    shape([[295,188],[344,171],[344,176],[298,193]],'#77735b');
+    shape([[355,166],[446,162],[551,158],[552,165],[449,168],[355,173]],'#545545');
+    shape([[355,186],[450,182],[552,178],[552,185],[449,189],[355,193]],'#5a5947');
+    shape([[356,166],[551,158],[546,160],[357,168]],'#a59c7d');
+    shape([[294,168],[346,166],[341,168],[294,170]],'#a59c7d');
+    for (const [x,y] of [[288,167],[350,165],[548,157]]) {
+      shape([[x-1,y-5],[x+5,y-7],[x+7,y-4],[x+7,y+37],[x,y+39]],'#494d40');
+      shape([[x,y-4],[x+3,y-5],[x+3,y+22],[x+1,y+33]],'#908a70');
+      rect(x+2,y+2,2,2,'#333b33');
+    }
+    shape([[340,173],[357,171],[356,174],[341,176]],'#383f39');
     shape([[387,178],[473,174],[487,179],[389,185],[377,182]],'#a09473');
     shape([[388,179],[472,176],[479,179],[391,182],[383,182]],fed && scene !== 'pigstyDay' ? '#baa076' : '#514b3b');
     shape([[377,182],[389,185],[487,179],[482,191],[391,198],[381,194]],'#70624d');
     shape([[389,185],[392,197],[396,197],[394,185]],'#554e3e');
     shape([[402,189],[447,185],[464,185],[419,190]],'#938467');
+    shape([[390,184],[445,181],[433,183],[395,186]],'#c0b292');
+    shape([[471,181],[475,180],[472,191],[469,192]],'#514e41');
+    shape([[405,194],[422,191],[437,191],[424,193]],'#514e41');
     if (fed) feedPail(376,203,false);
     else if (!flags.has('hasPail')) feedPail(165,202,true);
     drawPlayer();
@@ -468,6 +518,12 @@ function drawLodgingScene(ctx, scene, flags, player, time) {
     return;
   }
   if (outdoorScene(scene)) {
+    if (onForestRoad(scene)) {
+      chimneySmoke(439.5,84.2,.72,2);
+      chimneySmoke(418,86.5,.95,0);
+    } else if (scene === 'dusk' || scene === 'yard') {
+      chimneySmoke(519,32.8,2.1,0);
+    }
     if (scene === 'landing') {
       ctx.save();
       ctx.translate(318,206);

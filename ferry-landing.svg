@@ -61,6 +61,22 @@
       <path d="M25 181 Q48 182 68 174 M83 169 Q97 163 112 163 M130 159 142 156"/>
       <path d="M198 144 Q214 144 229 139 M301 138 316 133 M427 123 444 120"/>
     </g>
+    <!-- Short crests drift downstream through the longer, still reflections. -->
+    <g fill="#c7d2c7">
+      <g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-48 8" dur="5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.92;.92;0" keyTimes="0;.18;.78;1" dur="5s" repeatCount="indefinite"/>
+        <path fill="#688381" d="M74 155q12-8 28-8-12 6-28 8Z M309 143q14-9 31-9-12 6-31 9Z"/>
+        <path d="M74 153q12-7 28-7-11 5-28 7Z M309 140q14-7 31-7-13 5-31 7Z
+          M474 124q9-4 18-4-7 3-18 4Z"/>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="translate" from="0 0" to="-39 6" begin="-3s" dur="6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.85;.85;0" keyTimes="0;.2;.77;1" begin="-3s" dur="6s" repeatCount="indefinite"/>
+        <path d="M49 176q13-1 24-7-7 8-24 7Z M189 147q12 0 27-6-10 7-27 6Z
+          M394 132q9-5 21-4-12 3-21 4Z M561 117q9-4 18-4-8 3-18 4Z"/>
+      </g>
+    </g>
   </g>
   <!-- The near shore, bootmarks and piles all move with the camera. -->
   <path d="m0 205 89-17 64 2 90-18 85-5 99-23 115-12 98-24v182H0z" fill="#8e9f96"/>
@@ -115,36 +131,51 @@
   <path d="m126 156 8-2 3 39-7 3zm114-18 7-2 2 44-8 2z" fill="#56635c"/>
   <path d="m125 155 10-2v3l-9 2zm114-18 10-2v3l-10 2z" fill="#dde0cf"/>
   <!-- The ferry lies broadside, with an open well between the thwarts. -->
-  <path fill="#343e39" d="M86 166 Q102 170 125 165 Q141 161 166 157
-    L221 149 Q250 146 275 135 L281 132 Q277 148 263 160
-    Q242 170 208 175 L143 186 Q116 190 100 185 Q91 180 86 166Z"/>
-  <path fill="#7e7861" d="M91 169 Q104 171 128 166 Q150 159 176 156
-    L227 149 Q252 146 274 137 Q264 146 244 152
-    L143 170 Q111 177 99 175Z"/>
-  <path fill="#4a4b40" d="M101 172 Q120 172 146 165 L231 151 Q252 148 266 142
-    Q260 151 238 158 Q183 170 134 177 Q112 180 103 176Z"/>
-  <path fill="#6c6854" d="M118 175 Q141 169 169 165 L235 153 253 148
-    241 155 Q188 167 141 175 L125 178Z"/>
-  <!-- Light catches the seats and the worn edges of the overlapping strakes. -->
-  <path fill="#343e39" d="m130 166 6-2 15 9-7 3z m77-13 6-1 14 7-7 3z"/>
-  <path fill="#aea084" d="m129 165 7-2 15 9-7 2z m77-13 7-1 14 7-7 2z"/>
-  <path fill="#736b55" d="M89 169 Q103 181 131 176 Q182 169 230 158
-    Q261 151 277 137 Q274 148 261 158 Q238 169 207 173
-    L144 184 Q118 188 102 183 Q94 179 89 169Z"/>
-  <path fill="#555448" d="M95 177 Q110 187 134 183 Q188 176 237 163
-    Q258 157 270 148 Q262 160 245 165 Q211 176 147 185 Q117 190 102 184Z"/>
-  <path fill="#beb092" d="M87 166 Q101 178 122 176 Q178 170 229 157
-    Q259 150 280 133 Q265 149 241 156 Q184 172 127 178 Q102 182 90 172Z"/>
-  <path fill="none" stroke="#b1a387" stroke-width=".75" stroke-linecap="round"
-    d="M100 178 Q109 182 120 181 M126 181 Q148 179 168 174 M217 165 Q250 158 262 151
-       M144 183 159 180 M251 161 258 157"/>
-  <path fill="none" stroke="#42473e" stroke-width=".8"
-    d="m94 173 5 7m-2-6 6 8m-3-7 5 6 M269 149 Q274 144 277 137"/>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 -1.25;0 1.25;0 -1.25"
+      dur="5.6s" repeatCount="indefinite" calcMode="spline"
+      keySplines=".42 0 .58 1;.42 0 .58 1" keyTimes="0;.5;1"/>
+    <path fill="#343e39" d="M86 166 Q102 170 125 165 Q141 161 166 157
+      L221 149 Q250 146 275 135 L281 132 Q277 148 263 160
+      Q242 170 208 175 L143 186 Q116 190 100 185 Q91 180 86 166Z"/>
+    <path fill="#7e7861" d="M91 169 Q104 171 128 166 Q150 159 176 156
+      L227 149 Q252 146 274 137 Q264 146 244 152
+      L143 170 Q111 177 99 175Z"/>
+    <path fill="#4a4b40" d="M101 172 Q120 172 146 165 L231 151 Q252 148 266 142
+      Q260 151 238 158 Q183 170 134 177 Q112 180 103 176Z"/>
+    <path fill="#6c6854" d="M118 175 Q141 169 169 165 L235 153 253 148
+      241 155 Q188 167 141 175 L125 178Z"/>
+    <!-- Light catches the seats and the worn edges of the overlapping strakes. -->
+    <path fill="#343e39" d="m130 166 6-2 15 9-7 3z m77-13 6-1 14 7-7 3z"/>
+    <path fill="#aea084" d="m129 165 7-2 15 9-7 2z m77-13 7-1 14 7-7 2z"/>
+    <path fill="#736b55" d="M89 169 Q103 181 131 176 Q182 169 230 158
+      Q261 151 277 137 Q274 148 261 158 Q238 169 207 173
+      L144 184 Q118 188 102 183 Q94 179 89 169Z"/>
+    <path fill="#555448" d="M95 177 Q110 187 134 183 Q188 176 237 163
+      Q258 157 270 148 Q262 160 245 165 Q211 176 147 185 Q117 190 102 184Z"/>
+    <path fill="#beb092" d="M87 166 Q101 178 122 176 Q178 170 229 157
+      Q259 150 280 133 Q265 149 241 156 Q184 172 127 178 Q102 182 90 172Z"/>
+    <path fill="none" stroke="#b1a387" stroke-width=".75" stroke-linecap="round"
+      d="M100 178 Q109 182 120 181 M126 181 Q148 179 168 174 M217 165 Q250 158 262 151
+         M144 183 159 180 M251 161 258 157"/>
+    <path fill="none" stroke="#42473e" stroke-width=".8"
+      d="m94 173 5 7m-2-6 6 8m-3-7 5 6 M269 149 Q274 144 277 137"/>
+  </g>
   <!-- Two turns of hemp round the stern pile, with slack down to the boat. -->
-  <path d="M134 160 Q125 175 99 172 M126 159 135 157 M126 162 135 160"
-    fill="none" stroke="#4a4b3e" stroke-width="2" stroke-linecap="round"/>
-  <path d="M133 160 Q121 174 100 171.5 M126 158.5 134 157 M127 161.5 134 160"
-    fill="none" stroke="#bbaf91" stroke-width=".8" stroke-linecap="round"/>
+  <g fill="none" stroke-linecap="round">
+    <!-- A slight shear about x=134 lets the loose end follow the hull, keeping the knot fixed. -->
+    <g transform="translate(134 0)">
+      <g>
+        <animateTransform attributeName="transform" type="skewY" values="2;-2;2"
+          dur="5.6s" repeatCount="indefinite" calcMode="spline"
+          keySplines=".42 0 .58 1;.42 0 .58 1" keyTimes="0;.5;1"/>
+        <path d="M0 160 Q-9 175 -35 172" stroke="#4a4b3e" stroke-width="2"/>
+        <path d="M-1 160 Q-13 174 -34 171.5" stroke="#bbaf91" stroke-width=".8"/>
+      </g>
+    </g>
+    <path d="M126 159 135 157 M126 162 135 160" stroke="#4a4b3e" stroke-width="2"/>
+    <path d="M126 158.5 134 157 M127 161.5 134 160" stroke="#bbaf91" stroke-width=".8"/>
+  </g>
   <!-- Two stout planks make a landing above the shelf of ice. -->
   <path d="m183 171 18-5 158 28-13 11-160-29z" fill="#5e5848" stroke="#424b43" stroke-width="2"/>
   <path d="m183 169 17-5 158 28-13 7z" fill="#aa9d7c"/>

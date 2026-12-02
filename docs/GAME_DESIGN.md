@@ -54,6 +54,8 @@ Ordene *En kold vinter for mange år siden* står et øjeblik over landskabet. S
 
 ## Scenernes indretning
 
+Bjergene i »Ude af skoven« og ved færgestedet er inspireret af dronning Margrethes tegninger til J.R.R. Tolkiens *Ringenes Herre*. I spillet tegner lyse flader de snedækkede fjeldsider, mens mørke skraveringer følger klippens fald. Det samme greb går igen i mindre målestok i snebankerne langs åen.
+
 ### 1. scene · En kold vandring
 
 Vejen følger åen hen mod landsbyen. Kroens gavl vender ud mod mosen, og husene længere oppe ad vejen ligger delvis i skjul bag hinanden. Herfra kan han tælle tage og se lyset i krostuen. Først fremme ved gården kan han skelne dørene.

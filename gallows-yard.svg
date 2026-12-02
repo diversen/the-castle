@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
   <defs>
-    <pattern id="cut" width="21" height="10" patternUnits="userSpaceOnUse"><path d="m-3 10 19-9m-5 11 15-7" fill="none" stroke="#202e31" stroke-width=".9"/></pattern>
-    <pattern id="timber" width="91" height="17" patternUnits="userSpaceOnUse"><path d="m0 16 91-2m-72-9 30-1m9 7 22-3" fill="none" stroke="#95a095" stroke-width=".8"/></pattern>
-    <path id="roof" d="m357 104 50-64 134-31 99 38v39l-96-40-133 34-38 41z"/>
+    <path id="inn-roof" d="m463 25 103 20 74 61-96-6Z"/>
+    <clipPath id="shingle-edge"><use href="#inn-roof"/></clipPath>
     <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="3" stitchTiles="stitch"/></filter>
   </defs>
   <path d="M0 151q88-37 161-39l71 4 88-10 92 16 228-4v172H0z" fill="#b7c1af"/>
@@ -75,44 +74,86 @@
            M-10 281q101-12 165-24t127-20q-66 10-127 24T-10 287z" fill="#879b91"/>
   <path d="m-9 268 78-9 44-6-52 10-70 8zm13 17 76-10 35-7-48 12-63 9zm134-37 61-10 26-2-58 11z" fill="#e3e3d0"/>
   <g fill="none" stroke="#68796d" stroke-width="1.3"><path d="m25 257-2-16-5-8m8 24 3-13 5-6m5 17-2-15 2-8m44 19-4-10-4-4m9 13 3-15 4-4"/><path d="m17 232-3-5m19 11 3-5m4-2 2-6m49 6 4-5" stroke-width="2.6"/></g>
-  <!-- A low board stable backs onto the inn. The latch faces the yard. -->
-  <path d="M265 200l103-11 34 12-82 9-66-1z" fill="#a3afa2"/>
-  <path d="m263 128 108-19 15 3-2 79-112 12-9-4z" fill="#596057"/>
-  <path d="m263 128 108-19 15 3-2 79-112 12-9-4z" fill="url(#timber)"/>
-  <path d="m261 128 29-32 87-19 10 33-111 24z" fill="#444e4b"/>
-  <path d="m261 128 29-32 87-19 10 33-111 24z" fill="url(#cut)"/>
-  <path d="m253 131 36-40 93-21 2 8-91 21-28 29 28-7-8 6-22 6z" fill="#c8ceba"/>
-  <path d="m255 132 129-28 2 6-128 27z" fill="#384440"/>
-  <path d="m276 133 49-7 1 71-49 5z" fill="#2f3b39"/>
-  <path d="m280 136 40-6 1 65-40 4z" fill="#736e59"/>
-  <path d="m288 136 1 61m11-64 1 62m10-64 1 62" fill="none" stroke="#535548" stroke-width="1.4"/>
-  <path d="m281 143 38-5v4l-38 5zm1 45 37-4v4l-37 5zm2-2 31-43 3-1-1 5-30 40z" fill="#474e44"/>
-  <path d="m309 159 9-1-1 3-8 1z" fill="#b6ac88"/>
-  <path d="m338 131 24-4v13l-24 3z" fill="#303d3b"/>
-  <path d="m344 131 2-1v12h-2zm9-2h2v11h-2z" fill="#7f8170"/>
-  <path d="m274 202 48-6 6 2-57 8zm62-8 26-4-10 4-15 2z" fill="#d7d9c5"/>
-  <path d="m286 204 6-1-3 2-5 1zm13 0 6-1-2 2-6 1zm-8 5 7-1-2 2-6 1zm16 0 7-1-3 2-6 1z" fill="#91a196"/>
-  <path d="m376 100 34-47 135-32 95 39v144l-119 14-141-14z" fill="#5e6a60"/>
-  <path d="m376 100 34-47 135-32 95 39v144l-119 14-141-14z" fill="url(#timber)"/>
-  <use href="#roof" fill="#35464a"/><use href="#roof" fill="url(#cut)"/>
-  <path d="m354 106 51-71L542 4l98 38v8L541 15 410 43l-47 64zm50-32 29-27 61-15-55 20z" fill="#c1c8b6"/>
-  <path fill="#dadfcd" d="M364 96 406 36 449 27 412 39 395 58 398 51Z
-    M475 23 542 5 569 16 542 10 524 15 529 12Z M415 64 434 48 456 43 437 50Z"/>
-  <path d="m370 109 39-38 136-33 95 38v10l-97-38-128 33-37 40z" fill="#27373b"/>
-  <path d="m382 113 7-6 4 99-8-1zm151-54 10-3-6 156-9 3zm69 16 8 3-6 125-8 2z" fill="#344849"/>
-  <path d="m467 110 48-7 3 110-50 2z" fill="#223237"/><path d="m472 113 39-5 1 102-37 1z" fill="#645e4c"/>
-  <path d="m477 119 30-4 1 37-30 4zm1 47 30-2v39l-29 2z" fill="#43483e"/>
-  <path d="m495 108-1-8 2-2 2 7 4-.5 1-7 3-.5-1 10-5 4z" fill="#c1af83"/><path d="m477 161 8-1" stroke="#d1b786" stroke-width="2"/>
-  <path d="m457 214 63-4 9 4-77 6z" fill="#b9c1ad"/>
-  <path d="m552 94 36 11-2 46-34-9z" fill="#2d3b3e"/><path d="m556 99 27 9-1 36-26-6z" fill="#d9b67c"/><path d="m568 103 3 .7v37l-3-.7zm-12 12 28 8v3l-28-8z" fill="#4d5045"/>
-  <!-- The lit gable faces the winter road; above it the loft shutter is ajar. -->
-  <path d="m408 88 23-5v21l-23 5z" fill="#354241" stroke="#41483f" stroke-width="2"/>
-  <path d="m411 89 17-4v16l-17 4z" fill="#e2bd79"/>
-  <path d="m418 87 1 17m-8-8 17-4" fill="none" stroke="#5e6050" stroke-width="1.6"/>
-  <path d="m432 59 14-3-1 12-14 4z" fill="#34403d"/><path d="m446 56 7-4-1 14-7 3z" fill="#756e5c"/>
-  <path d="m400 117 43-7v4l-42 8zm6 3v12m27-16v12" fill="none" stroke="#293a3e" stroke-width="2"/>
-  <path d="m401 132 38-6 1 27-39 6z" fill="#374549" stroke="#aba98d"/>
-  <path d="m418 151 3-8-3-6 2-6m0 11 6-4 3-5m-11 5-5-4-1-3" fill="none" stroke="#c1b695" stroke-width="2"/>
+  <!-- The inn gable hides the far end of the stable. Its door still faces the yard. -->
+  <g transform="translate(-20 -44) scale(1.2)">
+    <path fill="#a5b1a3" d="m224 193 100-5 33 12-55 7-51-3Z"/>
+    <path fill="#596156" d="m229 133 15-32 19 32v70l-34-10Z"/>
+    <path fill="#787a68" d="m262 132 85-5v70l-85 6Z"/>
+    <path fill="#4a564d" d="m231 140 4-4v56l-4-1Z m15-10 4 2v64l-4-1Z
+      M263 133l5-1v68l-5 1Z M330 131l4-1v66l-4 .5Z M342 130l5-.4v67l-5 .3Z"/>
+    <path fill="#9a9981" d="m237 145 1.5-.5v24l-1.5 12Z m16-5 2 .3-.6 46-1.2-14Z
+      M271 144l2-.5-.4 41-1.6 9Z M337 145l1.5-.4-.4 31-1.2 9Z"/>
+    <path fill="#46534e" d="m221 135 20-37 84-5 29 37-93 7-19-32-16 32Z"/>
+    <path fill="#99a596" d="m242 98 83-6 28 37-12-9-17-22-70 5-9 4Z"/>
+    <path fill="#cfd5c4" d="m221 135 20-39 84-5 3 4-47 4-17 3-20 1-13 22 2-9Z"/>
+    <path fill="#7b887b" d="m254 107 34-3 6 6-16-3-15 2 7 11Z m45 4 23-2 14 15-12-8-16 1Z"/>
+    <path fill="none" stroke="#313f3d" stroke-width="1" d="m256 115 18-1-3-5m4 5 17-1-3-4m5 4 17-1-4-6m1 16 17-1-4-5m-57 9 21-1-4-6m6 6 17-1-3-4"/>
+    <path fill="#39463f" d="m222 134 20-34 20 32 91-6 1 5-94 7-18-31-16 30Z"/>
+    <path fill="#444f45" d="m229 135 31 5v4l-31-6Z m33 62 85-6v6l-85 6Z"/>
+    <path fill="#36413a" d="m276 132 48-3v69l-48 3Z"/>
+    <path fill="#827b62" d="m280 135 40-3v64l-40 3Z"/>
+    <path fill="none" stroke="#555849" stroke-width="1.2" d="M288 135v62m11-63v62m10-63v62"/>
+    <path fill="#495144" d="m281 143 38-3v5l-38 3Z m0 44 38-3v5l-38 3Z m2-1 33-41v6l-31 40Z"/>
+    <path fill="#b9ac8b" d="m310 158 8-.5v2.5l-8 .5Z"/>
+    <path fill="#303e38" d="m237 143 14 4v15l-14-4Z"/><path fill="#88907d" d="m242 144 2 .6v15l-2-.6Z"/>
+    <path fill="#d9ddca" d="m259 201 16-2 2 2-13 3-13-1Z m66-4 23-2 5 2-25 3Z"/>
+    <path fill="#91a196" d="m286 204 6-1-3 2-5 1zm13 0 6-1-2 2-6 1zm-8 5 7-1-2 2-6 1zm16 0 7-1-3 2-6 1z"/>
+  </g>
+
+  <!-- The inn faces the yard squarely. The side eave, sill and ridge recede to the right. -->
+  <path fill="#a6a690" d="M385 99 464 28 544 99V213H385Z"/>
+  <path fill="#838d7c" d="m544 99 88 6v94l-88 14Z"/>
+  <path fill="#939984" d="m390 102 73-64 70 62-22-12-48-43-61 57Z
+    M393 183l15-3 13 3-9 3-20 2Z m50-25 16-4-5 4-13 3Z"/>
+  <path fill="#717d6e" d="m548 104 83 5v6l-28-3-7 1-48-5Z m5 75 28-2 13 2-27 4Z"/>
+  <path fill="#49574f" d="M385 96h6v116h-6Z M539 96h6v117h-6Z M443 83h5v126h-5Z
+    M391 114h72v5h-72Z m0 68 51-53v9l-51 55Z M515 110l23-26v9l-16 18Z
+    M461 37h5v48h-5Z M412 80h102l6 5H406Z
+    M545 119l86 3v4l-86-2Z M608 106l5 .4v95l-5 1Z m6 67 15-22v9l-15 22Z"/>
+  <path fill="none" stroke="#8c937f" stroke-width="1" d="m389 122 .2 44m5 15 31-32m20-46v26m98-1v54m69-41v34"/>
+  <path fill="#596459" d="M385 199h81v14h-81Z m129 0h30l88-11v11l-88 14h-30Z"/>
+  <path fill="#929783" d="m389 201 12-1 4 4-3 4-14-1Z m18 0 15-.5 3 4-4 3-15-.5Z
+    m20 4 12-3 4 3-2 5-14-1Z m17-4 16 .3 3 4-4 2-15 .5Z m75 1 17-1 2 4-4 4h-16Z
+    m29 .5 15-3 3 3-2 4-16 2Z m21-3 15-3 4 4-3 3-17 2Z m21-2 17-3 3 3-3 4-17 2Z m23-4 14-2v5l-14 3Z"/>
+  <!-- The shingle courses follow the long side of the pitched roof. -->
+  <use href="#inn-roof" fill="#465652"/>
+  <g clip-path="url(#shingle-edge)">
+    <path fill="#738174" d="m481 34 36 7 13 15-18-12-23-4Z m32 28 31 4 12 12-15-8-22-4Z
+      m45-14 27 15 12 14-16-13-14-5Z m15 36 34 4 12 10-17-7-21-3Z"/>
+    <path fill="none" stroke="#33443f" stroke-width="1.1" d="m488 46 22 4-6-8m8 8 21 4-6-7m8 8 20 3-5-7m8 8 19 4-5-6
+      m-67 3 23 3-6-7m8 7 21 3-6-7m8 8 21 3-5-7m7 7 20 3-5-6
+      m-68 1 24 3-6-8m7 9 20 2-5-6m7 6 21 3-6-7m9 7 20 2-5-6"/>
+  </g>
+  <path fill="#c9d0be" d="m375 100 87-78 105 20 73 60-22-13-54-43-63-11 13 5-39-8-11-3-60 55 6-9-29 26Z"/>
+  <path fill="#dae0cd" d="m389 89 73-67 36 7-34-3-28 25 4-7Z M557 42l10 1 37 31-25-18 6 3Z"/>
+  <path fill="#33433d" d="m376 100 88-77 82 73 94 7v5l-97-6-79-72-83 75Z"/>
+  <g transform="translate(130 -9)">
+    <path fill="#45514e" d="m380 44 12-2 5 2 .5 28-5 5-12-2Z"/>
+    <path fill="#828679" d="m381 46 10-1 .7 29-10.4-1.6Z"/>
+    <path fill="none" stroke="#525e56" stroke-width="1" d="m381 52 10-1m-6 1v6m-4 .5 10 1m-3 0v6m-7 .5 10-1m1-12 5-2m-5 11 5-3"/>
+    <path fill="#46524d" d="m378 42 13-2.4 7 2v3.8l-6 2-13.6-1.3Z"/>
+    <path fill="#abb09f" d="m378 42 13-2.4 7 2-6 2.1Z"/>
+    <path fill="#35423e" d="m382 42 9-1.4 3.6 1-3.1 1.2Z"/>
+    <path fill="#c6ccbb" d="m377 74 5-3 9 2 6-3 3 .3-8 5.2Z"/>
+  </g>
+  <!-- The lit gable window and loft shutter above the hanging willow sign. -->
+  <path fill="#465048" d="M453 55h20v19h-20Z"/><path fill="#293b36" d="M456 58h13v13h-13Z"/>
+  <path fill="#7a7862" d="m470 58 8-4v14l-8 4Z"/>
+  <path fill="#3c4840" d="M404 88h28v23h-28Z"/><path fill="#e1bf80" d="M407 91h22v17h-22Z"/>
+  <path fill="#5a5b4a" d="M416 91h2v17h-2Z M407 98h22v2h-22Z"/>
+  <path fill="#555f51" d="M402 110h32l-1 3h-31Z"/>
+  <path fill="#39483e" d="m559 129 36 1v34l-36 3Z"/><path fill="#dbb97c" d="m562 132 30 .6v28.5l-30 2.3Z"/>
+  <path fill="#53594a" d="m576 132 2 .1v30l-2 .2Z m-14 14 30-.6v2l-30 .7Z"/>
+  <path fill="#596351" d="m556 167 41-3-1 3-40 4Z"/>
+  <path fill="#35443d" d="M466 108h52v105h-52Z M462 104h60v6h-60Z"/>
+  <path fill="#766d56" d="M472 112h40v98h-40Z"/>
+  <path fill="#505242" d="M477 117h30v36h-30Z M477 165h30v39h-30Z"/>
+  <path fill="none" stroke="#91846a" d="M475 154v-39h32m-32 91h32m-31-48h33m-25-35v17m15 35v19"/>
+  <path fill="#c1af83" d="m490 106-2-8 3-.8 2 6 5-.3 2-6 3 1-2 8-5 2Z m-13 55h8v2h-8Z"/>
+  <path fill="#bcc3af" d="M463 212h57l5 4-69 1Z"/>
+  <path fill="none" stroke="#35433d" stroke-width="2" d="M399 121h44m-37 0v9m29-9v9"/>
+  <path fill="#384946" stroke="#afa88b" d="m401 130 38-1v27l-38 1Z"/>
+  <path fill="none" stroke="#c1b695" stroke-width="2" d="m419 151 2-7-3-6 2-6m0 12 6-4 3-5m-10 6-6-5-1-3"/>
   <path d="m3 184 102-19 .5 5L1 191zm11 8 4-38 4-1-3 38zm68-14 3-35 5-2-2 36z" fill="#5c7068"/>
   <path d="M0 0h640v290H0z" filter="url(#paper)" opacity=".067"/>
 </svg>

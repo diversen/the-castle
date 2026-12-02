@@ -1,27 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290">
-  <defs>
-    <linearGradient id="wall" x2="1" y2=".25" gradientUnits="objectBoundingBox">
-      <stop stop-color="#55544b"/><stop offset=".52" stop-color="#766c55"/><stop offset="1" stop-color="#464a42"/>
-    </linearGradient>
-    <pattern id="oak" width="68" height="55" patternUnits="userSpaceOnUse">
-      <path d="m2 0-1 35 1 20m29-55 1 20-2 35" fill="none" stroke="#302f2c" stroke-width="2"/>
-      <path d="m5 7-1 22m18 4 1 13m13-41-1 31m14-23-2 18 1 7m9 3-1 12" fill="none" stroke="#a99b7e" opacity=".47"/>
-      <path d="m12 22 2-8 1 4-1 10zm26 17 2-7 1 5-2 8z" fill="#45443b"/>
-    </pattern>
-    <pattern id="straw" width="82" height="27" patternUnits="userSpaceOnUse">
-      <path d="m2 7 16 3-9-4m9 12 18-9m-13 11 25-5m-2-9 19 5m-9 9 17-4m-6-14 13 5" stroke="#ae9871" stroke-width="1.3" fill="none"/>
-      <path d="m-6 18 20-5m20-9 7 4m-4 12 17-1m7-6 16-6" stroke="#4c493c" stroke-width="1.4" fill="none"/>
-    </pattern>
-  </defs>
-  <rect width="640" height="290" fill="url(#wall)"/>
-  <path d="M0 0h640v206H0z" fill="url(#oak)"/>
-  <!-- Thick posts carry the low roof; the only light comes through the door and slats. -->
-  <path d="M0 0h640v21l-229 20-206 5L0 66z" fill="#303632"/>
-  <path d="m0 44 321-30L467 5l-83 20L0 63zm215 1 13-2 2 149-14 2zm363-25 14-2 6 170-16 1z" fill="#48483c"/>
-  <path d="m0 54 157-13m62 10 1 120m370-143 3 107" stroke="#958971" opacity=".65"/>
-  <path d="m57 79 77-3 3 132-83 7z" fill="#303732"/>
-  <path d="m64 84 63-3 2 122-65 6z" fill="#79735d"/>
-  <path d="m66 86 57-3 1 119-58 5z" fill="url(#oak)"/>
+  <!-- Broad, adze-cut planks. The boards nearest the yard door catch the cold light. -->
+  <rect width="640" height="290" fill="#6c6958"/>
+  <path fill="#585b4e" d="M0 0h62l-4 197H0Z M141 0h34l-2 76 3 114-36 4Z
+    M236 0h43l4 79-2 113-44 1Z M432 0h35l-1 67 4 120-41 2Z M544 0h96v188h-91Z"/>
+  <path fill="#82806a" d="m32 47 20-3-2 100 1 43-16 3 2-92Z M181 42l28-4-3 83 2 65-28 3 4-95Z
+    M291 36l25-3-4 101 2 52-25 1 4-62Z M377 28l29-3-3 74 1 81-28 3 3-99Z"/>
+  <path fill="none" stroke="#42473e" stroke-width="1.5" d="m31 53 2 68-2 67m127-143 1 34-3 44 2 67
+    m105-147-2 61 2 84m74-154-1 61 2 91m29-152 1 84-3 68m58-151-2 92 1 57m65-151-2 85 2 66m40-152 2 77-3 76m82-158 3 79-1 77"/>
+  <g fill="none" stroke="#a49e81" stroke-width=".95">
+    <path d="m41 71 1 24q-6 15-2 22l1 20m4-34q-3 5-2 12m144-51 1 35q6 14 2 24l-2 41
+      m3-57q4 5 1 13m109-69-1 38-3 13m2 8-2 57m90-55-1 28-3 13
+      m72-65 1 24q-5 15-2 25l1 13m45-89-1 40m3 38-1 27m53-85 2 28-2 12m56-32 1 41"/>
+  </g>
+  <!-- Hewn tie beam, shouldered posts and the knees that carry the roof. -->
+  <path fill="#343c37" d="M0 0h640v22l-69 7-151 10-206 9L0 68Z"/>
+  <path fill="#5b5e50" d="M0 44 161 30 339 14 462 6l-74 17-205 16L0 61Z"/>
+  <path fill="#40493f" d="m212 39 15-3 5 158-19 2Z M576 20l17-2 5 170-18 2Z
+    M148 47l16-3 51 49 .4 15-18-15Z M229 84l46-48 18-3-63 68Z
+    M516 32l18-1 44 37 2 15-23-15Z M592 60l43-40 9-1v6l-50 52Z"/>
+  <path fill="#8a8872" d="m215 45 4-.7.4 81 2 37-3 23Z M579 29l4-1 3 99-2 31Z
+    M155 48l10 4 31 30-10-7Z M232 85l24-24-9 13-15 17Z M525 35l12 6 24 22-12-9Z"/>
+  <path fill="none" stroke="#b3aa8c" stroke-width=".8" d="m12 52 67-6 44-6m25-1 42-5m30 30 1 22m-1 53 1 22m363-116 1 28"/>
+  <path fill="#303932" d="m214 92 3-1 1 3-3 1Z m15-6 3-1 .5 2-3 1Z m352-20 3-.8 1 3-3 1Z"/>
+  <!-- A deep jamb and split boards around the old latch. -->
+  <path d="m53 77 82-6 5 136-88 9Z" fill="#363d35"/>
+  <path d="m55 77 76-5 6 3-81 8Z" fill="#9b9578"/>
+  <path d="m64 84 63-3 2 122-65 6Z" fill="#837d66"/>
+  <path fill="#605e4e" d="m68 85 9-.7-1 120-10 2Z M93 82l3 .2.6 122-1.6 1Z M113 82l3-.2.5 121-2 .2Z"/>
+  <path fill="none" stroke="#aba184" stroke-width="1" d="m83 88-.5 30q-5 13-2 22l1 22m4-38q-3 5-2 10m21-40-.6 30m2 29-1 33m15-91-.4 19"/>
   <path d="m66 100 59-4v6l-59 5zm0 85 59-4v7l-59 5zm3-1 52-78 1 9-49 74z" fill="#4b4b40"/>
   <path d="m126 84 2-1 2 119-3 1z" fill="#d1bd91"/>
   <path d="m110 145 13-1-1 3-11 1z" fill="#312f29"/>
@@ -29,12 +35,48 @@
   <path d="m320 67 96-5v27l-98 7z" fill="#b6b7a0"/>
   <path d="m317 86 30-11 20 6 28-12 23 2v18l-100 7z" fill="#839387"/>
   <path d="m321 67 13-1-2 29-13 1zm26-3 8-1-2 30-9 1zm22-1 11-1-1 29-11 1zm24-1 9-1 1 28-10 1z" fill="#54574b"/>
-  <path d="m316 103 106-7 4 4-112 9z" fill="#827b63"/>
-  <path d="M0 189l640-10v111H0z" fill="#69604d"/>
-  <path d="m0 203 180-10 160 0 151-9 149 1v41l-131-3-150 13-207-8L0 242z" fill="#88785b"/>
-  <path d="M0 202q86-16 165-11t171-6 304-2v48q-78-12-152-5t-170 4-162 5L0 247z" fill="url(#straw)"/>
-  <path d="m0 263 82-12 75 1-107 13zm181-23 79-6-22 6-70 3zm185 39 140-17 76 2-100 6z" fill="#595548"/>
-  <!-- The low partition ends before the trough, leaving the front aisle open. -->
-  <path d="m239 138 92-3v9l-92 5zm0 25 92-4v7l-93 6zm294-32 107-4v9l-107 6zm0 28 107-5v8l-107 6z" fill="#4b493c"/>
-  <path d="m238 127 8-2 2 76-9 2zm85-2 8-1 1 71-9 1zm211-6 8-2 3 79-9 1zm82-2 7-2 3 80-8 1z" fill="#595644" stroke="#393d33" stroke-width="1.4"/>
+  <path d="m316 103 106-7 4 4-112 9z" fill="#928a70"/>
+  <path fill="#c1b692" d="m316 102 63-4-13 2-51 5Z m7-34 2-.3-2 25-2 1Z m47-4 1.8-.2-2 25-1 .4Z"/>
+  <path fill="#454b40" d="m0 184 53-2 1 10-54 8Z M135 179l79-4v12l-80 5Z
+    M229 176l192-7 219-3v20l-202-3-209 8Z"/>
+  <path d="M0 194q78-10 144-6t123-4l168-5 208-4v116H0Z" fill="#696455"/>
+  <!-- Bedding is heaped against the rails. A bare, hard-packed aisle passes the pail. -->
+  <path fill="#8e8165" d="M-5 198q43-12 83-5l41 2-24 8-43 4-57 14Z
+    M202 200q65-19 121-16l50-6 47 6 50-7q44-4 82 0l93-4v49l-47-5-26 5-40-2-41 4 11-7-62 4-35-6-44 8 11-7-61 7 11-5-41 .5-51 8 16-8-43 3
+    Q217 214 231 209l-19 3 8-5-25 3 18-8-15 2Z"/>
+  <path fill="#b0a081" d="m-4 203 35-10-9 6 30-4-13 5 25-.5-37 6-31 9Z
+    M211 206l33-12-7 5 28-6-10 5 32-5-40 10-16-.5Z M280 201l28-9-6 4 26-6-11 5 29-3-43 8Z
+    M361 211l28-10-8 6 26-5-11 5 20-2-34 7Z M478 201l18-9 15-3-9 5 29-3-20 6Z
+    M551 212l27-9-8 5 24-4-13 5 22-2-31 6Z M595 192l23-8-8 5 27-4-14 5Z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#c2ae86" stroke-width="1.2" d="m8 211 19-5 9 .5m6-4 27-5m154 13 19-6 12 1m13-7 13-5m-8 14 32-6m10-8 18 2 13-3m-7 12 22-5m49 5 15-4 10 2m25 1 21-7m34 2 13-4 12 1m-8 9 23-5m46-1 18 3m-6-8 16-5"/>
+    <path stroke="#595a49" stroke-width="1" d="m9 205 16-3m22 3 23-4m166 12 21-6 8 1m34-1 14-4m23 8 21-6m32 8 20-4 8 .5m49 1 18-5m37 5 26-7m50 6 17-4m23-8 13-3"/>
+  </g>
+  <path fill="#59594d" d="M-8 263q52-14 113-14l26 2-54 3-41 8Z M147 240l77-11-27 8-24 1Z
+    M338 282q55-18 107-19l41 1-59 5-52 10Z M522 244l71-11 37 1-52 5Z"/>
+  <path fill="none" stroke="#918872" stroke-width="1" d="m42 258 26-6 24-.5m115-15 20-4m167 41 35-7 33-1m115-26 22-4"/>
+  <!-- The back wall closes the pen. Two short returns meet the front rail in room.js. -->
+  <path fill="#41483d" d="m314 137 6-1 .5 51-6.5 1Z M572 129l6-1 1 51-7 1Z"/>
+  <path fill="#5b5949" d="m288 167 28-26 3 4-28 29Z m1 21 27-27 3 4-28 29Z
+    M550 158l24-25 3 4-25 28Z m1 21 24-25 2 5-24 26Z"/>
+  <path fill="#a29a7d" d="m289 166 26-25 3-.5-28 28Z m262-8 22-25 3-.4-24 27Z"/>
+  <!-- The straw is stacked in the aisle beyond the right-hand corner post. -->
+  <g transform="translate(1012 49) scale(-.82 .90)">
+    <path fill="#545244" d="M451 173q22-7 51-9l43-3 27 6-14 5-28 2-17 3-33-2-26 3Z"/>
+    <path fill="#a19066" d="M452 170q19-8 29-19l-7 2q17-10 26-21l-5 2 12-10-4 1
+      q8-9 16-10l5-5-1 5 7-3 8 8-2-5 8 8 5 12 1-4q4 13 13 23l-5-2 16 15-12-2 6 4
+      q-18 2-29 1l4 2-28-1-15 3 3-3-26 3 5-3-27 4 6-4Z"/>
+    <path fill="#bcaa7c" d="M461 166q26-16 42-38l-5 12 17-20-9 17-13 12 4-7-15 14Z
+      M486 164q20-14 32-37l-6 16-12 15 3-8Z M508 158q11-14 15-33l-1 15-5 12 1-7Z"/>
+    <path fill="#827453" d="M528 118q6 18 2 35l-4 11 2-20 1-10Z M535 126l8 13 4 15-5-7 3 15-8-16Z
+      M550 149l11 12-7-3 9 8-14-6Z M474 169l23-8-10 6 18-3-11 5Z"/>
+    <g fill="none" stroke-linecap="round" stroke-width=".85">
+      <path stroke="#d1bc8b" d="m475 157 13-9 10-13m-11 16 13-12 7-11m-2 5 8-15 8-4m-12 15 12-14 6-2
+        m-9 21 5-12 2-11m3 17 1-13-3-7m8 22-1-11-6-10m-40 44 14-9 8-11m-4 16 9-10 5-13
+        m22 13-4-16-5-8m12 34-3-12m-57 24 11-5m37-1 3-14m12 13 8 6"/>
+      <path stroke="#776b50" d="m468 167 15-8 9-9m4 8 10-11m9 6 5-8 3-15m10 30 1-12-2-12
+        m20 24-7-13m-34 20 8-11m24 13-4-11"/>
+    </g>
+    <path fill="none" stroke="#bca87c" stroke-width="1" d="m453 176 18-6 8-.5m-13 8 14-5m49-57-4-6-6-2m24 64 16 2 9-1"/>
+  </g>
 </svg>
